@@ -867,12 +867,25 @@
     width: min(28vh, 19vw);
     z-index: 2;
   }
-  .ac-mini img {
-    position: relative;
+  .ac-mini {
+    aspect-ratio: 760 / 800;
+  }
+  /* real photo sits inside the coloured disk, leaving a ring */
+  .ac-mini__photo {
+    position: absolute;
+    left: 8.5%;
+    top: 14.7%;
+    width: 83%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.85), 0 18px 30px -12px rgb(5 12 60 / 0.45);
+  }
+  .ac-mini__photo img {
     display: block;
     width: 100%;
-    height: auto;
-    filter: drop-shadow(0 18px 22px rgb(5 12 60 / 0.3));
+    height: 100%;
+    object-fit: cover;
   }
   .ac-mini--left {
     left: calc(50% - min(44vh, 30vw) / 2 - min(28vh, 19vw) * 0.8);

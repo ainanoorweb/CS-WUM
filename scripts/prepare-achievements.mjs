@@ -63,5 +63,18 @@ for (const f of fs.existsSync(photoDir) ? fs.readdirSync(photoDir).sort() : []) 
   console.log(slug.padEnd(34), `${meta.width}×${meta.height}`);
 }
 
+// ---- finale medallions: square crops (x, y, size in source px), never altered otherwise ----
+const FINALE = {
+  'finale-sports': { file: 'photos/02-tayyaba-mansab-boxing-gold.jpg', crop: [600, 270, 340] },
+  'finale-academic': { file: 'finale/academic-techxpo-2024.jpg', crop: [290, 30, 570] },
+};
+for (const [name, { file, crop }] of Object.entries(FINALE)) {
+  const f = path.join(SRC, file);
+  if (!fs.existsSync(f)) continue;
+  const [left, top, size] = crop;
+  for (const fmt of ['avif', 'webp'])
+    await sharp(f).rotate().extract({ left, top, width: size, height: size }).resize(360)[fmt]({ quality: fmt === 'avif' ? 58 : 80 }).toFile(path.join(OUT, `${name}.${fmt}`));
+}
+
 fs.writeFileSync(path.join(ROOT, 'src/data/achievements-media.json'), JSON.stringify({ bust, elements, photos }, null, 2));
 console.log('bust', bust ? `${bust.w}×${bust.h}` : 'missing (source/Achievements/hod-bust.png)', '· elements', Object.keys(elements).join(', '));
