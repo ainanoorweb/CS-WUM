@@ -1,6 +1,7 @@
 /**
  * MASTER HEADER behaviour (every page):
- *  - .is-over-hero while a [data-header-dark] surface sits under the bar (white ink, clear glass)
+ *  - .is-over-hero while a [data-header-blend] surface (a blue hero) sits under the band: the band turns
+ *    see-through so that hero's own blue joins the header seamlessly
  *  - hides on scroll-down, returns on scroll-up
  *  - mobile: full-screen blue menu with staggered Thunder-size links
  */
@@ -18,7 +19,7 @@ export function initHeader() {
 
   const darkUnderBar = () => {
     const y = header.getBoundingClientRect().top + 30;
-    return [...document.querySelectorAll('[data-header-dark]')].some((el) => {
+    return [...document.querySelectorAll('[data-header-blend]')].some((el) => {
       const r = el.getBoundingClientRect();
       return r.top <= y && r.bottom >= y && getComputedStyle(el).visibility !== 'hidden';
     });
@@ -38,7 +39,7 @@ export function initHeader() {
   if (lenis) lenis.on('scroll', update);
   else addEventListener('scroll', update, { passive: true });
   update();
-  // expose so pages can re-evaluate after changing [data-header-dark] mid-scroll
+  // expose so pages can re-evaluate after changing [data-header-blend] mid-scroll
   header.refreshTheme = () => header.classList.toggle('is-over-hero', darkUnderBar());
 
   // — compact fallback: switch to the burger whenever the links would not fit —

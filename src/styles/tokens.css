@@ -70,6 +70,6 @@
   /* — Layout — */
   --container: 1320px;
   --gutter: clamp(20px, 4.2vw, 64px);
-  --header-h: 68px;
+  --header-h: 80px;
   --focus: 0 0 0 2px var(--c-ink), 0 0 0 5px var(--c-yellow);
 }

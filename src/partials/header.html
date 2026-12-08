@@ -4,16 +4,16 @@
   <nav class="site-header__bar" aria-label="Main">
     <div class="site-header__side site-header__side--left">
       <a class="site-header__logo" href="{{base}}" aria-label="{{instituteName}} — home">
-        <img src="{{base}}img/brand/crest@96.png" srcset="{{base}}img/brand/crest@96.webp 1x, {{base}}img/brand/crest@192.webp 2x" width="46" height="46" alt="" />
+        <img src="{{base}}img/brand/crest@96.png" srcset="{{base}}img/brand/crest@96.webp 1x, {{base}}img/brand/crest@192.webp 2x" width="48" height="48" alt="" />
       </a>
       <ul class="site-header__links" role="list">
         <!-- @nav-left -->
       </ul>
     </div>
     <div class="site-header__notch">
-      <svg class="site-header__notch-shape" viewBox="0 0 300 68" preserveAspectRatio="none" aria-hidden="true">
-        <path class="site-header__scoop" d="M24 0C60 0 66 46 104 46H196C234 46 240 0 276 0Z" />
-        <path class="site-header__lobe" d="M0 0H24C60 0 66 46 104 46H196C234 46 240 0 276 0H300V68H0Z" />
+      <!-- the white "canvas" tab cut into the blue band (joins the white strip above it) -->
+      <svg class="site-header__notch-shape" viewBox="0 0 380 66" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H380V12C368 12 360 16 352 26L330 54C324 62 316 66 304 66H76C64 66 56 62 50 54L28 26C20 16 12 12 0 12Z" />
       </svg>
       <a class="site-header__wordmark" href="{{base}}" tabindex="-1" aria-hidden="true">{{shortName}}</a>
     </div>
@@ -22,9 +22,6 @@
         <!-- @nav-right -->
       </ul>
       <a class="site-header__cta" href="{{ctaHref}}" rel="noopener" target="_blank">{{ctaLabel}}<span class="visually-hidden"> (opens in a new tab)</span></a>
-      <a class="site-header__icon" href="{{universityUrl}}" rel="noopener" target="_blank" aria-label="{{universityName}} website (opens in a new tab)">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.6 3.6 8.5S14.6 17.9 12 20.5M12 3.5C9.4 6.1 8.4 9.1 8.4 12s1 5.9 3.6 8.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-      </a>
       <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
         <span class="visually-hidden">Menu</span><span class="site-header__burger-lines" aria-hidden="true"></span>
       </button>
