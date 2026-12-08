@@ -86,15 +86,22 @@ function cardHTML(a, i) {
 }
 
 // finale objects: x/y in % of the stage, w in vw, depth 0..1 (0 = far, blurred, small)
+// finale award objects: three depth planes (back: tiny + soft, mid: sharp, front: oversized + blurred, cut by the edge)
+// x/y = % of the stage, w = vw, r = deg, d = parallax depth, b = blur px, z = stacking
 const OBJECTS = [
-  { el: 'trophy', x: 9, y: 58, w: 10, r: -10, d: 1 },
-  { el: 'medal', x: 87, y: 26, w: 6.5, r: 12, d: 0.6 },
-  { el: 'badge', x: 89, y: 70, w: 10.5, r: 8, d: 0.95 },
-  { el: 'certificate', x: 13, y: 24, w: 11, r: -9, d: 0.65 },
-  { el: 'trophy', x: 72, y: 14, w: 3.4, r: 14, d: 0.1 },
-  { el: 'badge', x: 27, y: 12, w: 3.2, r: -16, d: 0.15 },
-  { el: 'medal', x: 23, y: 88, w: 3, r: 18, d: 0.2 },
-  { el: 'certificate', x: 70, y: 92, w: 4.6, r: 10, d: 0.25 },
+  // front plane
+  { el: 'certificate', x: 3, y: 88, w: 21, r: -24, d: 1.7, b: 7, z: 20 },
+  { el: 'trophy', x: 98, y: 90, w: 16, r: 22, d: 1.6, b: 8, z: 20 },
+  // mid plane (sharp)
+  { el: 'trophy', x: 15, y: 46, w: 9.5, r: -14, d: 1, b: 0, z: 9 },
+  { el: 'badge', x: 84, y: 52, w: 10.5, r: 16, d: 1, b: 0, z: 9 },
+  { el: 'medal', x: 93, y: 5, w: 7.5, r: 10, d: 0.85, b: 0, z: 8 },
+  { el: 'certificate', x: 74, y: 24, w: 6.5, r: 13, d: 0.7, b: 0.6, z: 6 },
+  { el: 'medal', x: 31, y: 52, w: 3.8, r: -32, d: 0.6, b: 1.2, z: 4 },
+  // back plane
+  { el: 'badge', x: 29, y: 10, w: 4.4, r: -20, d: 0.3, b: 2.6, z: 1 },
+  { el: 'trophy', x: 8, y: 15, w: 3.4, r: 12, d: 0.2, b: 3.2, z: 1 },
+  { el: 'medal', x: 64, y: 37, w: 2.6, r: 34, d: 0.25, b: 3.4, z: 1 },
 ];
 
 function render() {
@@ -122,13 +129,12 @@ function render() {
   $('[data-finale-links]').innerHTML = FINALE.links.map((l, i) => `<a class="ac-link${i ? ' ac-link--ghost' : ''} ac-link--ink" href="${withBase(l.href)}">${esc(l.label)} →</a>`).join('');
   $('[data-objects]').innerHTML = OBJECTS.filter((o) => ELEMENTS?.[o.el]).map((o) => {
     const e = ELEMENTS[o.el];
-    const blur = ((1 - o.d) * 6).toFixed(1);
-    return `<span class="ac-obj" data-obj data-depth="${o.d}" style="left:${o.x}%;top:${o.y}%;--w:${o.w};--r:${o.r}deg;--blur:${blur}px;z-index:${Math.round(o.d * 10)}"><img src="${withBase(e.src)}" alt="" width="${e.w}" height="${e.h}" loading="lazy" decoding="async" /></span>`;
+    return `<span class="ac-obj${o.d > 1.2 ? ' ac-obj--front' : ''}" data-obj data-depth="${o.d}" style="left:${o.x}%;top:${o.y}%;--w:${o.w};--r:${o.r}deg;--blur:${o.b}px;z-index:${o.z}"><img src="${withBase(e.src)}" alt="" width="${e.w}" height="${e.h}" loading="lazy" decoding="async" /></span>`;
   }).join('');
 }
 
 /* =============================================================== hero intro */
-const BUBBLE_ANGLES = [208, 180, 152]; // left side of the ring (0° = right, clockwise)
+const BUBBLE_ANGLES = [219, 180, 141]; // left side of the ring (0° = right, clockwise)
 
 function placeBubbles() {
   $$('[data-arm]').forEach((arm, i) => {
@@ -353,6 +359,8 @@ function apply() {
 intro(() => {
   document.documentElement.classList.add('ac-ready');
   if (!reduced) gsap.to('[data-trav-inner] .ac-bust, .ac-circle__slot .ac-bust', { y: -8, rotation: 1.6, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  // award objects drift slowly, each on its own phase (rotation only on the img; x/y belong to the cursor parallax)
+  if (!reduced) $$('[data-obj] img').forEach((img, i) => gsap.to(img, { rotation: i % 2 ? 4 : -4, scale: 1.03, duration: 3 + (i % 4) * 0.7, delay: i * 0.3, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
 });
 heroAmbient();
 onFontsAndImages(() => {

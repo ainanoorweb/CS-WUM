@@ -228,8 +228,8 @@
     color: var(--c-text-muted);
   }
   .ac-note--hero {
-    left: -18%;
-    top: 4%;
+    left: -26%;
+    top: -3%;
     color: rgb(255 255 255 / 0.9);
     rotate: -6deg;
     z-index: 4;
@@ -818,6 +818,9 @@
     translate: -50% -50%;
     rotate: var(--r);
   }
+  .ac-obj--front img {
+    opacity: 0.9;
+  }
   .ac-obj img {
     display: block;
     width: 100%;
@@ -1077,6 +1080,9 @@
     }
     .ac-obj {
       width: calc(var(--w) * 2.2vw);
+    }
+    .ac-obj--front {
+      display: none;
     }
     .ac-finale__title {
       font-size: 14vw;
