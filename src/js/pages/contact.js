@@ -1,6 +1,6 @@
 /**
  * CONTACT — "The Front Desk".
- * Hero (SAY HELLO, signal rings, glossy objects, hanging Visitor Pass) → channel folders →
+ * Hero (SAY HELLO, signal rings, glossy objects) → contact directory →
  * the letter (stepped form + envelope send) → campus map → motto marquee → master footer.
  * Everything factual renders from public/data/wum-knowledge.json (see core/knowledge.js).
  */
@@ -16,9 +16,7 @@ import { initMagnetic } from '../core/magnetic.js';
 import { initCopy } from '../core/copy.js';
 import { initPageTransition } from '../core/page-transition.js';
 import { splitLetters, revealLetters, scrambleOnHover } from '../core/split-text.js';
-import { initVisitorPass } from '../components/visitor-pass.js';
-import { renderChannelFolders } from '../components/channel-folders.js';
-import { dealOnScroll } from '../components/folder-card.js';
+import { renderChannelDirectory } from '../components/channel-directory.js';
 import { initLetterForm } from '../components/letter-form.js';
 import { initCampusMap } from '../components/campus-map.js';
 import { initMarquee } from '../components/marquee.js';
@@ -74,19 +72,18 @@ function signalRings() {
 }
 
 /* ---------------- hero: objects (parallax + idle float) and letters (cursor springs) ---------------- */
-function heroMotion(hang) {
+function heroMotion() {
   const hero = $('[data-ct-hero]');
   const word = $('[data-ct-word]');
   const letters = splitLetters(word);
   const objs = $$('[data-obj]');
-  if (reduced) { hang?.settle(); return; }
+  if (reduced) return;
 
-  // intro (~2.8s): gradient settles → letters mask up → objects pop → pass drops → hint
+  // intro (~2.4s): gradient settles → letters mask up → objects pop → copy → hint
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   tl.fromTo('.ct-hero__glow', { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.4 }, 0)
     .add(revealLetters(word, { duration: 1, stagger: 0.04 }), 0.2)
     .fromTo(objs, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.8, ease: 'back.out(1.7)', stagger: 0.1 }, 0.8)
-    .add(() => hang?.drop({ from: 1.4, kick: 12 }), 1.1)
     .fromTo('.ct-hero__copy > *', { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.1 }, 1.4)
     .fromTo('[data-ct-hint]', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 2.2);
 
@@ -111,10 +108,9 @@ function heroMotion(hang) {
     });
   }
 
-  // scroll: objects drift apart, the pass lifts out, word sinks
+  // scroll: objects drift apart, word sinks
   gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
     .to(objs, { x: (i) => (i % 2 ? 1 : -1) * (120 + i * 30), y: (i) => -80 - i * 20, autoAlpha: 0, ease: 'none' }, 0)
-    .to('[data-pass]', { yPercent: -60, autoAlpha: 0, ease: 'none' }, 0)
     .to(word, { yPercent: 25, ease: 'none' }, 0);
 }
 
@@ -132,17 +128,26 @@ function sectionMotion() {
   gsap.from('.ct-map__grid > *', { y: 40, autoAlpha: 0, stagger: 0.12, duration: 0.9, scrollTrigger: { trigger: '.ct-map', start: 'top 70%' } });
 }
 
+/* directory rows: each slides in from the right with a clip reveal, details stagger after */
+function directoryMotion(rows) {
+  rows.forEach((row) => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 85%', once: true } });
+    tl.fromTo(row, { clipPath: 'inset(0 0 0 100% round 28px)', x: 60 }, { clipPath: 'inset(0 0 0 0% round 28px)', x: 0, duration: 1, ease: 'power4.out' })
+      .fromTo(row.querySelector('.dir__num'), { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.7 }, 0.25)
+      .fromTo(row.querySelectorAll('.dir__item, .dir__btn'), { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.05 }, 0.35);
+  });
+}
+
 /* ---------------- boot ---------------- */
+heroMotion();
 initPageTransition();
 scrambleOnHover($$('.site-header__links a'));
 signalRings();
 initLetterForm({ endpoint: cfg.endpoint ? BASE.replace(/\/$/, '') + cfg.endpoint : '', to: cfg.contactFormTo });
 
 loadKB().then((kb) => {
-  const hang = initVisitorPass(kb, { showPhones: cfg.showPhoneNumbers });
-  heroMotion(hang);
-  const cards = renderChannelFolders(kb, { showPhones: cfg.showPhoneNumbers, base: BASE });
-  if (!reduced && cards?.length) dealOnScroll(cards);
+  const rows = renderChannelDirectory(kb, { showPhones: cfg.showPhoneNumbers, base: BASE });
+  if (!reduced && rows.length) directoryMotion(rows);
   initCampusMap(kb, { showPhones: cfg.showPhoneNumbers });
   initMarquee(kb);
   sectionMotion();
@@ -150,5 +155,5 @@ loadKB().then((kb) => {
   ScrollTrigger.refresh();
 }).catch((e) => {
   console.error(e);
-  heroMotion(null);
+
 });

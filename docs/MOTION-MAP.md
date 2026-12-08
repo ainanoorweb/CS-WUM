@@ -127,15 +127,15 @@ and swings the "FACULTY · 2026" tag with scroll velocity.
 
 ## Contact (`/contact/`)
 
-- **Hero intro (~2.8 s):** glow settles → "SAY HELLO" letters mask up (40 ms stagger) → the five glossy objects pop in (back.out, 100 ms stagger) → the Visitor Pass drops on its lanyard (hanging-card physics) → copy and hint fade up.
+- **Hero intro (~2.4 s):** glow settles → "SAY HELLO" letters mask up (40 ms stagger) → the five glossy objects pop in (back.out, 100 ms stagger) → copy and hint fade up.
 - **Idle:** each object floats (sine yoyo, own phase). Signal rings ripple out from the cursor on a canvas (max 3 in flight, paused off-screen).
 - **Cursor (desktop):** 3-depth parallax + tilt on the objects; letters near the cursor spring in scaleY/skew (elastic).
-- **Scroll:** objects drift apart and fade, the pass lifts out, the word sinks. The light section wipes up over the hero on a curved clip-path.
-- **Folders:** deal in on scroll (shared `dealOnScroll`). Open = flap drops, paper lifts (shared folder-card).
+- **Scroll:** objects drift apart and fade, the word sinks. The light section wipes up over the hero on a curved clip-path.
+- **Directory rows:** each row wipes in from the right (clip-path + x), its number rises, then details and buttons stagger in.
 - **Letter form:** steps slide; invalid fields shake; send = sheet folds into the envelope, stamp, the envelope flies off along a dashed trail; confetti on success.
 - **Map:** pins drop with a bounce, shadows grow; the map flies to the selected campus.
 - **Marquee:** two motto rows in opposite directions, paused off-screen.
-- **Reduced motion:** no rings, parallax, springs, confetti or marquee movement. Steps and the pass flip switch instantly; everything else is a simple fade or static.
+- **Reduced motion:** no rings, parallax, springs, confetti or marquee movement. Form steps switch instantly; everything else is a simple fade or static.
 
 ## FAQ (`/faq/`)
 

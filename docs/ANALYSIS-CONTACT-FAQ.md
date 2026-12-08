@@ -60,7 +60,7 @@ Backend: `public/api/contact.php` with honeypot, min-fill-time, per-IP rate limi
 - **Social.** All `social.*` hrefs are empty, so the footer social block and any icons are hidden. No URLs were made up.
 - **Variable Thunder axis.** No variable font file exists, so the "SAY HELLO" letters use scale/skew springs near the cursor instead of a weight axis.
 - **Map.** Leaflet 1.9.4 (npm, lazy-loaded when the section is near) with OpenStreetMap tiles tinted by a CSS filter. If tiles or the script fail, Google Maps links are shown instead.
-- **Simplified from the brief.** The lanyard "loader" is the hanging Visitor Pass drop. The folder→form Flip morph is replaced by "Write to us" links that scroll to the form. No Urdu (stretch goal, needs your review).
+- **Changed on request.** The Visitor Pass was removed from the hero, and the contact channels are shown as a three-row directory (Admissions blue, Front Desk light, The Institute yellow) instead of folders, since folders are already used on the Faculty page. No Urdu (stretch goal, needs your review).
 - **3D objects.** The five glossy objects (@, envelope, phone, pin, chat bubble) are inline SVG placeholders. When you generate `obj-*.webp`, they can be swapped in.
 
 ## Open questions (section 8 of the brief)

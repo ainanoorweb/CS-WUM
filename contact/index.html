@@ -29,7 +29,7 @@
     <!-- @include header -->
 
     <main id="main">
-      <!-- ================= HERO: "SAY HELLO" + visitor pass ================= -->
+      <!-- ================= HERO: "SAY HELLO" ================= -->
       <section class="ct-hero" data-ct-hero data-header-blend data-cursor-theme="dark" aria-labelledby="ct-title">
         <div class="ct-hero__bg" aria-hidden="true"><span class="ct-hero__glow"></span><div class="grain"></div></div>
         <canvas class="ct-hero__rings" data-rings aria-hidden="true"></canvas>
@@ -54,31 +54,6 @@
 
         <h1 class="ct-hero__word" id="ct-title" data-ct-word>Say Hello</h1>
 
-        <!-- Visitor pass: hangs on the lanyard; click flips it to quick-copy contacts -->
-        <div class="ct-pass hang" data-pass>
-          <div class="hang__swing" data-hang-swing>
-            <span class="hang__ribbon" aria-hidden="true"></span>
-            <div class="vpass" data-pass-card>
-              <div class="vpass__face vpass__front">
-                <span class="vpass__clip" aria-hidden="true"></span>
-                <p class="vpass__kicker">Visitor pass</p>
-                <p class="vpass__year">2026</p>
-                <p class="vpass__uni">{{universityName}}</p>
-                <p class="vpass__inst">Institute of CS &amp; IT</p>
-                <span class="vpass__bar" aria-hidden="true"></span>
-                <button class="vpass__flip" type="button" data-pass-flip data-cursor="FLIP" aria-expanded="false" aria-controls="vpass-back">
-                  <span>Quick contacts</span> <span aria-hidden="true">↻</span>
-                </button>
-              </div>
-              <div class="vpass__face vpass__back" id="vpass-back">
-                <p class="vpass__kicker">Quick contacts</p>
-                <ul class="vpass__rows" role="list" data-pass-rows></ul>
-                <button class="vpass__back-btn" type="button" data-pass-flip aria-label="Turn the pass back over">↺</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div class="ct-hero__copy container">
           <p class="ct-eyebrow">CS &amp; IT · {{universityName}}</p>
           <p class="ct-hero__sub">Questions about admissions, programmes or the Institute? Pick a line below or write to us.</p>
@@ -93,7 +68,7 @@
             <p class="ct-eyebrow ct-eyebrow--ink">Choose your line</p>
             <h2 class="ct-title" id="lines-title" data-split>Who should you talk to?</h2>
           </header>
-          <ul class="folder-grid ct-folders" role="list" data-folders></ul>
+          <ol class="ct-dir" role="list" data-directory></ol>
           <noscript><p>Admissions office: admissions@wum.edu.pk · University front desk: info@wum.edu.pk</p></noscript>
         </div>
       </section>

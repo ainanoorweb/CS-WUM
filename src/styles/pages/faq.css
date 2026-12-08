@@ -91,7 +91,7 @@
   }
   .fq-hero__title {
     margin: 0;
-    font: 700 clamp(3.6rem, 11vw, 11rem) / 0.86 var(--f-display);
+    font: 700 clamp(3.6rem, 11vw, 11rem) / 1.02 var(--f-display);
     font-synthesis: none;
     text-transform: uppercase;
     letter-spacing: 0.005em;
