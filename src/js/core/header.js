@@ -41,6 +41,22 @@ export function initHeader() {
   // expose so pages can re-evaluate after changing [data-header-dark] mid-scroll
   header.refreshTheme = () => header.classList.toggle('is-over-hero', darkUnderBar());
 
+  // — compact fallback: switch to the burger whenever the links would not fit —
+  const sides = header.querySelectorAll('.site-header__side');
+  const need = (side) => {
+    const kids = [...side.children].filter((k) => getComputedStyle(k).display !== 'none');
+    const cs = getComputedStyle(side);
+    const sum = kids.reduce((a, k) => a + k.getBoundingClientRect().width + parseFloat(getComputedStyle(k).marginLeft || 0), 0);
+    return sum + parseFloat(cs.columnGap || 0) * Math.max(0, kids.length - 1) + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+  };
+  const fit = () => {
+    header.classList.remove('is-compact');
+    if ([...sides].some((s) => need(s) > s.clientWidth + 0.5)) header.classList.add('is-compact');
+  };
+  fit();
+  addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+
   // — mobile menu —
   const links = () => menu.querySelectorAll('.mobile-menu__link, .mobile-menu__foot');
   function openMenu() {

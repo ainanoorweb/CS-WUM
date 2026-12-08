@@ -46,43 +46,11 @@
   }
 }
 
-.site-footer__card {
-  position: absolute;
-  right: clamp(16px, 6vw, 110px);
-  top: 0;
-  width: clamp(110px, 11vw, 170px);
-  z-index: 3;
-  cursor: pointer;
-}
-.site-footer__card .hang__label {
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  margin-top: 10px;
-  transform: translateX(-50%);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--c-blue-pressed);
-}
-.site-footer__card:focus-visible {
-  box-shadow: none;
-}
-.site-footer__card:focus-visible .hang__body {
-  outline: 3px solid var(--c-yellow);
-  outline-offset: 4px;
-  border-radius: 10px;
-}
-
 .site-footer__top {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: 40px;
   align-items: start;
-  /* lane for the hanging ID card so it never covers the nav */
-  padding-right: calc(clamp(110px, 11vw, 170px) + clamp(16px, 6vw, 110px) - var(--gutter) + 24px);
 }
 .site-footer__crests {
   display: flex;
@@ -142,6 +110,7 @@
 .site-footer__nav ul:not(.social) {
   display: grid;
   gap: 2px;
+  align-content: start;
 }
 .site-footer__nav a {
   text-decoration: none;
@@ -243,14 +212,6 @@ a.social__link:hover {
 @media (max-width: 760px) {
   .site-footer__top {
     grid-template-columns: 1fr;
-    padding-right: 0;
-  }
-  .site-footer__card {
-    width: 92px;
-    right: 14px;
-  }
-  .site-footer__tagline {
-    padding-right: 112px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

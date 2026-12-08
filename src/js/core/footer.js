@@ -2,14 +2,11 @@
  * MASTER FOOTER behaviour (every page):
  *  - giant "CS & IT" masked rise + magnetic letters
  *  - the hero character peeks from behind the letters (story loops)
- *  - lanyard ID card drops from the top edge; tapping it scrolls to top
  *  - floating code glyphs (paused off-screen), auto year
  */
 import { gsap, ScrollTrigger } from './gsap.js';
-import { scrollTo } from './lenis.js';
 import { whileVisible } from './utils.js';
 import { prefersReducedMotion, isTouch } from './motion.js';
-import { HangingCard } from '../components/id-card-physics.js';
 
 const GLYPHS = ['{ }', '</>', '01', ';', '=>', '[ ]', '//', '&&', '0x', '#'];
 
@@ -18,13 +15,6 @@ export function initFooter() {
   if (!footer) return;
   const year = footer.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
-
-  const cardEl = footer.querySelector('[data-hang]');
-  const card = cardEl ? new HangingCard(cardEl, { lean: 4 }) : null;
-  cardEl?.addEventListener('click', () => {
-    card?.nudge(120);
-    scrollTo(0, { duration: 2.2 });
-  });
 
   if (prefersReducedMotion()) return;
 
@@ -39,12 +29,6 @@ export function initFooter() {
     box.append(g);
   }
   whileVisible(footer, () => footer.classList.add('is-visible'), () => footer.classList.remove('is-visible'));
-
-  // card drops once the footer comes into view
-  if (card) {
-    gsap.set(cardEl.querySelector('[data-hang-swing]'), { y: -400 });
-    ScrollTrigger.create({ trigger: footer, start: 'top 75%', once: true, onEnter: () => card.drop({ from: 1.2, kick: 9 }) });
-  }
 
   // giant letters rise from below (masked by the footer's clip)
   const letters = footer.querySelectorAll('[data-mag]');

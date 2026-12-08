@@ -1,10 +1,11 @@
-/* MASTER HEADER — floating bar with a centre notch holding the crest.
-   States: .is-over-hero (transparent, white ink)  → default (light glass, black ink)
-           .is-hidden (slid up on scroll-down) */
+/* MASTER HEADER — one rounded lavender bar with a scooped centre holding the
+   "CS & IT" wordmark (crest + pages left, pages + Student Portal right).
+   States: .is-hidden (slid up on scroll-down) · .is-menu-open (mobile menu showing) */
 .site-header {
-  --bar: rgb(238 238 238 / 0.82);
-  --ink: var(--c-ink);
-  --edge: rgb(255 255 255 / 0.7);
+  --bar: #f3e8fd;
+  --scoop: #fcfaff;
+  --ink: #160d24;
+  --btn: #1b0b2b;
   position: fixed;
   inset: 14px var(--gutter) auto;
   z-index: 100;
@@ -15,18 +16,13 @@
     color 0.4s;
   color: var(--ink);
 }
-.site-header.is-over-hero {
-  --bar: rgb(255 255 255 / 0.08);
-  --ink: var(--c-white);
-  --edge: rgb(255 255 255 / 0.16);
-}
 .site-header.is-hidden {
   transform: translateY(calc(-100% - 24px));
 }
 .site-header.is-menu-open {
   --bar: transparent;
+  --scoop: transparent;
   --ink: var(--c-white);
-  --edge: transparent;
   transform: none;
 }
 
@@ -34,67 +30,90 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   height: var(--header-h);
-  filter: drop-shadow(0 10px 24px rgb(10 16 48 / 0.12));
-}
-.site-header__side,
-.site-header__notch-shape {
-  background: var(--bar);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  transition: background-color 0.4s;
+  filter: drop-shadow(0 10px 26px rgb(40 12 70 / 0.12));
 }
 .site-header__side {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.6vw, 28px);
-  padding-inline: clamp(16px, 2vw, 30px);
-  box-shadow: inset 0 1px 0 var(--edge);
+  gap: clamp(12px, 1.6vw, 26px);
+  min-width: 0;
+  padding-inline: clamp(12px, 1.5vw, 22px);
+  background: var(--bar);
+  transition: background-color 0.4s;
 }
 .site-header__side--left {
-  border-radius: var(--r-md) 0 0 var(--r-md);
+  border-radius: 34px 0 0 34px;
 }
 .site-header__side--right {
   justify-content: flex-end;
-  border-radius: 0 var(--r-md) var(--r-md) 0;
+  gap: clamp(10px, 1.2vw, 18px);
+  border-radius: 0 34px 34px 0;
+}
+
+/* crest — far left */
+.site-header__logo {
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  transition: transform var(--dur-1) var(--ease-out);
+}
+.site-header__logo:hover {
+  transform: rotate(-8deg) scale(1.05);
+}
+.site-header__logo img {
+  display: block;
+  width: 46px;
+  height: 46px;
+}
+
+.site-header__side > *,
+.site-header__links {
+  flex-shrink: 0;
 }
 .site-header__links {
   display: flex;
-  gap: clamp(10px, 1.8vw, 34px);
+  gap: clamp(12px, 1.5vw, 24px);
+}
+.site-header__side--right .site-header__links {
+  gap: clamp(12px, 1.1vw, 20px);
 }
 .site-header__links a {
   position: relative;
   display: inline-block;
-  padding: 8px 2px;
-  font-size: 0.95rem;
+  padding: 8px 1px;
+  font-size: 0.78rem;
   font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
 }
 .site-header__links a::after {
   content: '';
   position: absolute;
-  left: 50%;
-  bottom: -2px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--c-yellow);
-  box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.65);
-  transform: translateX(-50%) scale(0);
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
   transition: transform var(--dur-1) var(--ease-out);
 }
 .site-header__links a:hover::after,
 .site-header__links a[aria-current='page']::after {
-  transform: translateX(-50%) scale(1);
+  transform: scaleX(1);
+  transform-origin: left;
 }
 .site-header__links a[aria-current='page'] {
   font-weight: 700;
 }
 
-/* centre notch: the shape is an SVG so the scoop stays crisp at any width */
+/* centre scoop with the wordmark (SVG so the curve stays crisp at any width) */
 .site-header__notch {
   position: relative;
-  width: 240px;
+  width: clamp(220px, 17.5vw, 280px);
   display: grid;
   place-items: start center;
 }
@@ -103,84 +122,71 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  background: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   overflow: visible;
 }
-.site-header__notch-shape path {
+.site-header__lobe {
   fill: var(--bar);
   transition: fill 0.4s;
 }
-/* the glass blur for the notch area lives on a masked pseudo-element */
-.site-header__notch::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  clip-path: path('M0 0H30C58 0 64 30 92 30H148C176 30 182 0 210 0H240V64H0Z');
+.site-header__scoop {
+  fill: var(--scoop);
+  transition: fill 0.4s;
 }
-.site-header__crest {
+.site-header__wordmark {
   position: relative;
   z-index: 1;
-  margin-top: -8px;
-  display: block;
-  border-radius: 50%;
-  transition: transform var(--dur-1) var(--ease-out);
-  filter: drop-shadow(0 6px 12px rgb(10 16 48 / 0.35));
-}
-.site-header__crest:hover {
-  transform: rotate(-8deg) scale(1.05);
-}
-.site-header__crest img {
-  width: 58px;
-  height: 58px;
+  margin-top: 8px;
+  padding-left: 0.3em; /* balances the trailing letter-spacing */
+  font-family: var(--f-ui);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
+/* Student Portal button + round icon */
 .site-header__cta {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 22px;
+  min-height: 46px;
+  padding: 0 20px;
   border-radius: var(--r-pill);
-  background: var(--c-ink);
+  background: var(--btn);
   color: var(--c-white);
-  font-weight: 600;
-  font-size: 0.92rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color var(--dur-1);
-}
-.is-over-hero .site-header__cta {
-  background: var(--c-white);
-  color: var(--c-ink);
+  transition: background-color var(--dur-1), transform var(--dur-1) var(--ease-out);
 }
 .site-header__cta:hover {
   background: var(--c-blue-pressed);
-  color: var(--c-white);
+}
+.site-header__cta:active {
+  transform: scale(0.97);
 }
 .site-header__icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   flex: none;
+  margin-left: -8px;
   border-radius: 50%;
-  background: var(--c-ink);
+  background: var(--btn);
   color: var(--c-white);
-  margin-left: -10px;
-  transition: transform var(--dur-1) var(--ease-out);
-}
-.is-over-hero .site-header__icon {
-  background: var(--c-white);
-  color: var(--c-ink);
+  transition: transform var(--dur-1) var(--ease-out), background-color var(--dur-1);
 }
 .site-header__icon:hover {
   transform: rotate(30deg);
+  background: var(--c-blue-pressed);
 }
 .site-header__icon svg {
-  width: 20px;
+  width: 19px;
 }
 
 .site-header__burger {
@@ -189,10 +195,9 @@
   height: 48px;
   border-radius: 50%;
   place-items: center;
-  background: var(--c-ink);
+  background: var(--btn);
   color: var(--c-white);
 }
-.is-over-hero .site-header__burger,
 .is-menu-open .site-header__burger {
   background: var(--c-white);
   color: var(--c-ink);
@@ -257,6 +262,17 @@
   text-transform: uppercase;
   text-decoration: none;
 }
+.mobile-menu__link--portal {
+  margin-top: 18px;
+  padding: 14px 26px;
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  color: var(--c-ink);
+  font-family: var(--f-ui);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
 .mobile-menu__link[aria-current='page'] {
   color: var(--c-yellow);
 }
@@ -266,18 +282,40 @@
   opacity: 0.75;
 }
 
-@media (max-width: 1100px) {
-  .site-header__links {
-    gap: 14px;
+@media (max-width: 1380px) {
+  .site-header__links,
+  .site-header__side--right .site-header__links {
+    gap: 13px;
   }
   .site-header__links a {
-    font-size: 0.85rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.02em;
   }
-  .site-header__notch {
-    width: 180px;
+  .site-header__wordmark {
+    font-size: 1.35rem;
+    letter-spacing: 0.24em;
+    padding-left: 0.24em;
+  }
+  .site-header__cta {
+    padding: 0 18px;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 1300px) {
+  .site-header__icon {
+    display: none;
+  }
+}
+/* not enough room for every link: crest | wordmark | burger.
+   .is-compact is added by header.js whenever the links would not fit (any width or font). */
+.site-header.is-compact .site-header__links,
+.site-header.is-compact .site-header__cta,
+.site-header.is-compact .site-header__icon {
+  display: none;
+}
+.site-header.is-compact .site-header__burger {
+  display: grid;
+}
+@media (max-width: 1180px) {
   .site-header {
     inset-inline: 12px;
   }
@@ -289,12 +327,26 @@
   .site-header__burger {
     display: grid;
   }
+}
+@media (max-width: 760px) {
   .site-header__bar {
-    grid-template-columns: 1fr auto 1fr;
     height: 60px;
   }
-  .site-header__crest img {
-    width: 52px;
-    height: 52px;
+  .site-header__notch {
+    width: 190px;
+  }
+  .site-header__wordmark {
+    margin-top: 7px;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    padding-left: 0.2em;
+  }
+  .site-header__logo img {
+    width: 40px;
+    height: 40px;
+  }
+  .site-header__burger {
+    width: 44px;
+    height: 44px;
   }
 }

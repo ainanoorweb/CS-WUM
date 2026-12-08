@@ -28,20 +28,22 @@ export default {
     },
   },
 
-  // Main navigation — order matters (left group | crest | right group)
+  // Main navigation — order matters: crest + left group | "CS & IT" wordmark | right group + portal button
   nav: {
     left: [
       { id: 'home', label: 'Home', href: '/' },
       { id: 'faculty', label: 'Faculty', href: '/faculty/' },
       { id: 'events', label: 'Events', href: '/events/' },
       { id: 'achievements', label: 'Achievements', href: '/achievements/' },
+      { id: 'faq', label: 'FAQ', href: '/faq/' },
     ],
     right: [
-      { id: 'faq', label: 'FAQ', href: '/faq/' },
       { id: 'about', label: 'About Us', href: '/about/' },
       { id: 'campus-life', label: 'Campus Life', href: '/campus-life/' },
+      { id: 'contact', label: 'Contact Us', href: '/contact/' },
     ],
-    cta: { id: 'contact', label: 'Contact Us', href: '/contact/' },
+    // External button on the right of the header (opens in a new tab)
+    cta: { id: 'student-portal', label: 'Student Portal', href: 'https://wum.edu.pk/student-area/' },
   },
 
   // Social links — an empty href renders a muted, non-clickable icon ("coming soon").
