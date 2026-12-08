@@ -96,6 +96,18 @@ docs/                       ANALYSIS, MOTION-MAP, DESIGN-TOKENS, ADDING-A-PAGE
 Each profile is directly linkable as `/faculty/#/faculty/<slug>`, for example
 `#/faculty/khadija-kanwal`.
 
+## Home page (`/`)
+
+- **Content:** `src/data/home.js` holds the hero lines, the Vice-Chancellor and Director messages (quoted from wum.edu.pk, with a source link), `PROGRAMS`, the six `JOURNEY` stops, `SOCIETIES`, `STUDENT_AREA` and `FEEDBACK_URL`.
+  - `SOCIETIES` is empty until the Institute sends names and logos. Add `{ name, logo: '/img/societies/<file>.webp', about }` entries; until then the slider shows "logo coming soon" slots.
+  - A journey stop with `photo: null` shows a "Photo coming soon" slot (Hardware Lab, Sports Ground). To add a photo, put `source/Home/journey-<id>.jpg` and set `photo: img('journey-<id>', [500])`.
+  - The social phone and wall use the event photos and Facebook post links from `src/data/events.js`.
+- **Images:** run `npm run home` (`scripts/prepare-home.mjs`, which calls `scripts/home-cutout.py`; needs Python with numpy, scipy and Pillow).
+  - It removes the sky from `source/Home/building-main.jpg` so the wordmark can sit behind the dome, generates the three fog textures, and writes AVIF/WebP to `public/img/home/`.
+- **3D:** the badge (`src/js/components/badge-3d.js`) and campus map (`src/js/components/campus-map-3d.js`) use three.js and load only when their section is near.
+  - The map is traced from `source/Home/campus-map.png`; its data is in `src/data/campus-map.js` (names exactly as on the map, heights illustrative).
+  - Without WebGL the map falls back to the 2D image.
+
 ## Events page (`/events/`)
 
 All event content lives in **`src/data/events.js`** (categories + the nine prepared

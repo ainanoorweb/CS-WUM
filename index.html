@@ -2,14 +2,174 @@
 <html lang="en" data-page="home">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{{instituteName}} — {{universityName}}</title>
-    <meta http-equiv="refresh" content="0; url=faculty/" />
+    <meta name="description" content="The {{instituteName}} at {{universityName}}: BS Computer Science and BS Information Technology (morning and evening), labs, library, digital skills and campus life." />
+    <meta name="theme-color" content="#b4d8ee" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{instituteName}} — {{universityName}}" />
+    <meta property="og:description" content="Where technology meets tomorrow. Programmes, facilities, campus map and student life." />
+    <meta property="og:image" content="{{base}}og-faculty.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="{{base}}favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="{{base}}apple-touch-icon.png" />
+    <!-- @preload-fonts -->
+    <link rel="preload" as="image" type="image/avif" imagesrcset="{{base}}img/home/building-1280.avif 1280w, {{base}}img/home/building-1920.avif 1920w" imagesizes="max(118vw, 172vh)" fetchpriority="high" />
+    <script>
+      (function (d) {
+        var c = d.documentElement.classList;
+        c.add('js');
+        c.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'motion');
+      })(document);
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/pages/home.css" />
   </head>
-  <body>
-    <!-- Placeholder until the Home page is built: forwards to the Faculty page. -->
-    <p><a href="faculty/">Go to the Faculty page</a></p>
-    <script>location.replace('faculty/' + location.hash);</script>
+  <body class="page-home">
+    <!-- @include header -->
+
+    <main id="main" class="hm">
+      <!-- ================= 1. HERO: the building, the wordmark behind its dome, white fog rising ================= -->
+      <section class="hm-hero" data-hero aria-labelledby="hm-title">
+        <div class="hm-hero__stage" data-hero-stage>
+          <div class="hm-hero__sky" aria-hidden="true"><span class="hm-hero__sun" data-sun></span></div>
+          <div class="hm-hero__scene">
+            <h1 class="hm-hero__word" id="hm-title" data-word><span class="visually-hidden">{{instituteName}}, {{universityName}}. </span><span aria-hidden="true" data-word-text></span></h1>
+            <picture class="hm-hero__building" data-building>
+              <source type="image/avif" srcset="{{base}}img/home/building-1280.avif 1280w, {{base}}img/home/building-1920.avif 1920w" sizes="max(118vw, 172vh)" />
+              <source type="image/webp" srcset="{{base}}img/home/building-1280.webp 1280w, {{base}}img/home/building-1920.webp 1920w" sizes="max(118vw, 172vh)" />
+              <img src="{{base}}img/home/building-1920.webp" width="1920" height="836" alt="The main building of The Women University Multan at Matital campus, with its glass dome" fetchpriority="high" decoding="async" />
+            </picture>
+          </div>
+          <div class="hm-fog" aria-hidden="true">
+            <span class="hm-fog__layer hm-fog__layer--back" data-fog="back"></span>
+            <span class="hm-fog__layer hm-fog__layer--mid" data-fog="mid"></span>
+            <span class="hm-fog__base" data-fog-base></span>
+            <span class="hm-fog__layer hm-fog__layer--front" data-fog="front"></span>
+          </div>
+          <div class="hm-hero__line" data-hero-line>
+            <p class="hm-eyebrow" data-hero-eyebrow></p>
+            <p class="hm-hero__statement" data-hero-statement></p>
+            <p class="hm-hero__sub" data-hero-sub></p>
+          </div>
+          <div class="hm-hero__hint" data-hero-hint aria-hidden="true"><i></i><span>Scroll</span></div>
+        </div>
+      </section>
+
+      <!-- ================= 2. MESSAGES: Vice-Chancellor + Director ================= -->
+      <section class="hm-msgs" aria-label="Messages from the leadership">
+        <div class="hm-msgs__list" data-messages></div>
+      </section>
+
+      <!-- ================= 3. PROGRAMMES ================= -->
+      <section class="hm-prog" data-prog aria-labelledby="hm-prog-title">
+        <div class="hm-prog__pin" data-prog-pin>
+          <header class="hm-prog__head">
+            <p class="hm-eyebrow">Programmes</p>
+            <h2 class="hm-title" id="hm-prog-title"><span>Choose</span> <em>your path</em></h2>
+            <p class="hm-prog__lead">Undergraduate degrees in two shifts, with doctoral studies on the way.</p>
+          </header>
+          <ol class="hm-prog__track" data-prog-track></ol>
+          <div class="hm-prog__progress" aria-hidden="true"><i data-prog-bar></i></div>
+        </div>
+      </section>
+
+      <!-- ================= 4. WHAT YOU WILL GET: the badge, then the journey path ================= -->
+      <section class="hm-badge" data-badge data-header-blend aria-label="What you will get">
+        <div class="hm-badge__pin" data-badge-pin>
+          <canvas class="hm-badge__canvas" data-badge-canvas aria-hidden="true"></canvas>
+          <div class="hm-badge__copy" data-badge-copy>
+            <p class="hm-eyebrow hm-eyebrow--light" data-journey-eyebrow></p>
+            <h2 class="hm-badge__title" data-journey-title></h2>
+          </div>
+          <span class="hm-badge__flash" data-badge-flash aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="hm-journey" data-journey aria-labelledby="hm-journey-title">
+        <svg class="hm-journey__svg" data-journey-svg aria-hidden="true"></svg>
+        <header class="hm-journey__head">
+          <h2 class="visually-hidden" id="hm-journey-title" data-journey-head></h2>
+          <p class="hm-eyebrow">What you will get</p>
+          <p class="hm-journey__intro" data-journey-intro></p>
+        </header>
+        <ol class="hm-journey__stops" data-journey-stops></ol>
+      </section>
+
+      <!-- ================= 5. CAMPUS MAP (3D) ================= -->
+      <section class="hm-map" data-map aria-labelledby="hm-map-title">
+        <header class="hm-map__head">
+          <p class="hm-eyebrow">Campus map</p>
+          <h2 class="hm-title" id="hm-map-title"><span>Find your</span> <em>way</em></h2>
+          <p class="hm-map__lead">Drag to orbit, scroll or pinch to zoom, and pick a place to fly there. The Institute of CS &amp; IT is marked in blue.</p>
+        </header>
+        <div class="hm-map__frame">
+          <div class="hm-map__view" data-map-view>
+            <canvas class="hm-map__canvas" data-map-canvas aria-label="Interactive 3D map of The Women University Multan campus" role="img"></canvas>
+            <div class="hm-map__labels" data-map-labels aria-hidden="true"></div>
+            <div class="hm-map__tip" data-map-tip hidden></div>
+            <div class="hm-map__controls">
+              <button type="button" class="hm-map__btn" data-map-reset aria-label="Reset view">Reset view</button>
+              <span class="hm-map__compass" data-map-compass aria-hidden="true">N</span>
+            </div>
+            <p class="hm-map__fallback" data-map-fallback hidden></p>
+          </div>
+          <aside class="hm-map__panel">
+            <p class="hm-map__panel-title">Places</p>
+            <ul class="hm-map__places" data-map-places></ul>
+            <div class="hm-map__info" data-map-info aria-live="polite"></div>
+            <p class="hm-map__credit">Based on the university's navigation map (Department of Political Science &amp; IR). Building heights are illustrative.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= 6. SOCIETIES ================= -->
+      <section class="hm-soc" data-soc aria-labelledby="hm-soc-title">
+        <header class="hm-soc__head">
+          <p class="hm-eyebrow">Student societies</p>
+          <h2 class="hm-title" id="hm-soc-title"><span>Find your</span> <em>people</em></h2>
+        </header>
+        <div class="hm-soc__slider" data-soc-slider></div>
+      </section>
+
+      <!-- ================= 7. STUDENT AREA + FEEDBACK ================= -->
+      <section class="hm-student" aria-labelledby="hm-student-title">
+        <div class="hm-student__area">
+          <header>
+            <p class="hm-eyebrow">Student area</p>
+            <h2 class="hm-title" id="hm-student-title"><span>Everything</span> <em>you need</em></h2>
+          </header>
+          <ul class="hm-student__tiles" data-student-tiles></ul>
+        </div>
+        <a class="hm-feedback" data-feedback href="#" rel="noopener" target="_blank">
+          <span class="hm-feedback__ring" aria-hidden="true"></span>
+          <span class="hm-eyebrow hm-eyebrow--light">Student feedback</span>
+          <span class="hm-feedback__title">Your voice<br /><em>shapes us</em></span>
+          <span class="hm-feedback__text">Share feedback on courses and teaching through the university's student feedback portal.</span>
+          <span class="hm-feedback__cta">Open the portal <span aria-hidden="true">↗</span></span>
+        </a>
+      </section>
+
+      <!-- ================= 8. SOCIAL MEDIA ================= -->
+      <section class="hm-social" data-social aria-labelledby="hm-social-title">
+        <div class="hm-social__wall" data-social-wall aria-hidden="true"></div>
+        <div class="hm-social__copy">
+          <p class="hm-eyebrow">Social media</p>
+          <h2 class="hm-title" id="hm-social-title"><span>Life at</span> <em>CS &amp; IT</em></h2>
+          <p class="hm-social__lead">Conferences, tech expos, convocations and wins: moments from our events, as they happened.</p>
+          <ul class="hm-social__links" data-social-links></ul>
+        </div>
+        <div class="hm-phone" data-phone>
+          <div class="hm-phone__body">
+            <span class="hm-phone__island" aria-hidden="true"></span>
+            <div class="hm-phone__screen" data-phone-screen></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+    <script type="module" src="/src/js/pages/home.js"></script>
   </body>
 </html>

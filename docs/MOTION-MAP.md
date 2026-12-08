@@ -142,3 +142,15 @@ and swings the "FACULTY · 2026" tag with scroll velocity.
 - **Still stuck?:** the laptop rises and tilts to face the camera; tiles stagger in. The screen loops a scripted chat (real question + first sentence of its real answer), paused off-screen.
 - **Launcher hint:** after 12 s with no interaction the chat launcher bounces once with "Can't find it? Ask me." (once per session).
 - **Reduced motion:** no Flip, tilt, typewriter, parallax, sparkles or hint. Panels open instantly; the chat demo shows a static exchange.
+
+# Home (`/`)
+
+- **Hero (320vh, sticky):** the building rises in, the "CS & IT" letters rise one by one behind the dome, and the sun glow fades in. On scroll, three fog layers (back, mid, front) and a white base rise at different speeds while the building sinks and scales slightly and the wordmark lifts away. In the white, "Where technology / meets *tomorrow*" masks up. The fog also drifts sideways forever. The pointer moves the wordmark and the building a little in opposite directions.
+- **Messages:** each portrait unmasks from a rounded pill to a full card (clip-path scrub) with an inner parallax. The lead lights up word by word, and the body and buttons fade up. "Read full message" opens the rest.
+- **Programmes (desktop):** pinned horizontal track. Each card rises and straightens as it enters, the big code slides inside its card, and a progress bar fills. On mobile the cards stack.
+- **Badge (300vh, sticky, three.js):** a blue glass emblem with a pulsing core turns slowly while "Six places, one journey" rises. The camera then flies into the core and the screen flashes white.
+- **Journey:** a blue path fills down the page on a grey track, with its head following the reader's eye line; it loops twice. Each node turns dark as the path reaches it, text slides in from the side, and the photo rises with a tilt, then both leave upwards. Two blue "INSTITUTE OF CS & IT" tapes drift at the sides with their text scrolling.
+- **Map (three.js):** idle auto-rotate, drag to orbit, zoom, hover to highlight and show a tooltip, and click or pick a place to fly there. The CS & IT pin bobs and spins with a pulsing ring.
+- **Societies:** an endless row that speeds up with scroll velocity. **Student area / feedback:** tiles and card rise in; the feedback ring turns on hover.
+- **Social:** three photo columns scroll up and down endlessly (paused on hover) and lean with the scroll; the phone rises and straightens in 3D while its feed scrolls.
+- **Reduced motion:** nothing pins and nothing loops. The hero shows the building with the statement below it, the badge is a still render and the path is drawn in full.
