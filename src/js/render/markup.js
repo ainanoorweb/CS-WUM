@@ -20,11 +20,10 @@ export const initials = (name) =>
 /**
  * <picture> with AVIF + WebP + fallback.
  * `src` is the base path without extension; `widths` the generated sizes
- * (files are `${src}@${w}.ext` when more than one width exists).
+ * (files are always named `${src}@${w}.ext`, even for a single width).
  */
 export function picture({ base = '/', src, widths = [], alt = '', sizes = '100vw', alpha = false, className = '', imgClass = '', loading = 'lazy', fetchpriority = '', width, height, decoding = 'async' }) {
-  const multi = widths.length > 1;
-  const file = (w, ext) => withBase(base, `${src}${multi ? `@${w}` : ''}.${ext}`);
+  const file = (w, ext) => withBase(base, `${src}@${w}.${ext}`);
   const set = (ext) => widths.map((w) => `${file(w, ext)} ${w}w`).join(', ');
   const fallbackExt = alpha ? 'png' : 'jpg';
   const largest = widths[widths.length - 1];

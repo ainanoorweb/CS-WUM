@@ -97,12 +97,6 @@ function sitePartials() {
         return out;
       },
     },
-    // Media manifests store root-relative paths ("/img/..."); prefix them when deploying under a sub-path.
-    renderChunk(code) {
-      if (base === '/') return null;
-      const out = code.replace(/(["'`])\/(img|data|fonts)\//g, `$1${base}$2/`);
-      return out === code ? null : { code: out, map: null };
-    },
     handleHotUpdate({ file, server }) {
       if (/src[\\/](partials|data)[\\/]|site\.config/.test(file)) server.ws.send({ type: 'full-reload' });
     },
