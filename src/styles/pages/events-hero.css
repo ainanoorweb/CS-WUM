@@ -3,7 +3,7 @@
      EVENTS — OPENING (two slides that share one layer of category chips)
      Slide 1  .ev-hero   electric-blue stage: giant EVENT word, the cyborg in front,
                          an orbit line and six chips (icon tile + label slider).
-     Slide 2  .ev-intro  light glass stage: an ellipse ring the six icons sit on,
+     Slide 2  .ev-intro  light stage (dot grid, drifting glow orbs, spotlight) the six icons float over,
                          arrow → eyebrow → heading → copy → Explore Events.
      Motion (events.js): on scroll the labels close into their icons and the
      icons stay screen-fixed while they glide onto the slide-2 ellipse.
@@ -76,12 +76,13 @@
   }
   .ev-hero__word {
     display: flex;
-    font-family: var(--f-ui);
+    /* Thunder Bold LC (Anton stands in until the Thunder file is supplied) */
+    font-family: var(--f-display);
     font-weight: 700;
-    font-size: min(23.5vw, 50vh);
-    line-height: 0.8;
-    letter-spacing: -0.035em;
-    transform: scaleY(1.28);
+    font-synthesis: none;
+    font-size: min(27vw, 58vh);
+    line-height: 0.85;
+    letter-spacing: 0.01em;
     color: #f4f7ff;
     text-shadow: 0 0 60px rgb(150 190 255 / 0.45);
   }
@@ -165,22 +166,42 @@
       radial-gradient(45% 55% at 12% 90%, rgb(190 205 255 / 0.65), transparent 70%),
       linear-gradient(180deg, #e7ecfd 0%, #e3e9fd 100%);
   }
-  /* glass ellipse — the six icons sit on its rim */
-  .ev-intro__ring {
+  /* soft background: dot grid, drifting glow orbs, a light spotlight behind the copy */
+  .ev-intro__deco {
     position: absolute;
-    left: 9.2%;
-    right: 8.5%;
-    top: 9%;
-    bottom: 9%;
-    width: auto;
-    height: auto;
+    inset: 0;
+    pointer-events: none;
+  }
+  .ev-intro__grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(23 71 232 / 0.2) 1.2px, transparent 1.6px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 15%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 15%, transparent 75%);
+  }
+  .ev-intro__orb {
+    position: absolute;
     border-radius: 50%;
-    border: 1.5px solid rgb(255 255 255 / 0.95);
-    background: radial-gradient(closest-side, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.22) 70%, rgb(255 255 255 / 0.08));
-    box-shadow:
-      0 0 0 1px rgb(150 170 255 / 0.18),
-      0 30px 80px -30px rgb(60 90 220 / 0.35),
-      inset 0 0 70px rgb(255 255 255 / 0.55);
+    filter: blur(70px);
+    opacity: 0.55;
+    animation: ev-orb 16s ease-in-out infinite alternate;
+  }
+  .ev-intro__orb--a { width: 34vw; height: 34vw; left: 4%; top: 10%; background: #8ea8ff; }
+  .ev-intro__orb--b { width: 30vw; height: 30vw; right: 2%; bottom: 4%; background: #a6b8ff; animation-delay: -6s; animation-duration: 19s; }
+  .ev-intro__orb--c { width: 22vw; height: 22vw; right: 22%; top: -6%; background: #c3cfff; animation-delay: -11s; animation-duration: 22s; }
+  @keyframes ev-orb {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(4vw, 3vh, 0) scale(1.12); }
+  }
+  .ev-intro__spot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(980px, 72vw);
+    height: min(640px, 78vh);
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.35) 55%, transparent);
   }
   .ev-intro__icons {
     position: absolute;
@@ -224,11 +245,13 @@
   }
   .ev-intro__h {
     margin: 0;
-    font-family: var(--f-ui);
+    /* Thunder Bold LC (Anton stands in until the Thunder file is supplied) */
+    font-family: var(--f-display);
     font-weight: 700;
-    font-size: clamp(2.6rem, 5.4vw, 5rem);
-    line-height: 1.04;
-    letter-spacing: -0.025em;
+    font-synthesis: none;
+    font-size: clamp(3.4rem, 7.4vw, 7.2rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
     color: var(--navy);
     text-wrap: balance;
   }
@@ -331,6 +354,8 @@
   .ev-cat:hover .ev-cat__tile,
   .ev-cat:focus-visible .ev-cat__tile {
     transform: translateY(-3px) scale(1.05);
+    /* light bluish drop shadow on hover */
+    box-shadow: 0 16px 34px -8px rgb(37 90 255 / 0.55), 0 0 0 1px rgb(60 110 255 / 0.22), 0 0 22px rgb(80 130 255 / 0.28);
   }
   .ev-cat:focus-visible {
     outline: none;
@@ -363,7 +388,7 @@
   .motion .ev-hero__hint,
   .motion .ev-cat__tile,
   .motion .ev-cat__label,
-  .motion .ev-intro__ring,
+  .motion .ev-intro__deco,
   .motion .ev-intro__arrow,
   .motion [data-ev-intro-item],
   .motion .ev-intro__h { opacity: 0; }
@@ -389,7 +414,8 @@
     width: 46%;
     height: 46%;
   }
-  .reduced .ev-hero__hint::after { animation: none; }
+  .reduced .ev-hero__hint::after,
+  .reduced .ev-intro__orb { animation: none; }
 
   /* -------------------------------------------------- RESPONSIVE */
   @media (max-width: 1100px) {
@@ -402,7 +428,7 @@
     .ev-hero,
     .ev-chips { min-height: 560px; }
     .ev-hero__title { padding-top: 0; place-items: start center; top: calc(var(--header-h) + 6vh); bottom: auto; }
-    .ev-hero__word { font-size: 25vw; }
+    .ev-hero__word { font-size: 31vw; }
     .ev-hero__asset { height: auto; width: 116vw; top: calc(var(--header-h) + 9vh); bottom: auto; }
     .ev-hero__hint { display: none; }
     .ev-hero::after {
@@ -435,7 +461,9 @@
       padding-right: 8px;
     }
     .ev-intro { min-height: 0; height: auto; padding: 72px 0 88px; }
-    .ev-intro__ring { left: -18%; right: -18%; top: 4%; bottom: 4%; }
+    .ev-intro__orb--a { width: 70vw; height: 70vw; }
+    .ev-intro__orb--b { width: 64vw; height: 64vw; }
+    .ev-intro__spot { width: 100vw; height: 90%; }
     .ev-intro__content { max-width: 100%; padding: 0 22px; }
     .ev-intro__icons { display: none !important; }
   }

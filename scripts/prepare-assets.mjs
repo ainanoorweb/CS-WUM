@@ -261,15 +261,30 @@ log('fonts');
   // Thunder — use the real files when present
   const webTT = path.join(SRC, 'Fonts/THUNDER/Fonts/Web-TT');
   const thunder = {};
+  // Real font files only: macOS "._" placeholders (214 bytes) are skipped by the size check.
+  // A .woff2 is copied; a .ttf/.otf (anywhere under Fonts/THUNDER) is converted to woff2.
+  const thunderRoot = path.join(SRC, 'Fonts/THUNDER');
+  const findFont = (name) => {
+    const hits = [];
+    const walk = (d) => fs.existsSync(d) && fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (!e.name.startsWith('._') && new RegExp(`^${name}\\.(woff2|ttf|otf)$`, 'i').test(e.name) && fs.statSync(p).size > 1024) hits.push(p);
+    });
+    walk(thunderRoot);
+    return hits.sort((a, b) => (b.endsWith('.woff2') ? 1 : 0) - (a.endsWith('.woff2') ? 1 : 0))[0];
+  };
   for (const [w, name] of [
     [600, 'Thunder-HC'], // display weight used for titles
+    [700, 'Thunder-BoldLC'], // Events headings (EVENT, "Where ideas meet action")
     [900, 'Thunder-BlackHC'], // hero / giant words
   ]) {
-    const f = path.join(webTT, `${name}.woff2`);
-    if (fs.existsSync(f) && fs.statSync(f).size > 1024) {
-      copy(f, `${name.toLowerCase()}.woff2`);
-      thunder[w] = `/fonts/${name.toLowerCase()}.woff2`;
-    }
+    const f = findFont(name) || path.join(webTT, `${name}.woff2`);
+    if (!fs.existsSync(f) || fs.statSync(f).size <= 1024) continue;
+    const out = path.join(FONTS, `${name.toLowerCase()}.woff2`);
+    if (f.endsWith('.woff2')) fs.copyFileSync(f, out);
+    else execSync(`python3 -I -c "from fontTools.ttLib import TTFont; f=TTFont('${f}'); f.flavor='woff2'; f.save('${out}')"`);
+    thunder[w] = `/fonts/${name.toLowerCase()}.woff2`;
   }
   const faces = [];
   const face = (family, url, weight = 400, style = 'normal', range = '') =>

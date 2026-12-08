@@ -1,9 +1,9 @@
 /**
  * Events page
  *  Opening — slide 1 (blue EVENT stage, cyborg, six category chips whose label
- *  sliders open beside their icons) → slide 2 (light glass ellipse + intro copy).
+ *  sliders open beside their icons) → slide 2 (light stage with dot grid + glow orbs, intro copy).
  *  On scroll the labels close into the icons and the icons stay screen-fixed while
- *  they glide onto the slide-2 ellipse; the arrow drops in and the copy resolves.
+ *  they glide to their slide-2 positions; the arrow drops in and the copy resolves.
  *  Then the Juice-inspired exhibition (sticky media, masked reveals, filter + deep links).
  * All content comes from src/data/events.js. Reduced motion gets a static layout.
  */
@@ -167,7 +167,7 @@ function animate() {
   const words = splitWords($('[data-ev-split]'));
   const items = $$('[data-ev-intro-item]');
   const arrow = $('[data-ev-arrow]');
-  const ring = $('.ev-intro__ring');
+  const deco = $('.ev-intro__deco');
   const OPEN = { clipPath: 'inset(0% 0% 0% 0%)', x: 0, autoAlpha: 1 };
   const SHUT = { clipPath: 'inset(0% 100% 0% 0%)', x: -18, autoAlpha: 0 };
 
@@ -183,7 +183,7 @@ function animate() {
 
   // ---- slide 2 copy: arrow drops from above, then eyebrow, heading (blur -> sharp), copy, CTA
   const reveal = gsap.timeline({ paused: true, defaults: { ease: EASE.enter } })
-    .fromTo(ring, { autoAlpha: 0, scale: 0.92 }, { autoAlpha: 1, scale: 1, duration: 1.1, ease: 'power3.out' }, 0)
+    .fromTo(deco, { autoAlpha: 0, scale: 1.05 }, { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'power3.out' }, 0)
     .fromTo(arrow, { y: -90, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, ease: 'back.out(1.6)' }, 0.1)
     .fromTo(items[0], { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7 }, 0.35)
     .set('.ev-intro__h', { autoAlpha: 1 }, 0.45)
