@@ -26,6 +26,11 @@ const MAP = {
   '7th Convocation': 'convocation-7',
   '8th Convocation 2026': 'convocation-8',
   '1 day nattive': 'react-native-seminar',
+  'Conference 2026': 'conference-2026',
+  'Tech Expo 2025': 'tech-expo-2025',
+  'MOU The Net Rider': 'mou-net-rider',
+  'MOU Cyber Zone': 'mou-cs-zone',
+  Sports: 'pink-games-2026',
 };
 
 const ok = (f) => { try { return fs.statSync(f).size > 1024; } catch { return false; } };

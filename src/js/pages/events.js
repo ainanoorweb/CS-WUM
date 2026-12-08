@@ -79,6 +79,8 @@ const BG = {
   'tech-expos': 'radial-gradient(120% 90% at 50% 62%, #8a6dff 0%, #5a44e6 40%, #3523a8 74%, #1f1470 100%)',
   convocations: 'radial-gradient(38% 34% at 50% 72%, rgb(255 216 11 / 0.30), transparent 72%), radial-gradient(120% 90% at 50% 62%, #3f4fc4 0%, #27318f 40%, #181d5e 74%, #0a1030 100%)',
   'seminars-workshops': 'radial-gradient(120% 90% at 50% 62%, #39b6f0 0%, #1d84d6 40%, #1457ae 74%, #0d3478 100%)',
+  'mou-collaborations': 'radial-gradient(120% 90% at 50% 62%, #2fc0d6 0%, #1a8fb8 40%, #165f9c 74%, #0e3670 100%)',
+  'academic-student-events': 'radial-gradient(120% 90% at 50% 62%, #c45cff 0%, #8a3ad9 40%, #5a24a8 74%, #2f1470 100%)',
 };
 const SVG = {
   instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>',
@@ -87,6 +89,7 @@ const SVG = {
   calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
   pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
   org: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>',
+  screen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
 };
 const catOf = (ev) => CATEGORIES.find((c) => c.id === ev.categoryId) || CATEGORIES[0];
@@ -95,7 +98,6 @@ const SLIDES = EVENTS.map((ev) => ({ ev, imgs: [...(ev.images || [])] }));
 const isDesktop = () => matchMedia('(min-width: 761px)').matches;
 let current = 0;
 let anchor = 0;
-let navUntil = 0;
 
 function sourcesOf(ev) {
   const list = [...(ev.socialLinks || [])];
@@ -113,10 +115,10 @@ function heroFrame(slide, eager) {
       <span class="ev-frame__soon">${ev.status === 'upcoming' ? 'Upcoming' : 'Photos coming soon'}</span>
     </div></div>`;
   }
-  return `<div class="ev-frame"><div class="ev-frame__in" data-main>${picture(imgs[0], { alt: ev.title, sizes: '(max-width:760px) 66vw, 25vw', eager })}</div></div>`;
+  return `<div class="ev-frame"><div class="ev-frame__in" data-main>${picture(imgs[0], { alt: ev.title, sizes: '(max-width:760px) 88vw, 40vw', eager })}</div></div>`;
 }
 
-const thumb = (img, i) => `<button class="ev-thumb" type="button" data-thumb="${i}" aria-label="Show photo ${i + 1} in the centre">${picture(img, { alt: '', sizes: '170px' })}</button>`;
+const thumb = (img, i) => `<button class="ev-thumb" type="button" data-thumb="${i}" aria-label="Show photo ${i + 1} in the centre">${picture(img, { alt: '', sizes: '240px' })}</button>`;
 
 function renderShow() {
   const show = $('[data-ev-show]');
@@ -129,7 +131,7 @@ function renderShow() {
   CATEGORIES.forEach((c) => {
     const first = SLIDES.findIndex((s) => s.ev.categoryId === c.id);
     const b = el(`<button class="ev-pill" type="button" data-pill="${c.id}" ${first < 0 ? 'aria-disabled="true" title="Coming soon"' : ''}>${esc(c.label)}${first < 0 ? '<small>Soon</small>' : ''}</button>`);
-    b.addEventListener('click', () => (first < 0 ? pulse(c.id) : goTo(first)));
+    b.addEventListener('click', () => (first < 0 ? pulse(c.id) : goTo(first, { jump: true })));
     cats.appendChild(b);
   });
 
@@ -149,6 +151,7 @@ function renderShow() {
     const points = [
       ev.date && [SVG.calendar, ev.date],
       ev.location && [SVG.pin, ev.location],
+      ev.mode && [SVG.screen, ev.mode],
       ev.organizer && [SVG.org, ev.organizer],
     ].filter(Boolean);
     const thumbs = imgs.slice(1, 4);
@@ -183,8 +186,8 @@ function renderShow() {
       const k = +btn.dataset.thumb;
       [slide.imgs[0], slide.imgs[k]] = [slide.imgs[k], slide.imgs[0]];
       const main = node.querySelector('[data-main]');
-      main.innerHTML = picture(slide.imgs[0], { alt: ev.title, sizes: '(max-width:760px) 66vw, 25vw', eager: true });
-      btn.innerHTML = picture(slide.imgs[k], { alt: '', sizes: '170px', eager: true });
+      main.innerHTML = picture(slide.imgs[0], { alt: ev.title, sizes: '(max-width:760px) 88vw, 40vw', eager: true });
+      btn.innerHTML = picture(slide.imgs[k], { alt: '', sizes: '240px', eager: true });
       if (!reduced) {
         gsap.fromTo(main.firstElementChild, { scale: 1.12, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.8, ease: 'power3.out' });
         gsap.fromTo(btn.firstElementChild, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 });
@@ -203,7 +206,7 @@ function fitWords() {
     w.style.removeProperty('--word-size');
     w.style.fontSize = '100px';
     const k = w.scrollWidth / 100; // width per px of font-size
-    const size = desk ? Math.min((innerWidth * 0.54) / k, innerHeight * 0.42) : Math.min((innerWidth * 0.9) / k, innerWidth * 0.36);
+    const size = desk ? Math.min((innerWidth * 0.6) / k, innerHeight * 0.3) : Math.min((innerWidth * 0.9) / k, innerWidth * 0.36);
     w.style.fontSize = '';
     w.style.setProperty(desk ? '--word-size' : '--word-size-m', size.toFixed(1) + 'px');
   });
@@ -268,45 +271,59 @@ function show(to, dir) {
     .fromTo('[data-ev-sparks]', { scale: 0.8, autoAlpha: 0.3 }, { scale: 1, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.7);
 }
 
-/* --- scroll mapping + snap (desktop) --- */
+/* --- scroll mapping (desktop) ---
+   One gesture = one slide: once the scroll leans a little past the current slide, the stage
+   commits to the neighbour, plays the transition and glides the page there with input locked.
+   Nothing ever snaps back on its own. */
 let st = null;
+let busyUntil = 0;
 const slideTop = (i) => st.start + i * innerHeight;
-function goTo(i) {
+function goTo(i, { jump = false } = {}) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, i));
   if (!isDesktop() || !st) {
-    scrollTo($(`[data-slide="${i}"]`), { offset: -(innerWidth <= 760 ? 120 : 0) });
+    scrollTo($(`[data-slide="${i}"]`), { offset: 0 });
     return;
   }
+  if (i !== current) show(i, i > current ? 1 : -1);
   anchor = i;
-  const d = Math.min(2.2, 0.9 + Math.abs(i - current) * 0.25);
-  navUntil = performance.now() + d * 1000 + 200; // no snapping while a jump is in flight
-  scrollTo(slideTop(i), { duration: d });
+  const d = jump ? Math.min(2.2, 1 + Math.abs(slideTop(i) - scrollY) / innerHeight * 0.2) : 1.05;
+  busyUntil = performance.now() + Math.max(d, 1.25) * 1000;
+  scrollTo(slideTop(i), { duration: d, lock: true, force: true });
 }
 
 function initShow() {
   const mm = gsap.matchMedia();
   mm.add('(min-width: 761px)', () => {
-    let idle;
+    // while a slide change plays (and for the rest of that wheel gesture, e.g. trackpad
+    // momentum) the wheel is swallowed, so one gesture never skips or reverses slides
+    let swallowing = false;
+    let lastWheel = 0;
+    const onWheel = (e) => {
+      const now = performance.now();
+      const inStage = st && scrollY >= st.start - 2 && scrollY <= st.end + 2;
+      if (inStage && (now < busyUntil || (swallowing && now - lastWheel < 180))) {
+        swallowing = true;
+        e.preventDefault();
+        e.stopPropagation();
+      } else swallowing = false;
+      lastWheel = now;
+    };
+    addEventListener('wheel', onWheel, { capture: true, passive: false });
     st = ScrollTrigger.create({
       trigger: '[data-ev-show]',
       start: 'top top',
       end: () => '+=' + (SLIDES.length - 1) * innerHeight,
       invalidateOnRefresh: true,
+      // arriving from above or below settles exactly on the first / last slide
+      onEnter: () => { if (performance.now() >= busyUntil) goTo(0); },
+      onEnterBack: () => { if (performance.now() >= busyUntil) goTo(SLIDES.length - 1); },
       onUpdate: (self) => {
-        const i = Math.max(0, Math.min(SLIDES.length - 1, Math.round((scrollY - self.start) / innerHeight)));
-        if (i !== current) show(i, i > current ? 1 : -1);
-        // snap: when scrolling settles inside the stage, move to the slide the scroll leans toward
-        clearTimeout(idle);
-        idle = setTimeout(() => {
-          if (performance.now() < navUntil) return;
-          const off = (scrollY - self.start) / innerHeight;
-          if (off <= 0.02 || off >= SLIDES.length - 1.02) return;
-          // one gesture = one slide: lean past the anchor by a little and the next slide takes over
-          let t = off > anchor ? Math.ceil(off - 0.06) : Math.floor(off + 0.06);
-          t = Math.max(0, Math.min(SLIDES.length - 1, t));
-          anchor = t;
-          if (t !== current) show(t, t > current ? 1 : -1);
-          if (Math.abs(off - t) > 0.004) scrollTo(slideTop(t), { duration: 0.9 });
-        }, 140);
+        if (performance.now() < busyUntil) return;
+        const off = (scrollY - self.start) / innerHeight;
+        if (off < 0 || off > SLIDES.length - 1) return; // leaving the stage: free scroll
+        if (Math.abs(off - anchor) > 1.5) goTo(Math.round(off), { jump: true }); // scrollbar drag
+        else if (off > anchor + 0.04) goTo(anchor + 1);
+        else if (off < anchor - 0.04) goTo(anchor - 1);
       },
     });
     // the first composition rises in when the stage arrives
@@ -319,7 +336,7 @@ function initShow() {
         .fromTo(s0.querySelectorAll('.ev-thumb'), { x: 40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.7, stagger: 0.09, ease: 'back.out(1.5)' }, 0.35);
       ScrollTrigger.create({ trigger: '[data-ev-show]', start: 'top 55%', once: true, onEnter: () => intro.play() });
     }
-    return () => { st?.kill(); st = null; clearTimeout(idle); };
+    return () => { st?.kill(); st = null; removeEventListener('wheel', onWheel, { capture: true }); };
   });
   // phones: each slide eases in as it arrives; the pill follows the slide in view
   mm.add('(max-width: 760px)', () => {
@@ -337,7 +354,7 @@ function selectCategory(id, { scroll = false, push = true } = {}) {
   if (push) history.replaceState(null, '', `#events/${id}`);
   if (!scroll) return;
   const first = SLIDES.findIndex((s) => s.ev.categoryId === id);
-  goTo(first < 0 ? 0 : first);
+  goTo(first < 0 ? 0 : first, { jump: true });
   if (first < 0 && id !== 'all') setTimeout(() => pulse(id), 900);
 }
 

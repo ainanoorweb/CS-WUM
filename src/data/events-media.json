@@ -680,6 +680,362 @@
         "h": 721,
         "alpha": false
       }
+    ],
+    "conference-2026": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2026/conference-2026-1-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2026/conference-2026-1-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2026/conference-2026-2-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2026/conference-2026-2-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2026/conference-2026-3-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2026/conference-2026-3-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2026/conference-2026-4-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2026/conference-2026-4-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      }
+    ],
+    "tech-expo-2025": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-1-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-1-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-1-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-1-1600.webp"
+          }
+        ],
+        "w": 1600,
+        "h": 978,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-2-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-2-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-2-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-2-1600.webp"
+          }
+        ],
+        "w": 1600,
+        "h": 909,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-3-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-3-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-3-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/tech-expo-2025/tech-expo-2025-3-1600.webp"
+          }
+        ],
+        "w": 1600,
+        "h": 1062,
+        "alpha": false
+      }
+    ],
+    "mou-net-rider": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-net-rider/mou-net-rider-1-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-net-rider/mou-net-rider-1-820.webp"
+          }
+        ],
+        "w": 1500,
+        "h": 1000,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-net-rider/mou-net-rider-2-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-net-rider/mou-net-rider-2-820.webp"
+          }
+        ],
+        "w": 1500,
+        "h": 1000,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-net-rider/mou-net-rider-3-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-net-rider/mou-net-rider-3-820.webp"
+          }
+        ],
+        "w": 1418,
+        "h": 860,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-net-rider/mou-net-rider-4-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-net-rider/mou-net-rider-4-820.webp"
+          }
+        ],
+        "w": 1500,
+        "h": 1000,
+        "alpha": false
+      }
+    ],
+    "mou-cs-zone": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-cs-zone/mou-cs-zone-1-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-cs-zone/mou-cs-zone-1-820.webp"
+          }
+        ],
+        "w": 1500,
+        "h": 1000,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-cs-zone/mou-cs-zone-2-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-cs-zone/mou-cs-zone-2-820.webp"
+          }
+        ],
+        "w": 1500,
+        "h": 1000,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-cs-zone/mou-cs-zone-3-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/mou-cs-zone/mou-cs-zone-3-820.webp"
+          }
+        ],
+        "w": 1500,
+        "h": 1000,
+        "alpha": false
+      }
+    ],
+    "pink-games-2026": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/pink-games-2026/pink-games-2026-1-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/pink-games-2026/pink-games-2026-1-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/pink-games-2026/pink-games-2026-1-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/pink-games-2026/pink-games-2026-1-1600.webp"
+          }
+        ],
+        "w": 1600,
+        "h": 900,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/pink-games-2026/pink-games-2026-2-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/pink-games-2026/pink-games-2026-2-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/pink-games-2026/pink-games-2026-2-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/pink-games-2026/pink-games-2026-2-1600.webp"
+          }
+        ],
+        "w": 1600,
+        "h": 900,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/pink-games-2026/pink-games-2026-3-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/pink-games-2026/pink-games-2026-3-820.webp"
+          }
+        ],
+        "w": 1500,
+        "h": 1000,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/pink-games-2026/pink-games-2026-4-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/pink-games-2026/pink-games-2026-4-820.webp"
+          }
+        ],
+        "w": 1500,
+        "h": 1000,
+        "alpha": false
+      }
     ]
   }
 }

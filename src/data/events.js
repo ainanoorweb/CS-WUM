@@ -4,7 +4,11 @@
 import media from './events-media.json';
 
 export const HERO = media.hero;
-const pics = (slug) => media.events[slug] || [];
+// `order` lists photo indexes to show first: the lead (centre) photo, then the side pictures.
+const pics = (slug, order = []) => {
+  const all = media.events[slug] || [];
+  return [...order.map((i) => all[i]).filter(Boolean), ...all.filter((_, i) => !order.includes(i))];
+};
 
 // Lucide icon paths (24×24, 2px stroke, round caps) — no runtime icon dependency.
 export const ICONS = {
@@ -54,7 +58,7 @@ const fb = (url, label) => ({ type: 'facebook', url, label });
 
 export const EVENTS = [
   {
-    id: 'conference-2024', eventNumber: '01', categoryId: 'conferences', category: 'Conferences',
+    id: 'conference-2024', categoryId: 'conferences', category: 'Conferences',
     title: '1st International Conference on Emerging Trends and Challenges in Artificial Intelligence',
     date: '9–10 January 2024', status: 'held', featured: true,
     description: 'An international academic gathering exploring emerging developments, research opportunities, and challenges in Artificial Intelligence.',
@@ -62,41 +66,45 @@ export const EVENTS = [
     socialLinks: [fb('https://www.facebook.com/share/p/19MoCUusBA/', 'View on Facebook')],
   },
   {
-    id: 'conference-2025', eventNumber: '02', categoryId: 'conferences', category: 'Conferences',
+    id: 'conference-2025', categoryId: 'conferences', category: 'Conferences',
     title: '2nd International Conference on Artificial Intelligence, Computing & Data Science',
     subtitle: 'Global Academic Collaboration: Advancing Innovation',
     date: '25–26 November 2025', status: 'held', featured: true,
     description: 'A two-day international academic conference bringing together research, innovation, and global academic collaboration in Artificial Intelligence, Computing, and Data Science.',
-    images: pics('conference-2025'),
+    images: pics('conference-2025', [1, 7, 4, 10]),
     socialLinks: [
       fb('https://www.facebook.com/wumofficial/posts/global-academic-collaboration-advancing-innovation-2nd-international-conference/1329958662484302/', 'Official post on Facebook'),
       fb('https://www.facebook.com/share/p/1EchkWrxvp/', 'More photos on Facebook'),
     ],
   },
   {
-    id: 'conference-2026', eventNumber: '03', categoryId: 'conferences', category: 'Conferences',
-    title: 'International Conference 2026', date: '9 December 2026', status: 'upcoming',
-    description: 'An upcoming international academic gathering by the Institute of CS & IT, bringing together research, innovation, and academic exchange.',
+    id: 'conference-2026', categoryId: 'conferences', category: 'Conferences',
+    title: '3rd International Conference on Artificial Intelligence, Data Science and Computing Technologies (AIDSECT)',
+    date: '08–09 December 2026', status: 'held', featured: true,
+    location: 'Fatima Jinnah Hall, Katchery Campus',
+    mode: 'Hybrid mode',
+    description: 'The third international conference of the Institute of Computer Science & Information Technology, The Women University Multan, on Artificial Intelligence, Data Science and Computing Technologies.',
     images: pics('conference-2026'),
     socialLinks: [fb('https://www.facebook.com/share/p/1FW8dYHarR/', 'View on Facebook')],
   },
   {
-    id: 'tech-expo-2024', eventNumber: '04', categoryId: 'tech-expos', category: 'Tech Expos',
+    id: 'tech-expo-2024', categoryId: 'tech-expos', category: 'Tech Expos',
     title: 'Tech Expo 2024', subtitle: 'Final Year Project Exhibition', status: 'held', featured: true,
     description: "Explore student-led technology projects and innovative ideas presented through the Institute of CS & IT's final-year project exhibition.",
-    images: pics('tech-expo-2024'),
+    images: pics('tech-expo-2024', [1, 0, 4, 3]),
     socialLinks: [fb('https://www.facebook.com/wumofficial/posts/institute-of-computer-science-and-information-technology-organized-final-year-pr/930273559119483/', 'View on Facebook')],
   },
   {
-    id: 'tech-expo-2025', eventNumber: '05', categoryId: 'tech-expos', category: 'Tech Expos',
-    title: 'Tech Expo 2025', status: 'held',
+    id: 'tech-expo-2025', categoryId: 'tech-expos', category: 'Tech Expos',
+    title: 'Tech Expo 2025', subtitle: 'TECHXPO 2025 — Final Year Project Exhibition', status: 'held',
+    organizer: 'Focal person: Dr. Khadija Kanwal, Director Institute of CS & IT',
     description: 'A showcase of student innovation and emerging technology projects, highlighting creative solutions and practical applications developed by university students.',
     images: pics('tech-expo-2025'),
     socialLinks: [],
     externalSource: { url: 'https://iub.edu.pk/vc-prof-dr-muhammad-kamran-participated-as-a-special-guest-in-tech-expo-2025-held-at-womens-university-multan', label: 'External coverage (IUB)' },
   },
   {
-    id: 'tech-expo-2026', eventNumber: '06', categoryId: 'tech-expos', category: 'Tech Expos',
+    id: 'tech-expo-2026', categoryId: 'tech-expos', category: 'Tech Expos',
     title: 'Tech Expo 2026', status: 'held', featured: true,
     description: 'A platform for showcasing technological creativity, student projects, and innovative ideas from the CS & IT community.',
     images: pics('tech-expo-2026'),
@@ -107,31 +115,63 @@ export const EVENTS = [
     ],
   },
   {
-    id: 'convocation-7', eventNumber: '07', categoryId: 'convocations', category: 'Convocations',
+    id: 'convocation-7', categoryId: 'convocations', category: 'Convocations',
     title: '7th Convocation — Women University Multan', status: 'held', featured: true,
     location: 'Matital Campus, Women University Multan',
     description: 'A celebration of academic achievement, marking an important milestone in the educational journeys of Women University Multan graduates.',
-    images: pics('convocation-7'),
+    images: pics('convocation-7', [2, 1, 0]),
     socialLinks: [fb('https://www.facebook.com/wumofficial/posts/-women-university-multan-hosted-its-7th-convocation-at-matital-campus-the-women-/1051283760351795/', 'View on Facebook')],
   },
   {
-    id: 'convocation-8', eventNumber: '08', categoryId: 'convocations', category: 'Convocations',
+    id: 'convocation-8', categoryId: 'convocations', category: 'Convocations',
     title: '8th Convocation — Women University Multan', status: 'held',
     description: 'Celebrating the achievements, dedication, and academic accomplishments of Women University Multan graduates.',
     images: pics('convocation-8'),
     socialLinks: [fb('https://www.facebook.com/share/p/1EzW5UJAeA/', 'View on Facebook')],
   },
   {
-    id: 'react-native-seminar', eventNumber: '09', categoryId: 'seminars-workshops', category: 'Seminars & Workshops',
+    id: 'mou-net-rider', categoryId: 'mou-collaborations', category: 'MOU & Collaborations',
+    title: 'MOU with The Net Rider', subtitle: 'AI-based software house',
+    status: 'held',
+    description: 'The Net Rider, an AI-based software house, signs an MOU with The Women University Multan.',
+    images: pics('mou-net-rider'),
+    socialLinks: [
+      fb('https://www.facebook.com/YouthEmpowermentNest/posts/the-net-rider-ai-based-software-house-signs-mou-with-the-women-university-multan/122184424166969536/', 'View on Facebook'),
+      fb('https://www.facebook.com/watch/?v=2087930148742118', 'Watch the video'),
+    ],
+  },
+  {
+    id: 'mou-cs-zone', categoryId: 'mou-collaborations', category: 'MOU & Collaborations',
+    title: 'MOU with Cyber Zone', subtitle: 'CS Zone Private Limited',
+    status: 'held',
+    description: 'A Memorandum of Understanding between CS Zone Private Limited and the Institute of CS & IT, The Women University Multan.',
+    images: pics('mou-cs-zone'),
+    socialLinks: [],
+    externalSource: { url: 'https://cszone.pk/women-university-multan-mou/', label: 'Read on cszone.pk' },
+  },
+  {
+    id: 'react-native-seminar', categoryId: 'seminars-workshops', category: 'Seminars & Workshops',
     title: 'React Native — A Future Driven Technology', subtitle: 'One-Day Seminar',
     date: '29 May 2023', status: 'held', featured: true,
     location: 'Fatima Jinnah Hall, Katchery Campus',
     organizer: 'Institute of Computer Science & IT, WUM',
     description: 'An insightful seminar exploring React Native and its role in modern mobile application development, featuring Dr. Khawaja Tehseen Ahmed and an introduction to React Native by Ms. Humera Batool Gill.',
-    images: pics('react-native-seminar'),
+    images: pics('react-native-seminar', [3, 0, 1, 2]),
     socialLinks: [],
     officialSource: { url: 'https://wum.edu.pk/events/one-day-seminar-organized-by-institute-of-cs-it-wum-on-react-native-a-future-driven-technology/', label: 'Official source (wum.edu.pk)' },
   },
-];
+  {
+    id: 'pink-games-2026', categoryId: 'academic-student-events', category: 'Academic & Student Events',
+    title: 'Pride of WUM: Tayyaba Mansab Clinches Gold in Boxing at CM Punjab Pink Games 2026',
+    subtitle: 'Khelta Punjab Pink Games — Boxing (−75 kg), Punjab level',
+    date: '14 February 2026', status: 'held', featured: true,
+    organizer: 'Under supervision: Dr. Khadija Kanwal, Department of Computer Science & Information Technology',
+    description: 'Tayyaba Mansab won the gold medal in boxing (−75 kg) at the Punjab-level CM Punjab Pink Games 2026, and The Women University Multan held a grand welcome ceremony in honour of the gold medalist.',
+    images: pics('pink-games-2026', [1, 0, 2, 3]),
+    socialLinks: [],
+    officialSource: { url: 'https://wum.edu.pk/news/pride-of-wum-tayyaba-mansab-clinches-gold-in-boxing-at-cm-punjab-pink-games-2026/', label: 'Read on wum.edu.pk' },
+    externalSource: { url: 'https://wum.edu.pk/news/grand-welcome-ceremony-held-in-honour-of-gold-medalist-tayyaba-mansab-at-the-women-university-multan/', label: 'Welcome ceremony (wum.edu.pk)' },
+  },
+].map((ev, i) => ({ ...ev, eventNumber: String(i + 1).padStart(2, '0') }));
 
 export const eventsByCategory = (id) => (id === 'all' ? EVENTS : EVENTS.filter((e) => e.categoryId === id));
