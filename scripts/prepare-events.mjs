@@ -61,6 +61,15 @@ const heroMeta = await sharp(trimmed).metadata();
 for (const fmt of ['avif', 'webp', 'png']) {
   await sharp(trimmed).resize({ width: 1100, withoutEnlargement: true })[fmt === 'png' ? 'png' : fmt](fmt === 'png' ? { compressionLevel: 9 } : { quality: fmt === 'avif' ? 60 : 82 }).toFile(path.join(heroDir, `core.${fmt}`));
 }
+// solid silhouette of the asset (alpha thresholded + slightly grown): used as a CSS mask so the
+// EVENT letters never show through the asset's glassy, semi-transparent areas
+{
+  const a = await sharp(path.join(heroDir, 'core.png')).extractChannel('alpha').threshold(10).dilate(2).raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = a.info;
+  await sharp({ create: { width, height, channels: 3, background: '#fff' } })
+    .joinChannel(a.data, { raw: { width, height, channels: 1 } })
+    .png({ compressionLevel: 9 }).toFile(path.join(heroDir, 'core-mask.png'));
+}
 const hero = { w: heroMeta.width, h: heroMeta.height, ar: `${heroMeta.width} / ${heroMeta.height}`, avif: '/img/events/hero/core.avif', webp: '/img/events/hero/core.webp', png: '/img/events/hero/core.png' };
 
 // ---- events ----

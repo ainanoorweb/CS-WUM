@@ -164,6 +164,8 @@ function animate() {
   const labels = $$('.ev-cat__label');
   const letters = $$('.ev-hero__word .l');
   const asset = $('[data-ev-asset]');
+  const knock = $('[data-ev-knock]');
+  const body = [asset, knock]; // the character and its silhouette always move together
   const words = splitWords($('[data-ev-split]'));
   const items = $$('[data-ev-intro-item]');
   const arrow = $('[data-ev-arrow]');
@@ -174,7 +176,7 @@ function animate() {
   // ---- slide 1 entrance: word rises, cyborg arrives, orbit draws, chips pop and their sliders open
   gsap.timeline({ defaults: { ease: EASE.enter }, delay: 0.1 })
     .fromTo(letters, { yPercent: 40, autoAlpha: 0, filter: 'blur(14px)' }, { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.1, stagger: 0.07 }, 0)
-    .fromTo(asset, { y: 60, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 1.4, ease: 'power3.out' }, 0.2)
+    .fromTo(body, { y: 60, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 1.4, ease: 'power3.out' }, 0.2)
     .fromTo('[data-ev-orbit]', { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' }, 0.35)
     .fromTo(tiles, { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.7, stagger: 0.08, ease: 'back.out(1.8)' }, 0.75)
     // sliders open only while slide 1 is in view (a reload mid-page keeps them closed)
@@ -210,7 +212,7 @@ function animate() {
     tl.fromTo(layer, { y: 0 }, { y: () => H(), duration: 1 }, 0) // cancels the scroll: chips stay screen-fixed
       .fromTo(labels, OPEN, { ...SHUT, duration: 0.16, stagger: 0.012, ease: 'power2.in', immediateRender: false }, 0.02)
       .fromTo('[data-ev-hint]', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.08, immediateRender: false }, 0)
-      .fromTo(asset, { y: 0 }, { y: () => H() * 0.22, duration: 1, immediateRender: false }, 0)
+      .fromTo(body, { y: 0 }, { y: () => H() * 0.22, duration: 1, immediateRender: false }, 0)
       .fromTo('.ev-hero__title', { y: 0 }, { y: () => H() * 0.32, duration: 1, immediateRender: false }, 0)
       .fromTo(tiles, { scale: 1 }, { scale: 1.12, duration: 0.6, immediateRender: false }, 0.3);
     chips.forEach((chip, i) => {
@@ -222,7 +224,7 @@ function animate() {
     return () => {
       tl.scrollTrigger?.kill();
       tl.kill();
-      gsap.set([layer, ...chips, ...tiles, asset, '.ev-hero__title'], { clearProps: 'left,top,transform' });
+      gsap.set([layer, ...chips, ...tiles, ...body, '.ev-hero__title'], { clearProps: 'left,top,transform' });
     };
   });
 

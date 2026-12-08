@@ -95,6 +95,20 @@
     will-change: transform;
   }
 
+  /* the hero background, cut to the character's silhouette (same box as .ev-hero__asset):
+     sits between the EVENT word and the character so no letter shows through the glass */
+  .ev-hero__knock {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+      radial-gradient(circle min(31vw, 490px) at 50% 44%, rgb(160 195 255 / 0.5) 0%, rgb(90 140 255 / 0.17) 38%, transparent 68%),
+      radial-gradient(60% 70% at 50% 48%, #3f72ff 0%, #1d4cf2 34%, #0b2fd8 62%, #071f9e 100%);
+    -webkit-mask: url('/img/events/hero/core-mask.png') no-repeat 50% 100% / auto 88%;
+    mask: url('/img/events/hero/core-mask.png') no-repeat 50% 100% / auto 88%;
+    transform-origin: 50% 56%;
+    pointer-events: none;
+  }
   .ev-hero__asset {
     position: absolute;
     left: 50%;
@@ -385,6 +399,7 @@
   /* -------------------------------------------------- MOTION START STATES */
   .motion .ev-hero__word .l,
   .motion .ev-hero__asset,
+  .motion .ev-hero__knock,
   .motion .ev-hero__hint,
   .motion .ev-cat__tile,
   .motion .ev-cat__label,
@@ -430,6 +445,12 @@
     .ev-hero__title { padding-top: 0; place-items: start center; top: calc(var(--header-h) + 6vh); bottom: auto; }
     .ev-hero__word { font-size: 31vw; }
     .ev-hero__asset { height: auto; width: 116vw; top: calc(var(--header-h) + 9vh); bottom: auto; }
+    .ev-hero__knock {
+      -webkit-mask-size: 116vw auto;
+      mask-size: 116vw auto;
+      -webkit-mask-position: 50% calc(var(--header-h) + 9vh);
+      mask-position: 50% calc(var(--header-h) + 9vh);
+    }
     .ev-hero__hint { display: none; }
     .ev-hero::after {
       content: '';
