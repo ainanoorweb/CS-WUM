@@ -1,17 +1,44 @@
-// Achievements page data — single source for the hero orbit, the pinned story and
-// the mobile/reduced-motion list. Only supplied, verified content lives here.
+// Achievements page data — single source for the hero, the travelling story and the finale.
+// Only supplied, verified content lives here (hero copy is drawn from the records below).
 // To add details later: edit the record (description, date, links) and rebuild.
 // Photos come from achievements-media.json (written by `npm run achievements`).
 import media from './achievements-media.json';
 
-export const HOD = media.hod;
+export const BUST = media.bust; // HOD, upper chest, bottom edge rounded to the hero circle
+export const ELEMENTS = media.elements; // trophy, badge, medal, certificate (decoration only)
 const photo = (slug) => media.photos[slug] || null;
 
 const DEPT = 'Department of Computer Science & Information Technology';
 const UNI = 'The Women University Multan';
 const focal = (label = 'Focal Person') => ({ label, name: 'Dr. Khadija Kanwal', department: DEPT, university: UNI });
 
-// The three hero circles. `goTo` = the achievement each circle jumps to.
+// Hero: wordmark, three highlight bubbles on the ring, stacked heading, copy and three tags.
+export const HERO = {
+  wordmark: 'Achievements',
+  note: 'Focal person · Dr. Khadija Kanwal',
+  bubbles: [
+    { value: '06', unit: '', label: 'achievements' },
+    { value: 'Gold', unit: '', label: 'Pink Games 2026' },
+    { value: '4', unit: '', label: 'Google learning paths' },
+  ],
+  heading: ['Excellence', 'meets', 'impact'],
+  copy: 'Under the guidance of Dr. Khadija Kanwal, Director of the Institute of CS & IT, our students turn learning into recognition: Google career certificates, gold at the CM Punjab Pink Games 2026 and institutional initiatives such as Karvaan.',
+  cta: 'Explore the journey',
+};
+
+export const RIBBON = ['Our Achievements', 'Pride of WUM', 'Institute of CS & IT'];
+
+export const FINALE = {
+  heading: ['Excellence,', 'the WUM way.'],
+  sub: 'What will you achieve next?',
+  labels: ['Academic Excellence', 'Sports Achievements'],
+  links: [
+    { label: 'Meet the faculty', href: '/faculty/' },
+    { label: 'See our events', href: '/events/' },
+  ],
+};
+
+// The three hero tags. `goTo` = the achievement each circle jumps to.
 export const PILLARS = [
   { id: 'academic', label: 'Academic Excellence', icon: 'cap', goTo: 'google-career-certification' },
   { id: 'sports', label: 'Sports Achievements', icon: 'medal', goTo: 'tayyaba-mansab-gold' },

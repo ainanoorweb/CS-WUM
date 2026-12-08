@@ -1,7 +1,7 @@
 /**
  * Achievements asset pipeline.  `npm run achievements`
- *  - HOD transparent cutout (the travelling subject). Uses source/Achievements/hod-cutout.png
- *    when supplied, otherwise the cutout from the Faculty archive. Trimmed, alpha kept.
+ *  - HOD bust (upper chest, bottom edge rounded to the hero circle): source/Achievements/hod-bust.png.
+ *  - Decorative award objects: source/Achievements/elements/<name>.png (trophy, badge, medal, certificate).
  *  - Achievement photos from source/Achievements/photos/<NN>-<slug>.jpg (AVIF + WebP, 2 widths).
  *  - Writes src/data/achievements-media.json. Source files are never modified.
  */
@@ -13,29 +13,35 @@ import sharp from 'sharp';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'source/Achievements');
 const OUT = path.join(ROOT, 'public/img/achievements');
-const HOD_CANDIDATES = [
-  path.join(SRC, 'hod-cutout.png'),
-  path.join(ROOT, 'source/Faculty/Elemets/802007924_2097649827525318_6054416726177549977_n.png'),
-];
-
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
-// ---- HOD cutout ----
-const hodSrc = HOD_CANDIDATES.find((f) => fs.existsSync(f) && fs.statSync(f).size > 1024);
-if (!hodSrc) throw new Error('HOD cutout not found (expected source/Achievements/hod-cutout.png)');
-const trimmed = await sharp(hodSrc).trim({ threshold: 4 }).png().toBuffer();
-const hm = await sharp(trimmed).metadata();
-const hod = { w: hm.width, h: hm.height, source: path.relative(ROOT, hodSrc), avif: [], webp: [], png: '' };
-for (const w of [640, 1100].filter((w) => w <= hm.width).concat(hm.width < 640 ? [hm.width] : [])) {
-  for (const fmt of ['avif', 'webp']) {
-    const name = `hod-${w}.${fmt}`;
-    await sharp(trimmed).resize({ width: w })[fmt]({ quality: fmt === 'avif' ? 58 : 82 }).toFile(path.join(OUT, name));
-    hod[fmt].push({ w, src: `/img/achievements/${name}` });
+// ---- HOD bust (travelling subject of the page) ----
+const bustSrc = path.join(SRC, 'hod-bust.png');
+let bust = null;
+if (fs.existsSync(bustSrc)) {
+  const bm = await sharp(bustSrc).metadata();
+  bust = { w: bm.width, h: bm.height, avif: [], webp: [] };
+  for (const w of [380, 760]) {
+    for (const fmt of ['avif', 'webp']) {
+      const name = `hod-bust-${w}.${fmt}`;
+      await sharp(bustSrc).resize({ width: w })[fmt]({ quality: fmt === 'avif' ? 60 : 84 }).toFile(path.join(OUT, name));
+      bust[fmt].push({ w, src: `/img/achievements/${name}` });
+    }
   }
 }
-await sharp(trimmed).resize({ width: 1100, withoutEnlargement: true }).png({ compressionLevel: 9 }).toFile(path.join(OUT, 'hod.png'));
-hod.png = '/img/achievements/hod.png';
+
+// ---- award objects (decoration) ----
+const elements = {};
+const elDir = path.join(SRC, 'elements');
+for (const f of fs.existsSync(elDir) ? fs.readdirSync(elDir).sort() : []) {
+  if (!/\.png$/i.test(f)) continue;
+  const name = f.replace(/\.png$/i, '');
+  const meta = await sharp(path.join(elDir, f)).metadata();
+  const w = Math.min(480, meta.width);
+  await sharp(path.join(elDir, f)).resize({ width: w }).webp({ quality: 82, alphaQuality: 90 }).toFile(path.join(OUT, `el-${name}.webp`));
+  elements[name] = { w, h: Math.round((meta.height * w) / meta.width), src: `/img/achievements/el-${name}.webp` };
+}
 
 // ---- photos ----
 const photos = {};
@@ -57,5 +63,5 @@ for (const f of fs.existsSync(photoDir) ? fs.readdirSync(photoDir).sort() : []) 
   console.log(slug.padEnd(34), `${meta.width}×${meta.height}`);
 }
 
-fs.writeFileSync(path.join(ROOT, 'src/data/achievements-media.json'), JSON.stringify({ hod, photos }, null, 2));
-console.log('hod', `${hod.w}×${hod.h}`, 'from', hod.source);
+fs.writeFileSync(path.join(ROOT, 'src/data/achievements-media.json'), JSON.stringify({ bust, elements, photos }, null, 2));
+console.log('bust', bust ? `${bust.w}×${bust.h}` : 'missing (source/Achievements/hod-bust.png)', '· elements', Object.keys(elements).join(', '));

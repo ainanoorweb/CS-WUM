@@ -105,25 +105,20 @@ and swings the "FACULTY · 2026" tag with scroll velocity.
 # Achievements (`/achievements/`)
 
 **Intro:**
-- The WUM wordmark drops in.
-- The HOD cutout rises (`yPercent` 26 → 0).
-- The ring draws.
-- The three pillars swing into place on the orbit (`--a`).
-- The heading lines slide up, then the text fades in.
+- The "ACHIEVEMENTS" wordmark reveals letter by letter in the centre, then moves to the top.
+- The full ring draws (`pathLength` 1 → 0 offset) and the HOD medallion rises into the circle.
+- The 3 highlight bubbles swing out on their arms around the left edge of the circle.
+- The heading lines slide up in a stair-step; the copy, note and tag bar fade in.
+- **Idle:** the orbit dot rotates; cursor parallax on the glow, dots and bubbles; the medallion floats.
 
-**Pinned timeline** (desktop, at least 761 px wide, scrub 0.8, about 0.72 vh per timeline second):
-- **A (0–1.3):** the hero lifts away. The ribbon's `startOffset` scrolls, the orbit spins out and the cutout lifts to slot 0.
-- **B (from 1.3, 1.25 s per card):** each card slides in from the side opposite the cutout. Then:
-  - the media clip-path reveals
-  - the body text staggers in
-  - the badge pops (sport card)
-  - the card exits while the cutout moves to the next slot (left/right alternating)
-- **C (finale):** the cutout centres and the orbit returns (discs counter-scaled), and the closing line rises.
-- The step counter follows the timeline's `onUpdate`, so it never runs ahead of the scrub.
+**Journey** (desktop, scrubbed, timeline units = viewport heights):
+- **Hero → ribbon:** the hero lifts away, the blue ribbon text scrolls along its arc (`startOffset`) and the medallion drops into the story.
+- **Story (one step per card):** the card rises in with a small tilt, holds, then leaves upwards. Between cards the medallion swings to the other side with a dip, like the bottle in the reference. A dotted path draws, the big step number drifts, and the counter + progress bar follow the scroll.
+- **Finale:** the heading and subline rise; the two mini medallions (yellow and navy) rise beside the main one, which lands in the centre slot; trophy, badge, medal and certificate fly in at different sizes, rotations and blur (depth) and follow the cursor; labels and links fade in.
 
-**Mobile (760 px and below):** stacked flow, a ribbon scrub, card and media reveals. The ring and orbit are hidden.
+**Mobile (760 px and below):** stacked flow with simple reveals; no fixed medallion.
 
-**Reduced motion:** a static layout. The pin is never created.
+**Reduced motion:** a static layout; no scrub, parallax or float.
 
 ## Contact (`/contact/`)
 

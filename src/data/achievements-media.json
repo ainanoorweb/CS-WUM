@@ -1,21 +1,49 @@
 {
-  "hod": {
-    "w": 1024,
-    "h": 1064,
-    "source": "source/Faculty/Elemets/802007924_2097649827525318_6054416726177549977_n.png",
+  "bust": {
+    "w": 760,
+    "h": 800,
     "avif": [
       {
-        "w": 640,
-        "src": "/img/achievements/hod-640.avif"
+        "w": 380,
+        "src": "/img/achievements/hod-bust-380.avif"
+      },
+      {
+        "w": 760,
+        "src": "/img/achievements/hod-bust-760.avif"
       }
     ],
     "webp": [
       {
-        "w": 640,
-        "src": "/img/achievements/hod-640.webp"
+        "w": 380,
+        "src": "/img/achievements/hod-bust-380.webp"
+      },
+      {
+        "w": 760,
+        "src": "/img/achievements/hod-bust-760.webp"
       }
-    ],
-    "png": "/img/achievements/hod.png"
+    ]
+  },
+  "elements": {
+    "badge": {
+      "w": 480,
+      "h": 545,
+      "src": "/img/achievements/el-badge.webp"
+    },
+    "certificate": {
+      "w": 480,
+      "h": 337,
+      "src": "/img/achievements/el-certificate.webp"
+    },
+    "medal": {
+      "w": 480,
+      "h": 905,
+      "src": "/img/achievements/el-medal.webp"
+    },
+    "trophy": {
+      "w": 480,
+      "h": 729,
+      "src": "/img/achievements/el-trophy.webp"
+    }
   },
   "photos": {
     "google-career-certificates": {

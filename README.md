@@ -123,18 +123,19 @@ Source photos are never modified, and no event photo or link is ever invented.
 
 ## Achievements page (`/achievements/`)
 
-- **Content:** `src/data/achievements.js` holds `HOD`, `PILLARS` and `ACHIEVEMENTS`.
+- **Content:** `src/data/achievements.js` holds `HERO` (wordmark, 3 bubble highlights, heading, copy), `RIBBON`, `PILLARS` (the 3 tags), `FINALE` and `ACHIEVEMENTS`.
   - Edit a card's `title`, `date`, `description[]` and `links[]` there.
   - A card with `links: []` shows "Official details coming soon".
   - Cards 4–6 use designed visuals (`visual: 'dashboard' | 'live' | 'deploy'`), not photos.
 - **Images:** run `npm run achievements` (`scripts/prepare-achievements.mjs`). It writes AVIF/WebP to `public/img/achievements/` and `src/data/achievements-media.json`.
   - Each photo maps to exactly one card by filename slug. Never swap them.
-  - To replace the HOD cutout, put a transparent PNG at `source/Achievements/hod-cutout.png` and rerun the script.
+  - HOD bust (upper chest, round bottom edge): `source/Achievements/hod-bust.png` (760×800, transparent).
+  - Finale decorations: `source/Achievements/elements/{trophy,badge,medal,certificate}.png`.
 - **Motion:**
-  - On desktop, one pinned, scrubbed timeline moves the cutout from the hero through each card to the finale.
-  - On mobile (≤760 px), the cards stack.
+  - On desktop (761 px and wider), one fixed HOD medallion travels from the hero circle down through every card (alternating sides) into the finale trio.
+  - On mobile (760 px and below), the hero stacks and the cards become a list.
   - With reduced motion, everything is shown statically.
-  - Deep links work with `#ach-<id>`.
+  - Deep links work with `#ach-<id>`; the hero tags jump to the first card of their category.
 
 ## Contact (`/contact/`) and FAQ (`/faq/`)
 
