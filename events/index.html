@@ -25,51 +25,61 @@
     </script>
     <link rel="stylesheet" href="/src/styles/main.css" />
     <link rel="stylesheet" href="/src/styles/pages/events.css" />
+    <link rel="stylesheet" href="/src/styles/pages/events-hero.css" />
   </head>
   <body class="page-events">
     <!-- @include header -->
 
     <main id="main">
-      <!-- ========================= HERO (Cloud9-inspired) ========================= -->
-      <section class="ev-hero" data-ev-hero aria-label="Events">
-        <div class="ev-hero__bg" aria-hidden="true">
-          <span class="ev-hero__glow"></span>
-          <span class="ev-hero__grid"></span>
-          <div class="grain"></div>
-        </div>
-
-        <div class="ev-hero__stage">
-          <div class="ev-hero__col ev-hero__col--left" data-side="left" aria-label="Event categories"></div>
-
-          <div class="ev-hero__center">
-            <h1 class="ev-hero__title" data-ev-title>
-              <span class="ev-hero__word" aria-hidden="true">
-                <span class="l">E</span><span class="l">V</span><span class="l">E</span><span class="l">N</span><span class="l">T</span><span class="l">S</span>
-              </span>
-              <span class="visually-hidden">Events</span>
-            </h1>
-            <figure class="ev-hero__asset" data-ev-asset>
-              <picture>
-                <source type="image/avif" srcset="{{base}}img/events/hero/core.avif" />
-                <source type="image/webp" srcset="{{base}}img/events/hero/core.webp" />
-                <img src="{{base}}img/events/hero/core.png" alt="" width="1170" height="1242" fetchpriority="high" decoding="async" />
-              </picture>
-            </figure>
-            <p class="ev-hero__hint" data-ev-hint><span>Scroll to explore</span></p>
+      <!-- ============ OPENING: slide 1 (blue hero) → slide 2 (intro) ============
+           The six category chips live in one shared layer: on load they open beside
+           their icons; on scroll the labels close into the icons and the icons float
+           (screen-fixed) onto the slide-2 ellipse while slide 1 scrolls away. -->
+      <div class="ev-open" data-ev-open>
+        <section class="ev-hero" data-ev-hero aria-labelledby="ev-hero-title">
+          <div class="ev-hero__bg" aria-hidden="true">
+            <span class="ev-hero__glow"></span>
+            <div class="grain"></div>
           </div>
+          <svg class="ev-hero__orbit" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+            <ellipse data-ev-orbit cx="720" cy="390" rx="590" ry="215" transform="rotate(-9 720 390)" pathLength="100" />
+          </svg>
+          <h1 class="ev-hero__title" id="ev-hero-title">
+            <span class="ev-hero__word" aria-hidden="true" data-ev-word><span class="l">E</span><span class="l">V</span><span class="l">E</span><span class="l">N</span><span class="l">T</span></span>
+            <span class="visually-hidden">Events</span>
+          </h1>
+          <figure class="ev-hero__asset" data-ev-asset>
+            <picture>
+              <source type="image/avif" srcset="{{base}}img/events/hero/core.avif" />
+              <source type="image/webp" srcset="{{base}}img/events/hero/core.webp" />
+              <img src="{{base}}img/events/hero/core.png" alt="" width="1100" height="1168" fetchpriority="high" decoding="async" />
+            </picture>
+          </figure>
+          <p class="ev-hero__hint" data-ev-hint aria-hidden="true">Scroll</p>
+        </section>
 
-          <div class="ev-hero__col ev-hero__col--right" data-side="right" aria-label="Event categories"></div>
-        </div>
-      </section>
+        <section class="ev-intro" data-ev-intro aria-labelledby="ev-intro-h">
+          <div class="ev-intro__bg" aria-hidden="true"></div>
+          <div class="ev-intro__ring" aria-hidden="true"></div>
+          <!-- static icons for reduced motion (the travelling chips land here otherwise) -->
+          <div class="ev-intro__icons" data-ev-static-icons aria-hidden="true"></div>
+          <div class="ev-intro__content">
+            <span class="ev-intro__arrow" data-ev-arrow aria-hidden="true"></span>
+            <p class="ev-intro__eyebrow" data-ev-intro-item>Events at CS &amp; IT</p>
+            <h2 class="ev-intro__h" id="ev-intro-h" data-ev-split>Where ideas meet action</h2>
+            <p class="ev-intro__p" data-ev-intro-item>
+              From international conferences and technology exhibitions to academic celebrations,
+              our events bring together ideas, innovation, collaboration, and achievement.
+            </p>
+            <a class="ev-intro__cta" href="#events/all" data-ev-explore data-ev-intro-item>
+              <span>Explore Events</span>
+              <span class="ev-intro__cta-ic" aria-hidden="true"></span>
+            </a>
+          </div>
+        </section>
 
-      <!-- ===================== TRANSITION — editorial reveal ====================== -->
-      <section class="ev-bridge" data-ev-bridge aria-labelledby="ev-bridge-h">
-        <h2 class="ev-bridge__h" id="ev-bridge-h" data-splitlines>Where ideas meet action</h2>
-        <p class="ev-bridge__p" data-ev-fade>
-          From international conferences and technology exhibitions to academic celebrations, our
-          events bring together ideas, innovation, collaboration, and achievement.
-        </p>
-      </section>
+        <div class="ev-chips" data-ev-chips aria-label="Event categories" role="group"></div>
+      </div>
 
       <!-- ===================== EVENT COLLECTION (Juice-inspired) ================== -->
       <section class="ev-collection" data-ev-collection aria-label="Event collection">

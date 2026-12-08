@@ -1,0 +1,442 @@
+@layer pages {
+  /* =========================================================================
+     EVENTS — OPENING (two slides that share one layer of category chips)
+     Slide 1  .ev-hero   electric-blue stage: giant EVENT word, the cyborg in front,
+                         an orbit line and six chips (icon tile + label slider).
+     Slide 2  .ev-intro  light glass stage: an ellipse ring the six icons sit on,
+                         arrow → eyebrow → heading → copy → Explore Events.
+     Motion (events.js): on scroll the labels close into their icons and the
+     icons stay screen-fixed while they glide onto the slide-2 ellipse.
+     Chip positions are viewport percentages (see CATEGORY_POS in events.js).
+     ========================================================================= */
+  .ev-open {
+    --tile: clamp(48px, 4.2vw, 64px);
+    --navy: #0a1440;
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* ------------------------------------------------------------- SLIDE 1 */
+  .ev-hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 620px;
+    overflow: hidden;
+    background: #0b2fd8;
+    color: var(--c-white);
+  }
+  .ev-hero__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 70% at 50% 48%, #3f72ff 0%, #1d4cf2 34%, #0b2fd8 62%, #071f9e 100%);
+  }
+  .ev-hero__glow {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    width: 62vw;
+    height: 62vw;
+    max-width: 980px;
+    max-height: 980px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(160 195 255 / 0.55) 0%, rgb(90 140 255 / 0.18) 38%, transparent 68%);
+    filter: blur(10px);
+  }
+  .ev-hero__bg .grain {
+    opacity: 0.08;
+  }
+  .ev-hero__orbit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: visible;
+  }
+  .ev-hero__orbit ellipse {
+    fill: none;
+    stroke: rgb(185 210 255 / 0.6);
+    stroke-width: 1.6;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 6px rgb(140 185 255 / 0.9));
+  }
+
+  .ev-hero__title {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding-top: 6vh;
+    pointer-events: none;
+  }
+  .ev-hero__word {
+    display: flex;
+    font-family: var(--f-ui);
+    font-weight: 700;
+    font-size: min(23.5vw, 50vh);
+    line-height: 0.8;
+    letter-spacing: -0.035em;
+    transform: scaleY(1.28);
+    color: #f4f7ff;
+    text-shadow: 0 0 60px rgb(150 190 255 / 0.45);
+  }
+  .ev-hero__word .l {
+    display: block;
+    background: linear-gradient(180deg, #ffffff 30%, #d9e3ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    will-change: transform;
+  }
+
+  .ev-hero__asset {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 3;
+    height: 88%;
+    aspect-ratio: 1100 / 1168;
+    margin: 0;
+    translate: -50% 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 97%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 97%);
+    filter: drop-shadow(0 30px 60px rgb(0 10 60 / 0.45));
+    pointer-events: none;
+  }
+  .ev-hero__asset img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .ev-hero__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    z-index: 4;
+    translate: -50% 0;
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.8);
+  }
+  .ev-hero__hint::after {
+    content: '';
+    width: 1.5px;
+    height: 34px;
+    background: linear-gradient(rgb(255 255 255 / 0.9), transparent);
+    animation: ev-hint 1.8s var(--ease-out) infinite;
+    transform-origin: top;
+  }
+  @keyframes ev-hint {
+    0% { transform: scaleY(0); }
+    50% { transform: scaleY(1); }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+
+  /* ------------------------------------------------------------- SLIDE 2 */
+  .ev-intro {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 620px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: var(--navy);
+  }
+  .ev-intro__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(40% 50% at 8% 20%, rgb(255 255 255 / 0.85), transparent 70%),
+      radial-gradient(35% 45% at 92% 85%, rgb(255 255 255 / 0.7), transparent 70%),
+      radial-gradient(50% 60% at 85% 10%, rgb(196 210 255 / 0.7), transparent 70%),
+      radial-gradient(45% 55% at 12% 90%, rgb(190 205 255 / 0.65), transparent 70%),
+      linear-gradient(180deg, #e7ecfd 0%, #e3e9fd 100%);
+  }
+  /* glass ellipse — the six icons sit on its rim */
+  .ev-intro__ring {
+    position: absolute;
+    left: 9.2%;
+    right: 8.5%;
+    top: 9%;
+    bottom: 9%;
+    width: auto;
+    height: auto;
+    border-radius: 50%;
+    border: 1.5px solid rgb(255 255 255 / 0.95);
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.22) 70%, rgb(255 255 255 / 0.08));
+    box-shadow:
+      0 0 0 1px rgb(150 170 255 / 0.18),
+      0 30px 80px -30px rgb(60 90 220 / 0.35),
+      inset 0 0 70px rgb(255 255 255 / 0.55);
+  }
+  .ev-intro__icons {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  .ev-intro__content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    gap: clamp(12px, 2.2vh, 22px);
+    max-width: min(760px, 62vw);
+    padding: 0 20px;
+    text-align: center;
+  }
+  .ev-intro__arrow {
+    width: 2px;
+    height: clamp(34px, 6vh, 56px);
+    margin-bottom: 1vh;
+    background: linear-gradient(transparent, var(--c-blue));
+    position: relative;
+  }
+  .ev-intro__arrow::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 12px;
+    height: 12px;
+    border-right: 2px solid var(--c-blue);
+    border-bottom: 2px solid var(--c-blue);
+    translate: -50% 0;
+    rotate: 45deg;
+  }
+  .ev-intro__eyebrow {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+    font-weight: 500;
+    color: #3a4466;
+  }
+  .ev-intro__h {
+    margin: 0;
+    font-family: var(--f-ui);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 5.4vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+    text-wrap: balance;
+  }
+  .ev-intro__h .w {
+    display: inline-block;
+    will-change: transform, filter;
+  }
+  .ev-intro__p {
+    margin: 0;
+    max-width: 52ch;
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    line-height: 1.55;
+    color: #485275;
+  }
+  .ev-intro__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 1.4vh;
+    padding: 10px 10px 10px 30px;
+    border-radius: var(--r-pill);
+    background: linear-gradient(135deg, #1747e8 0%, #3768ff 100%);
+    color: var(--c-white);
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    box-shadow: 0 18px 40px -12px rgb(30 75 240 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.25);
+    transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1);
+  }
+  .ev-intro__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 50px -12px rgb(30 75 240 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+  .ev-intro__cta-ic {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--c-white);
+    color: #1747e8;
+    transition: transform var(--dur-1) var(--ease-out);
+  }
+  .ev-intro__cta-ic::before {
+    content: '→';
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .ev-intro__cta:hover .ev-intro__cta-ic {
+    transform: translateX(3px);
+  }
+
+  /* -------------------------------------------------- CATEGORY CHIPS (shared) */
+  .ev-chips {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    min-height: 620px;
+    z-index: 6;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .ev-cat {
+    position: absolute;
+    left: var(--ax);
+    top: var(--ay);
+    display: flex;
+    align-items: center;
+    margin: calc(var(--tile) / -2) 0 0 calc(var(--tile) / -2);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .ev-cat__tile {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    flex: none;
+    border-radius: calc(var(--tile) * 0.24);
+    background: var(--c-white);
+    color: #1747e8;
+    box-shadow: 0 12px 28px -10px rgb(8 24 110 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.8);
+    transition: transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1);
+  }
+  .ev-cat__tile svg {
+    width: 46%;
+    height: 46%;
+  }
+  .ev-cat:hover .ev-cat__tile,
+  .ev-cat:focus-visible .ev-cat__tile {
+    transform: translateY(-3px) scale(1.05);
+  }
+  .ev-cat:focus-visible {
+    outline: none;
+  }
+  .ev-cat:focus-visible .ev-cat__tile {
+    box-shadow: 0 0 0 3px var(--c-yellow), 0 12px 28px -10px rgb(8 24 110 / 0.55);
+  }
+  /* the slider that opens beside the icon */
+  .ev-cat__label {
+    display: flex;
+    align-items: center;
+    min-height: var(--tile);
+    max-width: 10.5em;
+    margin-left: calc(var(--tile) * -0.24);
+    padding: 6px 22px 6px calc(var(--tile) * 0.24 + 16px);
+    border-radius: 0 calc(var(--tile) * 0.24) calc(var(--tile) * 0.24) 0;
+    background: linear-gradient(90deg, rgb(110 150 255 / 0.42), rgb(80 125 255 / 0.28));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 0 0 1px rgb(255 255 255 / 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--c-white);
+    font-weight: 600;
+    font-size: clamp(0.86rem, 1.05vw, 1.05rem);
+    line-height: 1.15;
+  }
+
+  /* -------------------------------------------------- MOTION START STATES */
+  .motion .ev-hero__word .l,
+  .motion .ev-hero__asset,
+  .motion .ev-hero__hint,
+  .motion .ev-cat__tile,
+  .motion .ev-cat__label,
+  .motion .ev-intro__ring,
+  .motion .ev-intro__arrow,
+  .motion [data-ev-intro-item],
+  .motion .ev-intro__h { opacity: 0; }
+  .motion .ev-hero__orbit ellipse { stroke-dasharray: 100; stroke-dashoffset: 100; }
+
+  /* -------------------------------------------------- REDUCED MOTION (desktop) */
+  .reduced .ev-intro__icons { display: block; }
+  .ev-intro__icon {
+    position: absolute;
+    left: var(--bx);
+    top: var(--by);
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    margin: calc(var(--tile) / -2) 0 0 calc(var(--tile) / -2);
+    border-radius: calc(var(--tile) * 0.24);
+    background: var(--c-white);
+    color: #1747e8;
+    box-shadow: 0 12px 28px -12px rgb(30 60 200 / 0.4);
+  }
+  .ev-intro__icon svg {
+    width: 46%;
+    height: 46%;
+  }
+  .reduced .ev-hero__hint::after { animation: none; }
+
+  /* -------------------------------------------------- RESPONSIVE */
+  @media (max-width: 1100px) {
+    .ev-cat__label { max-width: 8.5em; padding-right: 16px; }
+    .ev-intro__content { max-width: 66vw; }
+  }
+  /* phones: chips become a two-column grid at the foot of slide 1; no travel */
+  @media (max-width: 760px) {
+    .ev-open { --tile: 42px; }
+    .ev-hero,
+    .ev-chips { min-height: 560px; }
+    .ev-hero__title { padding-top: 0; place-items: start center; top: calc(var(--header-h) + 6vh); bottom: auto; }
+    .ev-hero__word { font-size: 25vw; }
+    .ev-hero__asset { height: auto; width: 116vw; top: calc(var(--header-h) + 9vh); bottom: auto; }
+    .ev-hero__hint { display: none; }
+    .ev-hero::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 50%;
+      z-index: 4;
+      background: linear-gradient(transparent, rgb(7 31 158 / 0.94) 50%);
+    }
+    .ev-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-content: end;
+      gap: 10px;
+      padding: 0 14px 22px;
+      will-change: auto;
+    }
+    .ev-cat {
+      position: static;
+      margin: 0;
+      min-width: 0;
+      color: var(--c-white);
+    }
+    .ev-cat__label {
+      flex: 1;
+      min-width: 0;
+      max-width: none;
+      font-size: 0.78rem;
+      padding-right: 8px;
+    }
+    .ev-intro { min-height: 0; height: auto; padding: 72px 0 88px; }
+    .ev-intro__ring { left: -18%; right: -18%; top: 4%; bottom: 4%; }
+    .ev-intro__content { max-width: 100%; padding: 0 22px; }
+    .ev-intro__icons { display: none !important; }
+  }
+}

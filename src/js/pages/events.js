@@ -1,15 +1,18 @@
 /**
- * Events page — Cloud9-inspired hero (central asset + six category panels that
- * expand on a pinned, scrubbed scroll) → editorial bridge → Juice-inspired event
- * exhibition (sticky media, masked image reveals, category filter + deep links).
- * All content comes from src/data/events.js. Reduced-motion gets a static layout.
+ * Events page
+ *  Opening — slide 1 (blue EVENT stage, cyborg, six category chips whose label
+ *  sliders open beside their icons) → slide 2 (light glass ellipse + intro copy).
+ *  On scroll the labels close into the icons and the icons stay screen-fixed while
+ *  they glide onto the slide-2 ellipse; the arrow drops in and the copy resolves.
+ *  Then the Juice-inspired exhibition (sticky media, masked reveals, filter + deep links).
+ * All content comes from src/data/events.js. Reduced motion gets a static layout.
  */
 import { initLenis, scrollTo } from '../core/lenis.js';
 import { initHeader } from '../core/header.js';
 import { initFooter } from '../core/footer.js';
 import { gsap, ScrollTrigger } from '../core/gsap.js';
 import { $, $$, onFontsAndImages } from '../core/utils.js';
-import { EASE, prefersReducedMotion, isMobile } from '../core/motion.js';
+import { EASE, prefersReducedMotion } from '../core/motion.js';
 import { CATEGORIES, EVENTS, ICONS, eventsByCategory } from '../../data/events.js';
 
 const BASE = import.meta.env.BASE_URL || '/';
@@ -31,23 +34,37 @@ function picture(img, { alt = '', sizes = '100vw', cls = '', eager = false } = {
   </picture>`;
 }
 
-/* ============================ HERO PANELS ============================ */
-function renderPanels() {
-  const cols = { left: $('[data-side="left"]'), right: $('[data-side="right"]') };
+/* ============================ OPENING CHIPS ============================ */
+// Tile centres as viewport percentages: [slide-1 x, y, slide-2 x, y] (from the approved overviews).
+const CATEGORY_POS = {
+  conferences: [14.2, 26.7, 16.6, 26],
+  'tech-expos': [5.6, 51.8, 9.2, 49.6],
+  convocations: [13.6, 76, 18, 76.6],
+  'mou-collaborations': [74.5, 23.9, 82, 24],
+  'seminars-workshops': [82.4, 49.5, 91.4, 50],
+  'academic-student-events': [75.5, 72, 83, 76.6],
+};
+
+function renderChips() {
+  const layer = $('[data-ev-chips]');
+  const statics = $('[data-ev-static-icons]');
   CATEGORIES.forEach((c, i) => {
+    const [ax, ay, bx, by] = CATEGORY_POS[c.id] || [50, 50, 50, 50];
     const count = eventsByCategory(c.id).length;
-    const panel = el(`
-      <button class="ev-panel" data-panel="${c.id}" style="--i:${i}"
-        aria-label="${esc(c.label)} — ${count} event${count === 1 ? '' : 's'}. View category">
-        <span class="ev-panel__chip">${icon(c.icon, 'ev-panel__icon')}<span class="ev-panel__label">${esc(c.label)}</span></span>
-        <span class="ev-panel__body">
-          <span class="ev-panel__tag">${esc(c.tag)}</span>
-          <span class="ev-panel__desc">${esc(c.description)}</span>
-          <span class="ev-panel__go">${count ? `${count} event${count === 1 ? '' : 's'}` : 'Coming soon'} ${icon('arrow', 'ev-panel__arrow')}</span>
-        </span>
+    const status = count ? `${count} event${count === 1 ? '' : 's'}` : 'coming soon';
+    const chip = el(`
+      <button class="ev-cat" type="button" data-cat-chip="${c.id}" style="--ax:${ax}%;--ay:${ay}%;--bx:${bx}%;--by:${by}%;--i:${i}"
+        aria-label="${esc(c.label)}, ${status}" title="${esc(c.label)}">
+        <span class="ev-cat__tile">${icon(c.icon)}</span>
+        <span class="ev-cat__label" aria-hidden="true">${esc(c.label)}</span>
       </button>`);
-    panel.addEventListener('click', () => selectCategory(c.id, { scroll: true }));
-    cols[c.side].appendChild(panel);
+    chip.addEventListener('click', () => selectCategory(c.id, { scroll: true }));
+    layer.appendChild(chip);
+    statics.appendChild(el(`<span class="ev-intro__icon" style="--bx:${bx}%;--by:${by}%">${icon(c.icon)}</span>`));
+  });
+  $('[data-ev-explore]').addEventListener('click', (e) => {
+    e.preventDefault();
+    selectCategory('all', { scroll: true });
   });
 }
 
@@ -113,7 +130,7 @@ let active = 'all';
 function selectCategory(id, { scroll = false, push = true } = {}) {
   active = id;
   $$('[data-chip]').forEach((c) => c.classList.toggle('is-active', c.dataset.chip === id));
-  $$('[data-panel]').forEach((p) => p.classList.toggle('is-active', p.dataset.panel === id));
+  $$('[data-cat-chip]').forEach((p) => p.classList.toggle('is-active', p.dataset.catChip === id));
   const chapters = $$('[data-chapter]');
   let shown = 0;
   chapters.forEach((ch) => {
@@ -131,53 +148,84 @@ function selectCategory(id, { scroll = false, push = true } = {}) {
 }
 
 /* ============================ ANIMATION ============================ */
+function splitWords(node) {
+  const words = node.textContent.trim().split(/\s+/);
+  node.innerHTML = words.map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
+  return node.querySelectorAll('.w');
+}
+
 function animate() {
+  const open = $('[data-ev-open]');
   const hero = $('[data-ev-hero]');
+  const intro = $('[data-ev-intro]');
+  const layer = $('[data-ev-chips]');
+  const chips = $$('.ev-cat');
+  const tiles = $$('.ev-cat__tile');
+  const labels = $$('.ev-cat__label');
   const letters = $$('.ev-hero__word .l');
   const asset = $('[data-ev-asset]');
-  const panels = $$('.ev-panel');
+  const words = splitWords($('[data-ev-split]'));
+  const items = $$('[data-ev-intro-item]');
+  const arrow = $('[data-ev-arrow]');
+  const ring = $('.ev-intro__ring');
+  const OPEN = { clipPath: 'inset(0% 0% 0% 0%)', x: 0, autoAlpha: 1 };
+  const SHUT = { clipPath: 'inset(0% 100% 0% 0%)', x: -18, autoAlpha: 0 };
 
-  // intro
-  const intro = gsap.timeline({ defaults: { ease: EASE.enter }, delay: 0.15 });
-  intro
-    .fromTo(letters, { yPercent: 115 }, { yPercent: 0, duration: 1.0, stagger: 0.06 }, 0)
-    .fromTo(asset, { yPercent: 18, scale: 0.86, autoAlpha: 0 }, { yPercent: 0, scale: 1, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.25)
-    .fromTo('.ev-panel__chip', { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.07 }, 0.5)
-    .fromTo('[data-ev-hint]', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 1.1);
+  // ---- slide 1 entrance: word rises, cyborg arrives, orbit draws, chips pop and their sliders open
+  gsap.timeline({ defaults: { ease: EASE.enter }, delay: 0.1 })
+    .fromTo(letters, { yPercent: 40, autoAlpha: 0, filter: 'blur(14px)' }, { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.1, stagger: 0.07 }, 0)
+    .fromTo(asset, { y: 60, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 1.4, ease: 'power3.out' }, 0.2)
+    .fromTo('[data-ev-orbit]', { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' }, 0.35)
+    .fromTo(tiles, { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.7, stagger: 0.08, ease: 'back.out(1.8)' }, 0.75)
+    // sliders open only while slide 1 is in view (a reload mid-page keeps them closed)
+    .add(() => { if (scrollY < hero.offsetHeight * 0.04) gsap.fromTo(labels, SHUT, { ...OPEN, duration: 0.7, stagger: 0.08, ease: 'power3.out' }); }, 1.05)
+    .fromTo('[data-ev-hint]', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 1.6);
 
-  // pinned hero: panels expand, asset drifts, hero lifts away (scrubbed)
+  // ---- slide 2 copy: arrow drops from above, then eyebrow, heading (blur -> sharp), copy, CTA
+  const reveal = gsap.timeline({ paused: true, defaults: { ease: EASE.enter } })
+    .fromTo(ring, { autoAlpha: 0, scale: 0.92 }, { autoAlpha: 1, scale: 1, duration: 1.1, ease: 'power3.out' }, 0)
+    .fromTo(arrow, { y: -90, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, ease: 'back.out(1.6)' }, 0.1)
+    .fromTo(items[0], { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7 }, 0.35)
+    .set('.ev-intro__h', { autoAlpha: 1 }, 0.45)
+    .fromTo(words, { y: 26, autoAlpha: 0, filter: 'blur(12px)' }, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.08 }, 0.45)
+    .fromTo(items.slice(1), { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.12 }, 0.85)
+    // once landed, the arrow keeps a gentle bob
+    .add(() => gsap.to(arrow, { y: 8, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+  ScrollTrigger.create({
+    trigger: intro,
+    start: 'top 62%',
+    onEnter: () => reveal.play(),
+    onLeaveBack: () => { gsap.killTweensOf(arrow, 'y'); reveal.reverse(); },
+  });
+
   const mm = gsap.matchMedia();
+  // ---- desktop: scroll-linked transition between the two slides
   mm.add('(min-width: 761px)', () => {
+    const H = () => hero.offsetHeight;
+    const pos = (chip, k) => chip.style.getPropertyValue(k);
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: hero, start: 'top top', end: '+=' + innerHeight * 1.6, pin: true, scrub: 1 },
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: open, start: 'top top', end: () => '+=' + H(), scrub: true, invalidateOnRefresh: true },
     });
-    tl.to(hero, { '--expand': 1, duration: 1, ease: 'none' }, 0)
-      .to(asset, { yPercent: -6, scale: 1.04, rotate: 2.5, duration: 1, ease: 'none' }, 0)
-      .to('.ev-panel__body', { autoAlpha: 1, duration: 0.5, stagger: 0.05 }, 0.15)
-      .to('.ev-hero__title', { yPercent: -4, autoAlpha: 0.9, duration: 1 }, 0)
-      // lift the whole hero away at the very end
-      .to('.ev-hero__stage', { yPercent: -7, autoAlpha: 0.0, duration: 0.25, ease: 'power1.in' }, 0.82)
-      .to('[data-ev-hint]', { autoAlpha: 0, duration: 0.1 }, 0);
-    return () => tl.kill();
+    tl.fromTo(layer, { y: 0 }, { y: () => H(), duration: 1 }, 0) // cancels the scroll: chips stay screen-fixed
+      .fromTo(labels, OPEN, { ...SHUT, duration: 0.16, stagger: 0.012, ease: 'power2.in', immediateRender: false }, 0.02)
+      .fromTo('[data-ev-hint]', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.08, immediateRender: false }, 0)
+      .fromTo(asset, { y: 0 }, { y: () => H() * 0.22, duration: 1, immediateRender: false }, 0)
+      .fromTo('.ev-hero__title', { y: 0 }, { y: () => H() * 0.32, duration: 1, immediateRender: false }, 0)
+      .fromTo(tiles, { scale: 1 }, { scale: 1.12, duration: 0.6, immediateRender: false }, 0.3);
+    chips.forEach((chip, i) => {
+      tl.fromTo(chip,
+        { left: pos(chip, '--ax'), top: pos(chip, '--ay') },
+        { left: pos(chip, '--bx'), top: pos(chip, '--by'), duration: 0.72, ease: 'power2.inOut', immediateRender: false },
+        0.16 + i * 0.015);
+    });
+    return () => {
+      tl.scrollTrigger?.kill();
+      tl.kill();
+      gsap.set([layer, ...chips, ...tiles, asset, '.ev-hero__title'], { clearProps: 'left,top,transform' });
+    };
   });
 
-  // mobile: panels just reveal in flow (no pin)
-  mm.add('(max-width: 760px)', () => {
-    const t = gsap.to('.ev-panel__body', {
-      autoAlpha: 1, y: 0, stagger: 0.08,
-      scrollTrigger: { trigger: '.ev-hero__stage', start: 'top 30%', toggleActions: 'play none none reverse' },
-    });
-    return () => t.kill();
-  });
-
-  // bridge: line-by-line heading + paragraph fade
-  const bridgeH = $('[data-splitlines]');
-  bridgeH.innerHTML = bridgeH.textContent.split(' ').map((w) => `<span class="ev-w"><span>${esc(w)}</span></span>`).join(' ');
-  gsap.from('[data-splitlines] .ev-w span', {
-    yPercent: 110, duration: 0.8, ease: EASE.enter, stagger: 0.06,
-    scrollTrigger: { trigger: '[data-ev-bridge]', start: 'top 72%' },
-  });
-  gsap.from('[data-ev-fade]', { autoAlpha: 0, y: 24, duration: 0.9, ease: EASE.enter, scrollTrigger: { trigger: '[data-ev-fade]', start: 'top 82%' } });
 
   // chapters: text lines rise, media masks reveal + gentle scale
   $$('[data-chapter]').forEach((ch) => {
@@ -202,7 +250,7 @@ function animate() {
 initLenis();
 initHeader();
 initFooter();
-renderPanels();
+renderChips();
 renderFilter();
 renderChapters();
 

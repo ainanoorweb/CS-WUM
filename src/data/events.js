@@ -26,11 +26,17 @@ export const ICONS = {
     '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   arrow:
     '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  megaphone:
+    '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  lightbulb:
+    '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  users:
+    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
 };
 
-// Six hero categories (3 left, 3 right) — order drives the Cloud9-style layout.
+// Six hero categories (3 left, 3 right, top → bottom) — order drives the hero chip layout.
 export const CATEGORIES = [
-  { id: 'conferences', icon: 'globe', label: 'Conferences', tag: 'Research & exchange', side: 'left',
+  { id: 'conferences', icon: 'megaphone', label: 'Conferences', tag: 'Research & exchange', side: 'left',
     description: 'Global perspectives, research discoveries, and academic exchange.' },
   { id: 'tech-expos', icon: 'cpu', label: 'Tech Expos', tag: 'Innovation showcase', side: 'left',
     description: 'Student innovations, technology projects, and emerging ideas.' },
@@ -38,9 +44,9 @@ export const CATEGORIES = [
     description: 'Celebrating academic achievement and new beginnings.' },
   { id: 'mou-collaborations', icon: 'handshake', label: 'MOU & Collaborations', tag: 'Partnerships', side: 'right',
     description: 'Building academic partnerships and opportunities through collaboration.' },
-  { id: 'seminars-workshops', icon: 'presentation', label: 'Seminars & Workshops', tag: 'Hands-on learning', side: 'right',
+  { id: 'seminars-workshops', icon: 'lightbulb', label: 'Seminars & Workshops', tag: 'Hands-on learning', side: 'right',
     description: 'Knowledge-sharing sessions, practical learning, and emerging technologies.' },
-  { id: 'academic-student-events', icon: 'trophy', label: 'Academic & Student Events', tag: 'Campus life', side: 'right',
+  { id: 'academic-student-events', icon: 'users', label: 'Academic & Student Events', tag: 'Campus life', side: 'right',
     description: 'Celebrating student engagement, academic activities, and campus life.' },
 ];
 
