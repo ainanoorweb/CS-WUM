@@ -1,0 +1,29 @@
+{
+  "_readme": "Formatting-only corrections applied after parsing the Data PDFs. 'replace' = [from, to] pairs inside a field (whitespace repairs from the PDF export). 'set' = overwrite a field. Never put new facts here without the faculty member's confirmation.",
+  "tanzeela-kousar": {
+    "replace": {
+      "summary": [
+        ["TechnologyMalaysia(UTM)", "Technology Malaysia (UTM)"],
+        ["andEmerging", "and Emerging"],
+        ["Scienceand", "Science and"],
+        ["teachingexperience", "teaching experience"],
+        ["coordination,hostel", "coordination, hostel"],
+        ["awareness,networking", "awareness, networking"]
+      ],
+      "publications": [
+        ["PakistanandChina", "Pakistan and China"],
+        ["forprecise", "for precise"],
+        ["strokedetection", "stroke detection"],
+        ["approachtoIoT-based", "approach to IoT-based"],
+        ["&Ullah", "& Ullah"],
+        ["andAlgorithms", "and Algorithms"],
+        ["predictiveanalysis", "predictive analysis"],
+        ["predictiveanalytics", "predictive analytics"],
+        ["histogramof orientedgradient", "histogram of oriented gradient"],
+        ["reinforcement-basedfusion", "reinforcement-based fusion"],
+        ["andhumanbrain", "and human brain"],
+        ["DOI:10.1016/ j.inffus", "DOI: 10.1016/j.inffus"]
+      ]
+    }
+  }
+}

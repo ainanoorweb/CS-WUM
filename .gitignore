@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.rar
+*.zip
+.DS_Store
+.env
+public/chat-widget/server/config.php

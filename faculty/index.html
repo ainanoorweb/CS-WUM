@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-page="faculty">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Faculty — {{instituteName}}, {{universityName}}</title>
+    <meta name="description" content="Meet the faculty of the {{instituteName}} at {{universityName}}: {{facultyCount}} members, their qualifications, research, publications and CVs." />
+    <meta name="theme-color" content="#0A1030" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Faculty — {{instituteName}}" />
+    <meta property="og:description" content="The people behind the success: academic minds of {{instituteName}}, {{universityName}}." />
+    <meta property="og:image" content="{{base}}og-faculty.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="{{base}}favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="{{base}}apple-touch-icon.png" />
+    <!-- @preload-fonts -->
+    <link rel="preload" as="image" type="image/avif" href="{{base}}img/hero/woman.avif" fetchpriority="high" />
+    <script>
+      // decide the motion mode before first paint (no flash of the static layout)
+      (function (d) {
+        var c = d.documentElement.classList;
+        c.add('js');
+        c.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'motion');
+      })(document);
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/pages/faculty.css" />
+  </head>
+  <body class="page-faculty">
+    <!-- @include header -->
+
+    <main id="main">
+      <!-- ============ HERO → LAPTOP → INSIDE THE SCREEN (one pinned scene) ============ -->
+      <div class="dive" data-dive data-header-dark>
+        <div class="dive__bg" aria-hidden="true">
+          <div class="dive__bg-blue"><span class="studio-light"></span><span class="light-cone"></span><span class="vignette"></span></div>
+          <div class="dive__bg-studio"><span class="studio-floor"></span></div>
+          <div class="grain"></div>
+        </div>
+
+        <div class="dive__fx" data-fx>
+          <!-- Hero -->
+          <section class="hero" aria-labelledby="hero-title" data-hero>
+            <div class="hero__stage" data-parallax-root>
+              <h1 class="hero__title" id="hero-title" data-depth="0.25">
+                <span class="visually-hidden">Faculty — {{instituteName}}</span>
+                <span class="hero__word" aria-hidden="true" data-hero-word
+                  ><span class="hero__letter">F</span><span class="hero__letter">A</span><span class="hero__letter">C</span><span class="hero__letter">U</span><span class="hero__letter">L</span><span class="hero__letter">T</span><span class="hero__letter">Y</span></span
+                >
+              </h1>
+
+              <div class="hero__desk" data-depth="0.6" data-hero-desk>
+                <picture>
+                  <source type="image/avif" srcset="{{base}}img/hero/desk.avif" />
+                  <source type="image/webp" srcset="{{base}}img/hero/desk.webp" />
+                  <img src="{{base}}img/hero/desk.png" width="667" height="469" alt="" decoding="async" />
+                </picture>
+                <div class="hero__desk-reflection" aria-hidden="true"></div>
+              </div>
+
+              <div class="hero__woman" data-depth="0.45" data-hero-woman>
+                <picture>
+                  <source type="image/avif" srcset="{{base}}img/hero/woman.avif" />
+                  <source type="image/webp" srcset="{{base}}img/hero/woman.webp" />
+                  <img src="{{base}}img/hero/woman.png" width="579" height="1536" alt="" fetchpriority="high" decoding="async" />
+                </picture>
+              </div>
+
+              <div class="hero__card hang" data-depth="0.8" data-hero-card>
+                <div class="hang__swing" data-hang-swing>
+                  <span class="hang__ribbon" aria-hidden="true"></span>
+                <figure class="hang__body">
+                  <picture>
+                    <source type="image/avif" srcset="{{base}}img/hero/id-card@420.avif 420w, {{base}}img/hero/id-card@840.avif 840w" sizes="(max-width: 700px) 34vw, 22vw" />
+                    <source type="image/webp" srcset="{{base}}img/hero/id-card@420.webp 420w, {{base}}img/hero/id-card@840.webp 840w" sizes="(max-width: 700px) 34vw, 22vw" />
+                    <img src="{{base}}img/hero/id-card@420.png" width="420" height="939" alt="" decoding="async" />
+                  </picture>
+                  <span class="id-title" aria-hidden="true">{{hodPost}}</span>
+                  <figcaption class="visually-hidden">Faculty member ID card, 2026: {{hodName}}, {{hodPost}}. Qualification: {{hodQualification}}. Email: {{hodEmail}}.</figcaption>
+                </figure>
+                </div>
+              </div>
+            </div>
+            <p class="hero__hint" data-hero-hint><span>Scroll into the screen</span><span class="hero__hint-line" aria-hidden="true"></span></p>
+          </section>
+
+          <!-- Laptop: its transparent screen is the portal into the faculty section -->
+          <div class="laptop" data-laptop aria-hidden="true">
+            <div class="laptop__shadow"></div>
+            <div class="laptop__zoom" data-laptop-zoom>
+            <div class="laptop__device" data-laptop-device>
+              <div class="laptop__glass" data-laptop-glass><span class="laptop__glare" data-laptop-glare></span><span class="laptop__flash" data-laptop-flash></span></div>
+              <picture>
+                <source type="image/avif" srcset="{{base}}img/hero/laptop-mockup@900.avif 900w, {{base}}img/hero/laptop-mockup@1500.avif 1500w" sizes="80vw" />
+                <source type="image/webp" srcset="{{base}}img/hero/laptop-mockup@900.webp 900w, {{base}}img/hero/laptop-mockup@1500.webp 1500w" sizes="80vw" />
+                <img class="laptop__img" src="{{base}}img/hero/laptop-mockup@1500.png" width="1500" height="850" alt="" decoding="async" />
+              </picture>
+              <div class="laptop__reflection"></div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ PEOPLE (lives inside the laptop screen, then becomes the page) ============ -->
+        <section class="people" id="faculty-members" aria-labelledby="people-title" data-people>
+          <div class="people__desk" aria-hidden="true"></div>
+          <div class="tag" aria-hidden="true" data-tag>
+              <span class="tag__string"></span>
+              <span class="tag__body"><span class="tag__title">Faculty · 2026</span><span class="tag__meta">{{facultyCount}} members<br />CS &amp; IT</span></span>
+            </div>
+
+          <div class="people__inner container">
+            <header class="people__head">
+              <h2 class="people__title" id="people-title">
+                <span class="people__title-top">{{peopleTitleTop}}</span>
+                <span class="people__title-bottom">the success</span>
+              </h2>
+              <p class="people__tagline">Academic minds.<br />A stronger tomorrow.</p>
+            </header>
+            <ul class="folder-grid" role="list" data-folder-grid>
+              <!-- @faculty-grid -->
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ HOD SPOTLIGHT ============ -->
+      <section class="hod" id="hod" aria-labelledby="hod-title" data-hod data-header-dark>
+        <div class="hod__bg" aria-hidden="true">
+          <span class="hod__glow"></span>
+          <svg class="hod__rings" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><circle cx="500" cy="520" r="220" /><circle cx="500" cy="520" r="330" /><circle cx="500" cy="520" r="450" /><circle cx="500" cy="520" r="590" /></svg>
+          <canvas class="hod__dust" data-dust></canvas>
+          <div class="grain"></div>
+        </div>
+
+        <div class="hod__intro">
+          <p class="hod__kicker">The Mind Behind The</p>
+          <h2 class="hod__innovation" id="hod-title">Innovation</h2>
+          <p class="hod__copy">{{hodCopy}}</p>
+        </div>
+
+        <div class="hod__scene" data-hod-scene>
+          <p class="hod__word hod__word--back" aria-hidden="true" data-hod-back>HOD</p>
+          <svg class="hod__orbit" viewBox="0 0 600 720" aria-hidden="true" data-orbit>
+            <path id="orbit-path" d="M300 60 C470 60 560 190 520 360 C480 530 330 680 180 660 C40 640 20 470 80 320 C140 170 200 60 300 60 Z" fill="none" />
+            <circle r="13" class="hod__orbit-dot" data-orbit-dot />
+          </svg>
+          <div class="hod__cutout" data-hod-cutout>
+            <picture>
+              <source type="image/avif" srcset="{{base}}img/hero/hod-cutout@640.avif 640w, {{base}}img/hero/hod-cutout@1024.avif 1024w" sizes="(max-width: 700px) 92vw, 46vw" />
+              <source type="image/webp" srcset="{{base}}img/hero/hod-cutout@640.webp 640w, {{base}}img/hero/hod-cutout@1024.webp 1024w" sizes="(max-width: 700px) 92vw, 46vw" />
+              <img src="{{base}}img/hero/hod-cutout@1024.png" width="1024" height="1064" alt="{{hodName}}, {{hodPost}}" loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <p class="hod__word hod__word--front" aria-hidden="true" data-hod-front></p>
+        </div>
+
+        <div class="hod__meta">
+          <a class="hod__badge" href="#/faculty/{{hodSlug}}" data-open-profile="{{hodSlug}}">Meet our HOD</a>
+          <p class="hod__name">{{hodName}}</p>
+          <p class="hod__post">{{hodPost}}</p>
+        </div>
+
+        <div class="hod__stats">
+          <p class="hod__stat"><span class="hod__count"><span data-count="{{facultyCount}}">{{facultyCount}}</span>{{facultyPlus}}</span><span class="hod__count-label">Faculty members</span></p>
+          <a class="pill pill--yellow" href="#faculty-members" data-scroll-to="#faculty-members">Explore Faculty</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+
+    <!-- Expanded profile (filled on open) -->
+    <div class="profile" id="profile" role="dialog" aria-modal="true" aria-labelledby="profile-name" hidden data-profile>
+      <div class="profile__scrim" data-profile-close></div>
+      <div class="profile__sheet" data-profile-sheet data-lenis-prevent></div>
+    </div>
+
+    <script type="module" src="/src/js/pages/faculty.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1101 @@
+[
+  {
+    "slug": "khadija-kanwal",
+    "order": 1,
+    "isHod": true,
+    "name": "Dr. Khadija Kanwal",
+    "post": "Director/HOD/Assistant Professor",
+    "qualification": "Ph.d Computer Science",
+    "email": "khadijakanwal.6022@wum.edu.pk",
+    "phone": "+92 315 6043916",
+    "summary": "I am Assistant Professor and also performed my duties as Director in Institute of Computer Science & IT .I am teaching graduate, Masters and M.Phil classes.",
+    "academic": [
+      {
+        "degree": "Ph.D. Computer Science",
+        "level": "Doctorate",
+        "institution": "University of Science & Technology of China, Hefei",
+        "year": ""
+      }
+    ],
+    "experience": [
+      {
+        "org": "The Women University Multan",
+        "role": "Director/Assistant Professor",
+        "duration": "9 Year"
+      },
+      {
+        "org": "Bahauddin Zakariya University, Multan",
+        "role": "Visiting Lecturer",
+        "duration": "7 Year"
+      }
+    ],
+    "research": [],
+    "publications": [],
+    "publicationsNote": "",
+    "publicationsDeclared": null,
+    "honours": [
+      {
+        "text": "23rd (MT-FPDP) (Master Trainers-Faculty Professional Development Program) at HEC (Higher Education Commission) Islamabad",
+        "dates": "10th Nov, 2014 - 31st Dec, 2014"
+      }
+    ],
+    "photo": {
+      "card": "/img/faculty/khadija-kanwal-card",
+      "full": "/img/faculty/khadija-kanwal-full",
+      "cardWidths": [
+        160,
+        320
+      ],
+      "fullWidths": [
+        480,
+        900
+      ],
+      "lowRes": false,
+      "aspect": 0.6667,
+      "cutout": "/img/hero/hod-cutout"
+    },
+    "cv": "/cv/khadija-kanwal.pdf",
+    "source": "Dr. Khadija Kanwal Data.pdf"
+  },
+  {
+    "slug": "aiza-shabir",
+    "order": 2,
+    "isHod": false,
+    "name": "Ms. Aiza Shabir",
+    "post": "Lecturer",
+    "qualification": "MS CS",
+    "email": "aiza.6322@wum.edu.pk",
+    "phone": "+92 333 6024757",
+    "summary": "",
+    "academic": [
+      {
+        "degree": "MS(CS)",
+        "level": "Masters",
+        "institution": "B.Z.U Multan",
+        "year": "2012"
+      },
+      {
+        "degree": "BS (CS)",
+        "level": "Graduation",
+        "institution": "B.Z.U Multan",
+        "year": "2007"
+      }
+    ],
+    "experience": [
+      {
+        "org": "Institute of CS&IT, The Women University Multan",
+        "role": "Lecturer",
+        "duration": "2017 to the date"
+      },
+      {
+        "org": "Govt. College for Elementary Teachers, Muzaffar Garh",
+        "role": "Subject Specialist Teacher (IT)",
+        "duration": "Apr 2014 – Jan 2017"
+      },
+      {
+        "org": "Govt. Girls High School Basira, M. Garh",
+        "role": "Lecturer SST (IT) — SSC Level Classes",
+        "duration": "Aug 2009 – Apr 2014"
+      }
+    ],
+    "research": [],
+    "publications": [
+      {
+        "text": "K. Kanwal, S. Noor-ul-ain Bukhari, A. Tahreem, S. Suleman, F. Zulfiqar, A. Shabir (2026), \"An ANOVA-SMOTE-Based Framework for Multi-Class Autoimmune Disease Classification,\" Journal of Computing & Biomedical Informatics, vol. 11, no. 1. DOI: 10.56979/1101/2026/1257.",
+        "url": "",
+        "doi": "10.56979/1101/2026/1257"
+      },
+      {
+        "text": "K. Kanwal, A. Shabir, T. Abbas, M. Hameed, A. Khan (2026), \"Enhanced Visual Content Retrieval via Hierarchical Deep Fusion of Multi-Level CNN Features,\" The Visual Computer.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "A. Shabir, K. T. Ahmed, K. Kanwal, A. Mehmood, N. Abdel Samee, M. T. Naseem, I. Ashraf (2025), \"Advanced Multilevel Feature Fusion Framework for Enhanced Image Retrieval Using CNN and Benchmark Datasets,\" Journal of Big Data.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "A. Shabir, K. T. Ahmed, A. Mahmood, H. Garay, L. E. Prado González, I. Ashraf (2025), \"Deep Image Features Sensing with Multilevel Fusion for Complex Convolution Neural Networks & Cross Domain Benchmarks,\" PLOS ONE.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "K. Kanwal, I. Batool, I. Naz, A. Shabbir, M. Fatima, H. B. Gill (2025), \"Automated Detection of Gallstone Disease Using Machine Learning Techniques: A Data-Driven Approach,\" Statistics, Computing and Interdisciplinary Research.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "F. Bukhari, H. I. Younas, A. Shabir, M. Hameed, et al. (2025), \"Automated Detection of Celiac Disease Using Machine Learning Algorithms,\" Spectrum of Engineering Sciences.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "K. Kanwal, K. T. Ahmad, A. Shabir, L. Jing, H. Garay, L. E. P. Gonzalez, H. Karamti, I. Ashraf (2025), \"Efficient CNN Architecture with Image Sensing and Algorithmic Channeling for Dataset Harmonization,\" Scientific Reports.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "A. Shabir, M. Mujahid, K. Kanwal (2025), \"LWFDTL: Lightweight Fusion Deep Transfer Learning for Oral Squamous Cell Carcinoma Diagnosis Using Histopathological Oral Mucosa,\" Multimedia Tools and Applications.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "K. Kanwal, M. Abubakar, A. Shabbir, L. Rehman, H. Ayesha, et al. (2024), \"Effective Deep Ensemble Methods for the Detection of Lung Cancer with SMOTE,\" Research.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "A. Shabir, K. T. Ahmed, K. Kanwal, A. Almas, S. Raza, et al. (2024), \"A Systematic Review of Attention Models in Natural Language Processing,\" Statistics, Computing and Interdisciplinary Research, vol. 6, pp. 33–56.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "A. Shabir, K. Kanwal, H. Ayesha, A. Almas, S. Raza, et al. (2024), \"A Hybrid Cognitive Radio Reporting Scheme for Wireless Regional Area Networks,\" Journal of Computing & Biomedical Informatics.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "A. Shabir, F. Syed, H. B. Gill (2024), \"Selecting Suitable Requirement Elicitation Technique for Development Methodologies,\" Machines and Algorithms.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "K. T. Ahmed, M. Fatima, S. Ummesafi, A. Shabbir, N. Shahid, et al. (2024), \"Architectural Formation with Deep Learning and Algorithmic Bindings for Cross-Domain Information Retrieval,\" Journal of Computing & Biomedical Informatics, vol. 7, pp. 459–475.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "K. T. Ahmed, S. Sarwar, A. Shabbir, N. Sattar, N. Saeed, et al. (2024), \"Embedded Descriptor Carriers Computation Using Multi-Layer Neural Networks on Large Datasets,\" Journal of Computing & Biomedical Informatics, vol. 7.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "K. T. Ahmed, N. Shahid, A. Shabbir, M. Y. Khan, M. Hameed (2024), \"Signature Elevation Using Parametric Fusion for Large Convolutional Network for Image Extraction,\" VFAST Transactions on Software Engineering, vol. 12, pp. 174–191.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "K. Kanwal, M. Mujahid, A. Shabir, S. Raza, M. Fatima, et al. (2024), \"A Novel Ensemble Framework for Breast Cancer Detection Using Ultrasound Imaging and Advanced Augmentation Techniques,\" Statistics, Computing and Interdisciplinary Research, vol. 6, pp. 1–18.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "K. Kanwal, K. T. Ahmad, N. Ali, R. Khan, A. T. Abbas, A. Shabir, et al. (2022), \"Deep Image Sensing & Architectural Bonding, Signature Influencing, Datasets Harmonizing and Algorithmic Channelizing Impact on Complex CNN,\" SSRN Electronic Journal.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "A. Shabbir, Q. Rasool, F. Ahsan, M. A. Khan, A. Karim (2013), \"A Layered Approach for Detecting Gray Hole Attacks in MANETs,\" Sindh University Research Journal (Science Series), vol. 45(A-1), pp. 217–220.",
+        "url": "",
+        "doi": ""
+      }
+    ],
+    "publicationsNote": "",
+    "publicationsDeclared": null,
+    "honours": [],
+    "photo": {
+      "card": "/img/faculty/aiza-shabir-card",
+      "full": "/img/faculty/aiza-shabir-full",
+      "cardWidths": [
+        160,
+        320
+      ],
+      "fullWidths": [
+        480,
+        900
+      ],
+      "lowRes": false,
+      "aspect": 0.7492,
+      "cutout": null
+    },
+    "cv": "/cv/aiza-shabir.pdf",
+    "source": "Ms. Aiza Sabbir Data.pdf"
+  },
+  {
+    "slug": "aqsa-jameel",
+    "order": 3,
+    "isHod": false,
+    "name": "Ms. Aqsa Jameel",
+    "post": "Lecturer",
+    "qualification": "MS CS",
+    "email": "aqsa.6023@wum.edu.pk",
+    "phone": "",
+    "summary": "I am Lecturer and performed my additional duties as Focal Person for Affiliated Colleges, Examination Incharge, Member of Semester Implementation Committee, Scholarship Incharge and Admission Incharge (CS Program) in Institute of Computer Science & IT. I am teaching graduate and Masters.",
+    "academic": [
+      {
+        "degree": "MS (CS)",
+        "level": "Masters of Philosophy",
+        "institution": "National College of Business Administration & Economics, Lahore",
+        "year": "2017"
+      },
+      {
+        "degree": "BSc (ACS)",
+        "level": "Graduation",
+        "institution": "Bahauddin Zakariya University Multan",
+        "year": "2008-2009"
+      }
+    ],
+    "experience": [
+      {
+        "org": "The Women University Multan",
+        "role": "Lecturer CS",
+        "duration": "till date"
+      }
+    ],
+    "research": [],
+    "publications": [],
+    "publicationsNote": "",
+    "publicationsDeclared": null,
+    "honours": [],
+    "photo": {
+      "card": "/img/faculty/aqsa-jameel-card",
+      "full": "/img/faculty/aqsa-jameel-full",
+      "cardWidths": [
+        160,
+        320
+      ],
+      "fullWidths": [
+        480,
+        900
+      ],
+      "lowRes": false,
+      "aspect": 1.0247,
+      "cutout": null
+    },
+    "cv": "/cv/aqsa-jameel.pdf",
+    "source": "Ms Aqsa Jameel Data.pdf"
+  },
+  {
+    "slug": "fariha-zulfiqar",
+    "order": 4,
+    "isHod": false,
+    "name": "Ms. Fariha Zulfiqar",
+    "post": "Lecturer",
+    "qualification": "MS. Engineering Management",
+    "email": "fariha.zulfiqar@wum.edu.pk",
+    "phone": "+92 332 0708716",
+    "summary": "",
+    "academic": [
+      {
+        "degree": "MS. Engineering Management",
+        "level": "Masters",
+        "institution": "University of Engineering and Technology, Taxila, Pakistan",
+        "year": "2006 - 2008"
+      },
+      {
+        "degree": "BSc. Computer Science",
+        "level": "",
+        "institution": "Allama Iqbal Open University, Islamabad, Pakistan",
+        "year": "2000 – 2005"
+      }
+    ],
+    "experience": [
+      {
+        "org": "The Women University, Multan, Pakistan.",
+        "role": "Lecturer",
+        "duration": "Oct, 2025 – Till date"
+      },
+      {
+        "org": "The Women University Multan",
+        "role": "Lecturer",
+        "duration": "Sep 2015 – Feb 2017"
+      }
+    ],
+    "research": [],
+    "publications": [
+      {
+        "text": "Deep Learning-based Breast Cancer Classification through Medical Imaging Modalities: State of the Art and Research Challenges",
+        "url": "https://link.springer.com/article/10.1007%2Fs10462-019-09716-5",
+        "doi": "",
+        "group": "Computer Science (Digital Image/Text Forensics)"
+      },
+      {
+        "text": "Renal Cancer Cell Nuclei Detection from Cytological Images Using Convolutional Neural Network for Estimating Proliferation Rate",
+        "url": "http://journal.utem.edu.my/index.php/jtec/article/view/4736",
+        "doi": "",
+        "group": "Computer Science (Digital Image/Text Forensics)"
+      },
+      {
+        "text": "An Integrated Framework of Productivity Management /PIPs Through Conceptual QFD Modeling for High-Performance-Manufacturing Systems: 360o BSC Perspective",
+        "url": "http://iiste.org/Journals/index.php/EJBM/article/view/35322",
+        "doi": "",
+        "group": "Engineering Management (Quality/Process)",
+        "links": [
+          "http://iiste.org/Journals/index.php/EJBM/article/view/35322",
+          "http://iiste.org/Journals/index.php/EJBM/article/view/35322/36344"
+        ]
+      },
+      {
+        "text": "Impact Assessment of SPC Tools on Quality Improvement in Pakistani Industrial Environment: A Dynamic Case Study",
+        "url": "http://iiste.org/Journals/index.php/IKM/article/view/35369",
+        "doi": "",
+        "group": "Engineering Management (Quality/Process)",
+        "links": [
+          "http://iiste.org/Journals/index.php/IKM/article/view/35369",
+          "http://iiste.org/Journals/index.php/IKM/article/view/35369/36394"
+        ]
+      },
+      {
+        "text": "An Integration of Kano Model, QFD and Six Sigma to Present a New Description of DFSS",
+        "url": "http://iiste.org/Journals/index.php/EJBM/article/view/35746",
+        "doi": "",
+        "group": "Engineering Management (Quality/Process)",
+        "links": [
+          "http://iiste.org/Journals/index.php/EJBM/article/view/35746",
+          "http://iiste.org/Journals/index.php/EJBM/article/view/35746/36758"
+        ]
+      }
+    ],
+    "publicationsNote": "Two more research papers are submitted and are under reviewing process.",
+    "publicationsDeclared": null,
+    "honours": [
+      {
+        "text": "Higher Education Commission, Pakistan, scholarship holder for higher education (MS leading to PHD).",
+        "dates": ""
+      },
+      {
+        "text": "Civil-defence trained volunteer.",
+        "dates": ""
+      },
+      {
+        "text": "Women Self-defence course certified (Islamabad Capital Territory Police, Pakistan)",
+        "dates": ""
+      }
+    ],
+    "photo": null,
+    "cv": "/cv/fariha-zulfiqar.pdf",
+    "source": "Ms. FARIHA ZULFIQAR Data.pdf"
+  },
+  {
+    "slug": "hareem-ayesha",
+    "order": 5,
+    "isHod": false,
+    "name": "Ms. Hareem Ayesha",
+    "post": "Lecturer",
+    "qualification": "MS CS",
+    "email": "hachughtai97@gmail.com",
+    "phone": "+92-302-3670416",
+    "summary": "",
+    "academic": [
+      {
+        "degree": "MSCS",
+        "level": "Masters",
+        "institution": "Bahauddin Zakariya University Multan",
+        "year": "2021"
+      },
+      {
+        "degree": "MCS",
+        "level": "",
+        "institution": "Bahauddin Zakariya University, Multan",
+        "year": "2016-2018"
+      },
+      {
+        "degree": "ADP-IT",
+        "level": "",
+        "institution": "University of Central Punjab, Lahore",
+        "year": "2014-2016"
+      }
+    ],
+    "experience": [
+      {
+        "org": "Bahauddin Zakariya University Multan",
+        "role": "Visiting Lecturer",
+        "duration": "6 months"
+      },
+      {
+        "org": "The Women University Multan",
+        "role": "Visiting Lecturer",
+        "duration": "1 Year"
+      }
+    ],
+    "research": [],
+    "publications": [
+      {
+        "text": "Automatic medical image interpretation: State of the art and future directions",
+        "url": "https://doi.org/10.1016/j.patcog.2021.107856",
+        "doi": ""
+      },
+      {
+        "text": "Medical Image based Breast Cancer Diagnosis: State of the Art and Future Directions",
+        "url": "https://doi.org/10.1016/j.eswa.2020.114095",
+        "doi": ""
+      },
+      {
+        "text": "Artificial Intelligence and Internet of Things Applications in Smart Healthcare: Disease Diagnosis with AI Technologies",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "COVID-19 Prediction, Diagnosis and Prevention through Computer Vision",
+        "url": "",
+        "doi": ""
+      }
+    ],
+    "publicationsNote": "",
+    "publicationsDeclared": null,
+    "honours": [
+      {
+        "text": "3rd Position in MSCS",
+        "dates": "2021"
+      },
+      {
+        "text": "Runner Up in Quiz Competition in VISIO SPARK hekd at Comsats University, Islamabad",
+        "dates": "2018"
+      }
+    ],
+    "photo": null,
+    "cv": "/cv/hareem-ayesha.pdf",
+    "source": "Ms. Hareem Ayesha Data.pdf"
+  },
+  {
+    "slug": "humera-batool-gill",
+    "order": 6,
+    "isHod": false,
+    "name": "Ms. Humera Batool Gill",
+    "post": "Lecturer",
+    "qualification": "MS IT",
+    "email": "humerabatool.gill@wum.edu.pk",
+    "phone": "+92-321-7377767",
+    "summary": "I am a person of passion and teaching has been my long known. Use of technology in Education, and transforming careers and lives through it, have been my areas of focus. I love being a part of collaboratively creative workplace. My research interests include Programming Languages, Machine Learning, and User Interface Design.",
+    "academic": [
+      {
+        "degree": "M.Ed(IT)",
+        "level": "",
+        "institution": "Allama Iqbal Open University, Islamabad",
+        "year": "2022"
+      },
+      {
+        "degree": "MS(IT)",
+        "level": "MPhil",
+        "institution": "Bahauddin Zakariya University Multan",
+        "year": "2013-2015"
+      },
+      {
+        "degree": "B.Ed(IT)",
+        "level": "",
+        "institution": "Allama Iqbal Open University, Islamabad",
+        "year": "2026"
+      },
+      {
+        "degree": "MCS",
+        "level": "Masters",
+        "institution": "Bahauddin Zakariya University Multan",
+        "year": "2005"
+      },
+      {
+        "degree": "BSCS",
+        "level": "",
+        "institution": "Bahauddin Zakariya University Multan",
+        "year": "2001-2003"
+      }
+    ],
+    "experience": [
+      {
+        "org": "The Women University Multan",
+        "role": "Lecturer (BPS-18)",
+        "duration": "Aug 2022 to the date"
+      },
+      {
+        "org": "Bahauddin Zakariya University, Multan",
+        "role": "Visiting Lecturer",
+        "duration": ""
+      },
+      {
+        "org": "The Education University, Multan Campus",
+        "role": "Visiting Lecturer",
+        "duration": ""
+      },
+      {
+        "org": "SED Punjab",
+        "role": "IT Teacher",
+        "duration": "31 May 2006 – 28 August 2022"
+      },
+      {
+        "org": "Govt. Girls Excellent Laboratory Higher Secondary School, Multan",
+        "role": "IT Master Trainer",
+        "duration": ""
+      },
+      {
+        "org": "SAKIMS Institute, Multan",
+        "role": "Computer Instructor",
+        "duration": "2004 – 2006"
+      }
+    ],
+    "research": [],
+    "publications": [
+      {
+        "text": "Influence of Project Management in Requirement Engineering Process for Global Software Development. International Journal of Computer Applications",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "An Efficient Algorithm to Enhance Nonoverlapping Coverage Area with Less Energy Consumption in WSN",
+        "url": "https://doi.org/10.1155/2022/7459824",
+        "doi": ""
+      }
+    ],
+    "publicationsNote": "",
+    "publicationsDeclared": 11,
+    "honours": [
+      {
+        "text": "Received HEC Scholarship for Top 8 Students MCS(2003-2005), awarded by UGC, BZU Multan",
+        "dates": ""
+      },
+      {
+        "text": "Participation in Speech and Debate Competitions",
+        "dates": ""
+      },
+      {
+        "text": "Received Laptop on Merit Scholarship during MS(IT) 2014, BZU Multan",
+        "dates": ""
+      },
+      {
+        "text": "Received 4 times Incentive Cash Prize on 100% Results in School Education Department (SED)",
+        "dates": ""
+      },
+      {
+        "text": "Master Trainer IT Since 2009 (SED)",
+        "dates": ""
+      },
+      {
+        "text": "Girl Guide",
+        "dates": ""
+      }
+    ],
+    "photo": {
+      "card": "/img/faculty/humera-batool-gill-card",
+      "full": "/img/faculty/humera-batool-gill-full",
+      "cardWidths": [
+        160
+      ],
+      "fullWidths": [
+        420
+      ],
+      "lowRes": true,
+      "aspect": 0.8061,
+      "cutout": null
+    },
+    "cv": null,
+    "source": "Ms Humera Batool Gill Data.pdf"
+  },
+  {
+    "slug": "laiba-rehman",
+    "order": 7,
+    "isHod": false,
+    "name": "Ms. Laiba Rehman",
+    "post": "Lecturer",
+    "qualification": "MS CS",
+    "email": "laiba.rehman@wum.edu.pk",
+    "phone": "+92 3055310016",
+    "summary": "Laiba Rehman is a Lecturer at the department of CS & IT at Women University Multan. She did her MS CS from air university Multan Campus. Her Research interests includes Natural language processing, Machine Learning and Deep Learning.",
+    "academic": [
+      {
+        "degree": "MS(CS)",
+        "level": "Masters",
+        "institution": "Air University Multan Campus",
+        "year": "2020"
+      },
+      {
+        "degree": "BS (CS)",
+        "level": "Graduation",
+        "institution": "The Women University Multan",
+        "year": "2017"
+      }
+    ],
+    "experience": [
+      {
+        "org": "Pakistan institute of Engineering and technology Multan",
+        "role": "Lecturer CS",
+        "duration": "2 Year"
+      },
+      {
+        "org": "The Women University Multan",
+        "role": "Lecturer CS",
+        "duration": "till date"
+      }
+    ],
+    "research": [],
+    "publications": [],
+    "publicationsNote": "",
+    "publicationsDeclared": null,
+    "honours": [],
+    "photo": {
+      "card": "/img/faculty/laiba-rehman-card",
+      "full": "/img/faculty/laiba-rehman-full",
+      "cardWidths": [
+        160,
+        320
+      ],
+      "fullWidths": [
+        480
+      ],
+      "lowRes": false,
+      "aspect": 0.8153,
+      "cutout": null
+    },
+    "cv": null,
+    "source": "Ms Laiba Rehman Data.pdf"
+  },
+  {
+    "slug": "meherwar-fatima",
+    "order": 8,
+    "isHod": false,
+    "name": "Ms. Meherwar Fatima",
+    "post": "Lecturer",
+    "qualification": "MS IT",
+    "email": "meherwar.fatima@wum.edu.pk",
+    "phone": "+92 337-1682000",
+    "summary": "",
+    "academic": [
+      {
+        "degree": "MS(IT)",
+        "level": "Masters",
+        "institution": "B.Z.U Multan",
+        "year": "2015"
+      },
+      {
+        "degree": "BS (IT)",
+        "level": "Graduation",
+        "institution": "Islamia University Bahawalpur",
+        "year": "2013"
+      }
+    ],
+    "experience": [
+      {
+        "org": "The Women University Multan",
+        "role": "Lecturer",
+        "duration": "Nov 2015 to the date"
+      }
+    ],
+    "research": [],
+    "publications": [],
+    "publicationsNote": "",
+    "publicationsDeclared": null,
+    "honours": [],
+    "photo": {
+      "card": "/img/faculty/meherwar-fatima-card",
+      "full": "/img/faculty/meherwar-fatima-full",
+      "cardWidths": [
+        160,
+        320
+      ],
+      "fullWidths": [
+        480
+      ],
+      "lowRes": false,
+      "aspect": 0.778,
+      "cutout": null
+    },
+    "cv": "/cv/meherwar-fatima.pdf",
+    "source": "MEHERWAR FATIMA Data.pdf"
+  },
+  {
+    "slug": "saroosh-jaffar",
+    "order": 9,
+    "isHod": false,
+    "name": "Ms. Saroosh Jaffar",
+    "post": "Lecturer",
+    "qualification": "MS IT",
+    "email": "sarooshjaffar@wum.edu.pk",
+    "phone": "+92 061 6562168",
+    "summary": "I received the MS(IT) and BS (Telecommunication) degree from Bahauddin Zakriya University, Multan, Pakistan in 2020 and 2014 respectively. My research interest includes computer vision, deep learning, pattern recognition, image enhancement and machine learning. Currently working as IT Lecturer in The Women University Multan.",
+    "academic": [
+      {
+        "degree": "MS(IT)",
+        "level": "MS",
+        "institution": "Bahauddin Zakariya University Multan",
+        "year": "2020"
+      },
+      {
+        "degree": "BS (TS)",
+        "level": "Master",
+        "institution": "Bahauddin Zakariya University Multan",
+        "year": "2014"
+      }
+    ],
+    "experience": [
+      {
+        "org": "The Women University, Multan, Pakistan.",
+        "role": "Lecturer",
+        "duration": "Au, 2022 – Till date"
+      },
+      {
+        "org": "Admire Group Of Colleges",
+        "role": "IT Lecturer",
+        "duration": "1 year August 2021-August 2022"
+      },
+      {
+        "org": "The Women University Multan CS & IT dept",
+        "role": "Visiting lecturer",
+        "duration": "August 2021-May2022"
+      },
+      {
+        "org": "Emerson University Multan",
+        "role": "CTI",
+        "duration": "February 2021-May 2021"
+      },
+      {
+        "org": "Cantt Public High School and Girls College Multan",
+        "role": "Contract",
+        "duration": "November 2018-May 2019"
+      },
+      {
+        "org": "Govt. Home Economics College Multan",
+        "role": "CTI",
+        "duration": "September 2016-May 2017"
+      },
+      {
+        "org": "Govt. Home Economics College Multan",
+        "role": "CTI",
+        "duration": "October 2015-May 2016"
+      },
+      {
+        "org": "Govt. Emerson College Multan",
+        "role": "CTI",
+        "duration": "October 2014-August 2015"
+      }
+    ],
+    "research": [],
+    "publications": [
+      {
+        "text": "Jaffar, Saroosh. 2021 Maximum Response Deep Learning Using Markov, Retinal & Primitive Patch Binding With GoogLeNet & VGG-19 for Large Image Retrieval IEEE Access.2021.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "Shabir, A., Kanwal, K., Ayesha, H., Almas, A., Raza, S., & Jaffar, S. (2024). A Hybrid Cognitive Radio Reporting Scheme for Wireless Regional Area Networks. Journal of Computing & Biomedical Informatics",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "Ain, N. U., Jaffar, S., Aslam, N., Sajid, M., & Fuzail, M. (2025). INTELLIGENT SKIN CANCER DIAGNOSIS USING PARTICLE SWARM OPTIMIZATION (PSO) AND TRANSFER LEARNING. Kashf Journal of Multidisciplinary Research, 2(04), 128-158.",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "Asma, J., Jaffar, S., Latif, S., Nadeem, R. M., & Altaf, A. (2025). CONNECTED REGIONS FORMATION FOR IMAGE CLASSIFICATION. Spectrum of Engineering Sciences, 15-37.",
+        "url": "",
+        "doi": ""
+      }
+    ],
+    "publicationsNote": "",
+    "publicationsDeclared": null,
+    "honours": [
+      {
+        "text": "2nd position holder in Bachelors",
+        "dates": "2014"
+      },
+      {
+        "text": "Top In research Got A grade In MS IT Thesis",
+        "dates": "2020"
+      },
+      {
+        "text": "Top In project Got A grade In project",
+        "dates": "2014"
+      },
+      {
+        "text": "Got scholarship on the basis of 100% marks in mathematics of matriculation",
+        "dates": "2008-09"
+      }
+    ],
+    "photo": null,
+    "cv": "/cv/saroosh-jaffar.pdf",
+    "source": "Ms. Saroosh Jaffar Data.pdf"
+  },
+  {
+    "slug": "sehrish-raza",
+    "order": 10,
+    "isHod": false,
+    "name": "Ms. Sehrish Raza",
+    "post": "Lecturer",
+    "qualification": "MS CS",
+    "email": "sehrish.6025@wum.edu.pk",
+    "phone": "",
+    "summary": "",
+    "academic": [
+      {
+        "degree": "MS CS",
+        "level": "",
+        "institution": "Institute of Southern Punjab",
+        "year": "2017"
+      }
+    ],
+    "experience": [
+      {
+        "org": "Institute of CS&IT, The Women University Multan",
+        "role": "Lecturer",
+        "duration": "9 Year"
+      },
+      {
+        "org": "Govt. Degree College for Women",
+        "role": "CTI",
+        "duration": "9 Month"
+      },
+      {
+        "org": "F.G Degree College for Women, Multan",
+        "role": "Hon- Lecturer",
+        "duration": "1 Year"
+      }
+    ],
+    "research": [],
+    "publications": [
+      {
+        "text": "A Novel Approach to Explore Edhi Foundation Knowledge for Ontology Construction",
+        "url": "http://paper.ijcsns.org/07_book/202003/20200306.pdf",
+        "doi": ""
+      },
+      {
+        "text": "A Methodology for Engineering Domain Ontology using Entity Relationship Model",
+        "url": "https://thesai.org/Downloads/Volume10No8/Paper_42-A_Methodology_for_Engineering_Domain_Ontology.pdf",
+        "doi": ""
+      },
+      {
+        "text": "Using Combined List Hierarchy and Headings of HTML Documents for Learning Domain-Specific Ontology",
+        "url": "",
+        "doi": "10.14569/IJACSA.2020.0110431"
+      }
+    ],
+    "publicationsNote": "",
+    "publicationsDeclared": null,
+    "honours": [],
+    "photo": {
+      "card": "/img/faculty/sehrish-raza-card",
+      "full": "/img/faculty/sehrish-raza-full",
+      "cardWidths": [
+        160,
+        320
+      ],
+      "fullWidths": [
+        480
+      ],
+      "lowRes": false,
+      "aspect": 0.668,
+      "cutout": null
+    },
+    "cv": "/cv/sehrish-raza.pdf",
+    "source": "Ms Sehrish Raza Data.pdf"
+  },
+  {
+    "slug": "tanzeela-kousar",
+    "order": 11,
+    "isHod": false,
+    "name": "Dr. Tanzeela Kousar",
+    "post": "Lecturer",
+    "qualification": "Ph.d CS",
+    "email": "tanzeela.kousar@wum.edu.pk",
+    "phone": "+92 332 7191663",
+    "summary": "Dr. Tanzeela Kousar is a Ph.D. (Computer Science) from the Department of Computing, University of Technology Malaysia (UTM), Malaysia. She holds an MS in Computer Science from the National University of Computer and Emerging Sciences (FAST), Pakistan. She is currently serving as a faculty member at the Institute of Computer Science and Information Technology, The Women University Multan, Pakistan. She has 15 years of university-level teaching experience, with academic contributions in teaching, student supervision, laboratory instruction, internship coordination, hostel administration, departmental activities, and quality enhancement work related to QEC/HEC processes. Her research interests include image processing, biomedical imaging, computer vision, cloud computing, context awareness, networking, and IoT security.",
+    "academic": [
+      {
+        "degree": "Ph.D. (CS)",
+        "level": "",
+        "institution": "University of Technology Malaysia (UMT)",
+        "year": "2021 - 2026"
+      },
+      {
+        "degree": "MS (CS)",
+        "level": "",
+        "institution": "National University of Computer and Emerging Sciences, Karachi",
+        "year": "2011"
+      },
+      {
+        "degree": "BS (CS)",
+        "level": "",
+        "institution": "Bahauddin Zakariya University, Multan",
+        "year": "2004 - 2008"
+      }
+    ],
+    "experience": [
+      {
+        "org": "Institute of CS&IT, The Women University Multan",
+        "role": "Lecturer",
+        "duration": "Nov 2015 to the date"
+      },
+      {
+        "org": "COMSATS Institute of Information Technology, Vehari Campus, Pakistan",
+        "role": "Lecturer",
+        "duration": "Aug 2011 - Nov 2015"
+      },
+      {
+        "org": "National University of Computer and Emerging Sciences, Karachi, Pakistan",
+        "role": "Research Assistant / Lab Engineer",
+        "duration": "Apr 2010- May2011"
+      }
+    ],
+    "research": [],
+    "publications": [
+      {
+        "text": "Jameel, A., Bajwa, I. S., Sarwar, N., Kousar, T., & Iqbal, S. (2026). A hybrid advanced narrow AI framework for scalable apparel fit prediction using modular DNN and interpretable attention-driven TabNet. International Journal of Computational Intelligence Systems. Advance online publication. DOI: 10.1007/s44196-026-01438-1.",
+        "url": "",
+        "doi": "10.1007/s44196-026-01438-1"
+      },
+      {
+        "text": "Jameel, A., & Kousar, T. (2025). Digital technological advancement in online fashion tailoring: A comparative analysis of Pakistan and China fashion metaverse. Statistics Computing and Interdisciplinary Research, 7(2), 319-358. DOI: 10.52700/scir.v7i2.206.",
+        "url": "",
+        "doi": "10.52700/scir.v7i2.206"
+      },
+      {
+        "text": "Kousar, T., Rahim, M. S. M., Alsuhaibani, M., Iqbal, S., & Raza, M. A. (2025). Integrating convolutional and transformer networks for precise diagnosis of watershed and hemorrhagic stroke. Scientific Reports, 15, Article 41675. DOI: 10.1038/s41598-025-25539-7.",
+        "url": "",
+        "doi": "10.1038/s41598-025-25539-7"
+      },
+      {
+        "text": "Kousar, T., Rahim, M. S. M., Iqbal, S., Yousaf, F., & Sanaullah, M. (2025). Applications of deep learning algorithms in ischemic stroke detection, segmentation, and classification. Artificial Intelligence Review, 58, Article 149. DOI: 10.1007/s10462-025-11119-8.",
+        "url": "",
+        "doi": "10.1007/s10462-025-11119-8"
+      },
+      {
+        "text": "Khan, I. A., Keshk, M., Hussain, Y., Pi, D., Li, B., Kousar, T., & Ali, B. S. (2025). A context-aware zero trust-based hybrid approach to IoT-based self-driving vehicles security. Ad Hoc Networks, 167, Article 103694. DOI: 10.1016/j.adhoc.2024.103694.",
+        "url": "",
+        "doi": "10.1016/j.adhoc.2024.103694"
+      },
+      {
+        "text": "Saleem, N., Ishaq, A., Riaz, M., Kousar, T., Jameel, A., Bilal, M., Aslam, S., Ain, Q. ul, Narejo, K. R., Anwar, H., & Ullah, S. (2024). Deep learning framework for optimizing early detection of measles using transfer learning. Indus Journal of Bioscience Research, 2(2), 985-998. DOI: 10.70749/ijbr.v2i02.308.",
+        "url": "",
+        "doi": "10.70749/ijbr.v2i02.308"
+      },
+      {
+        "text": "Ahmad, M., Sanaullah, M., & Kousar, T. (2024). A framework for the authorship identification in research papers. Machines and Algorithms, 3(3).",
+        "url": "",
+        "doi": ""
+      },
+      {
+        "text": "Khalil, A., Awan, M. J., Yasin, A., Kousar, T., Rahman, A., & Youssef, M. S. (2024). Hybrid time series model for advanced predictive analysis in COVID-19 vaccination. Electronics, 13(13), Article 2468. DOI: 10.3390/electronics13132468.",
+        "url": "",
+        "doi": "10.3390/electronics13132468"
+      },
+      {
+        "text": "Ahmad, A., Yousaf, F., & Kousar, T. (2024). Optical character recognition for Nastaleeq printed Urdu text using histogram of oriented gradient features. Machines and Algorithms, 3(1), 28-42. DOI: 10.66108/mna.v3i1.67.",
+        "url": "",
+        "doi": "10.66108/mna.v3i1.67"
+      },
+      {
+        "text": "Mahesar, F., Ishaq, A., Riaz, M., Bilal, M., Kousar, T., & Jameel, A. (2024). AutoGluon-based sales forecasting: A real-time predictive analytics solution for business intelligence. Journal of Data Analysis and Information Processing, 12(4), 510-522. DOI: 10.4236/jdaip.2024.124027.",
+        "url": "",
+        "doi": "10.4236/jdaip.2024.124027"
+      },
+      {
+        "text": "Khan, I. A., Razzak, I., Pi, D., Khan, N., Hussain, Y., Li, B., & Kousar, T. (2024). Fed-Inforce-Fusion: A federated reinforcement-based fusion model for security and privacy protection of IoMT networks against cyber-attacks. Information Fusion, 101, Article 102002. DOI:10.1016/j.inffus.2023.102002.",
+        "url": "",
+        "doi": "10.1016/j.inffus.2023.102002"
+      },
+      {
+        "text": "Yousaf, F., Iqbal, S., Fatima, N., Kousar, T., & Rahim, M. S. M. (2023). Multi-class disease detection using deep learning and human brain medical imaging. Biomedical Signal Processing and Control, 85, Article 104875. DOI: 10.1016/j.bspc.2023.104875.",
+        "url": "",
+        "doi": "10.1016/j.bspc.2023.104875"
+      }
+    ],
+    "publicationsNote": "",
+    "publicationsDeclared": null,
+    "honours": [],
+    "photo": {
+      "card": "/img/faculty/tanzeela-kousar-card",
+      "full": "/img/faculty/tanzeela-kousar-full",
+      "cardWidths": [
+        122
+      ],
+      "fullWidths": [
+        169
+      ],
+      "lowRes": true,
+      "aspect": 0.7222,
+      "cutout": null
+    },
+    "cv": "/cv/tanzeela-kousar.pdf",
+    "source": "Dr. Tanzeela Kousar Data.pdf"
+  },
+  {
+    "slug": "wajeeha-yaseen",
+    "order": 12,
+    "isHod": false,
+    "name": "Ms. Wajeeha Yaseen",
+    "post": "Lecturer",
+    "qualification": "MS CS",
+    "email": "wajeeha.yaseen@wum.edu.pk",
+    "phone": "+92 320 8726709",
+    "summary": "Ms. WAJEEHA YASEEN is a Lecturer CS at Women's University Multan she had an Experience of 4+ years of Teaching in Colleges and universities she afforded a well-rounded skill set, including problem-solving abilities. Her aim is to use their core knowledge and analytical skills to help our organization increase awareness of critical thinking and research in Computer Science. Possess an MSCS from Air University Multan Campus, and her Research is on Brain Tumor Segmentation using Deep Learning She will be able to implement their practical knowledge to shape the next generation regarding advanced concepts of Artificial Intelligence and Deep Learning.",
+    "academic": [
+      {
+        "degree": "MSCS",
+        "level": "Masters",
+        "institution": "Air University Multan Campus",
+        "year": "2021"
+      },
+      {
+        "degree": "BSCS",
+        "level": "Bachelors",
+        "institution": "MNS University of Agriculture Multan",
+        "year": "2018"
+      }
+    ],
+    "experience": [
+      {
+        "org": "Women University Multan",
+        "role": "",
+        "duration": "August 31 - Continue"
+      },
+      {
+        "org": "MNS University of Agriculture Multan",
+        "role": "",
+        "duration": "1 Year"
+      },
+      {
+        "org": "Women University Multan",
+        "role": "",
+        "duration": "1 Year"
+      },
+      {
+        "org": "Govt. Associate College (W), Mumtazabad Multan",
+        "role": "",
+        "duration": "2 Year"
+      }
+    ],
+    "research": [
+      {
+        "text": "Brain Tumor Segmentation Using Deep Learning",
+        "duration": "1 YEAR"
+      }
+    ],
+    "publications": [
+      {
+        "text": "Yaseen, W., Sajid, M., Noor, S., & Khan, A. U. (2023). Brain Tumor Segmentation using Deep Learning. VFAST Transactions on Software Engineering, 11(2), 1–10. DOI:10.21015/vtse.v11i2.1533",
+        "url": "",
+        "doi": "10.21015/vtse.v11i2.1533"
+      },
+      {
+        "text": "Ishaq, H. M., Siddiqui, M. N., Rafiq, M. U., Raza, M. H., Niazi, A. K., Yaseen, W., Qadri, S., & Aziz Ur Rehman, M. (2025). Applying VGG-16 for Classification of Rice Varieties Incorporating Color and Texture Features. Lahore Garrison University Research Journal of Computer Science and Information Technology, 9(1), 11–19. DOI: 10.54692/lgurjcsit.2025.91648.",
+        "url": "",
+        "doi": "10.54692/lgurjcsit.2025.91648"
+      },
+      {
+        "text": "Siddiqui, M. N., Rafiq, M. U., Rehman, M., Mudasir, M., Yaseen, W., Aziz Ur Rehman, M., Hussain, I., & Khan, M. Y. (2025). Review of Flutter Application Safeguards Against Security Breaches. Lahore Garrison University Research Journal of Computer Science and Information Technology, 9(1), 20–29. DOI: 10.54692/lgurjcsit.2025.91649.",
+        "url": "",
+        "doi": "10.54692/lgurjcsit.2025.91649"
+      }
+    ],
+    "publicationsNote": "",
+    "publicationsDeclared": null,
+    "honours": [
+      {
+        "text": "1st Position, BS Computer Science, MNS University of Agriculture, Multan.",
+        "dates": ""
+      },
+      {
+        "text": "HEC Merit-Based Scholarship.",
+        "dates": ""
+      },
+      {
+        "text": "30-Day NAHE Training Program (HEC) — faculty and academic development training in pedagogy, research methods, and digital tools.",
+        "dates": ""
+      },
+      {
+        "text": "Award Shield — Speaker at the International Sci-Arts Conference.",
+        "dates": ""
+      }
+    ],
+    "photo": null,
+    "cv": "/cv/wajeeha-yaseen.pdf",
+    "source": "Ms Wajeeha Yaseen Data.pdf"
+  }
+]

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-page="events">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Events — {{instituteName}}, {{universityName}}</title>
+    <meta name="description" content="Conferences, tech expos, convocations and seminars at the {{instituteName}}, {{universityName}} — a cinematic exhibition of where ideas meet action." />
+    <meta name="theme-color" content="#EEEEEE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Events — {{instituteName}}" />
+    <meta property="og:description" content="Where ideas meet action: conferences, tech expos, convocations and seminars at {{instituteName}}, {{universityName}}." />
+    <meta property="og:image" content="{{base}}og-faculty.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="{{base}}favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="{{base}}apple-touch-icon.png" />
+    <!-- @preload-fonts -->
+    <link rel="preload" as="image" type="image/avif" href="{{base}}img/events/hero/core.avif" fetchpriority="high" />
+    <script>
+      (function (d) {
+        var c = d.documentElement.classList;
+        c.add('js');
+        c.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'motion');
+      })(document);
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/pages/events.css" />
+  </head>
+  <body class="page-events">
+    <!-- @include header -->
+
+    <main id="main">
+      <!-- ========================= HERO (Cloud9-inspired) ========================= -->
+      <section class="ev-hero" data-ev-hero aria-label="Events">
+        <div class="ev-hero__bg" aria-hidden="true">
+          <span class="ev-hero__glow"></span>
+          <span class="ev-hero__grid"></span>
+          <div class="grain"></div>
+        </div>
+
+        <div class="ev-hero__stage">
+          <div class="ev-hero__col ev-hero__col--left" data-side="left" aria-label="Event categories"></div>
+
+          <div class="ev-hero__center">
+            <h1 class="ev-hero__title" data-ev-title>
+              <span class="ev-hero__word" aria-hidden="true">
+                <span class="l">E</span><span class="l">V</span><span class="l">E</span><span class="l">N</span><span class="l">T</span><span class="l">S</span>
+              </span>
+              <span class="visually-hidden">Events</span>
+            </h1>
+            <figure class="ev-hero__asset" data-ev-asset>
+              <picture>
+                <source type="image/avif" srcset="{{base}}img/events/hero/core.avif" />
+                <source type="image/webp" srcset="{{base}}img/events/hero/core.webp" />
+                <img src="{{base}}img/events/hero/core.png" alt="" width="1170" height="1242" fetchpriority="high" decoding="async" />
+              </picture>
+            </figure>
+            <p class="ev-hero__hint" data-ev-hint><span>Scroll to explore</span></p>
+          </div>
+
+          <div class="ev-hero__col ev-hero__col--right" data-side="right" aria-label="Event categories"></div>
+        </div>
+      </section>
+
+      <!-- ===================== TRANSITION — editorial reveal ====================== -->
+      <section class="ev-bridge" data-ev-bridge aria-labelledby="ev-bridge-h">
+        <h2 class="ev-bridge__h" id="ev-bridge-h" data-splitlines>Where ideas meet action</h2>
+        <p class="ev-bridge__p" data-ev-fade>
+          From international conferences and technology exhibitions to academic celebrations, our
+          events bring together ideas, innovation, collaboration, and achievement.
+        </p>
+      </section>
+
+      <!-- ===================== EVENT COLLECTION (Juice-inspired) ================== -->
+      <section class="ev-collection" data-ev-collection aria-label="Event collection">
+        <nav class="ev-filter" data-ev-filter aria-label="Filter events by category"></nav>
+        <div class="ev-chapters" data-ev-chapters></div>
+        <p class="ev-empty" data-ev-empty hidden>More events coming soon</p>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+
+    <script type="module" src="/src/js/pages/events.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+/* ==========================================================================
+   DESIGN TOKENS — single source of truth for every page. See docs/DESIGN-TOKENS.md
+   60 / 30 / 10: light surfaces / brand blue / yellow accent.
+   ========================================================================== */
+:root {
+  /* — Dominant 60 % — */
+  --c-surface: #eeeeee;
+  --c-surface-raised: #f7f7f7;
+  --c-surface-sunk: #e2e2e2;
+
+  /* — Secondary 30 % — */
+  --c-blue: #356bff;
+  --c-blue-hover: #2457e6; /* also the minimum for small blue text on #EEE (4.6:1) */
+  --c-blue-pressed: #1b46c2;
+  --c-blue-deep: #1a3fbf;
+  --c-navy: #0a1030;
+  --c-blue-tint: #e6edff;
+
+  /* — Accent 10 % (never as text on light backgrounds; text on yellow is always black) — */
+  --c-yellow: #ffd80b;
+  --c-yellow-hi: #ffe75a;
+  --c-yellow-lo: #f0b400;
+  --c-yellow-tint: #fff6c2;
+
+  /* — Ink — */
+  --c-ink: #000;
+  --c-text: #111;
+  --c-text-muted: #4b4f5a; /* 7.2:1 on #EEE */
+  --c-white: #fff;
+  --c-line: rgb(0 0 0 / 0.12);
+
+  /* — Gradients — */
+  --g-hero: linear-gradient(180deg, #0a1030 0%, #12257a 28%, #1a3fbf 58%, #356bff 100%);
+  --g-gloss: linear-gradient(180deg, var(--c-yellow-hi) 0%, var(--c-yellow) 48%, var(--c-yellow-lo) 100%);
+  --g-word: linear-gradient(180deg, #ffffff 0%, #f1efff 34%, #c9c6ff 62%, rgb(160 170 255 / 0.15) 100%);
+
+  /* — Shadows: tinted blue, never grey — */
+  --sh-1: 0 1px 2px rgb(16 35 110 / 0.14), 0 2px 6px rgb(16 35 110 / 0.08);
+  --sh-2: 0 2px 4px rgb(16 35 110 / 0.12), 0 10px 24px -6px rgb(16 35 110 / 0.22);
+  --sh-3: 0 4px 10px rgb(16 35 110 / 0.14), 0 30px 60px -12px rgb(16 35 110 / 0.35);
+  --sh-paper: 0 1px 1px rgb(10 16 48 / 0.35), 0 3px 6px -1px rgb(10 16 48 / 0.25), 18px 26px 40px -18px rgb(10 16 48 / 0.35);
+
+  /* — Shape — */
+  --r-sm: 14px;
+  --r-md: 22px;
+  --r-lg: 32px;
+  --r-pill: 999px;
+
+  /* — Type — */
+  --f-display: 'Thunder', 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --f-ui: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --f-serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+
+  --fs-hero: clamp(6rem, 21.5vw, 24rem);
+  --fs-title: clamp(3rem, 7vw, 7rem);
+  --fs-h3: clamp(1.6rem, 2.4vw, 2.4rem);
+  --fs-lead: clamp(1.15rem, 1.5vw, 1.5rem);
+  --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+  --tracking-label: 0.08em;
+
+  /* — Motion (mirrored in src/js/core/motion.js) — */
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* power3.out */
+  --ease-inout: cubic-bezier(0.87, 0, 0.13, 1); /* expo.inOut */
+  --dur-1: 0.4s;
+  --dur-2: 0.8s;
+  --dur-3: 1.4s;
+
+  /* — Layout — */
+  --container: 1320px;
+  --gutter: clamp(20px, 4.2vw, 64px);
+  --header-h: 68px;
+  --focus: 0 0 0 2px var(--c-ink), 0 0 0 5px var(--c-yellow);
+}

@@ -1,0 +1,39 @@
+<!-- MASTER HEADER — shared by every page. Placeholder tokens are filled by vite.config.js. -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <nav class="site-header__bar" aria-label="Main">
+    <div class="site-header__side site-header__side--left">
+      <ul class="site-header__links" role="list">
+        <!-- @nav-left -->
+      </ul>
+    </div>
+    <div class="site-header__notch">
+      <svg class="site-header__notch-shape" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H30C58 0 64 30 92 30H148C176 30 182 0 210 0H240V64H0Z" />
+      </svg>
+      <a class="site-header__crest" href="{{base}}" aria-label="{{instituteName}} — home">
+        <img src="{{base}}img/brand/crest@96.png" srcset="{{base}}img/brand/crest@96.webp 1x, {{base}}img/brand/crest@192.webp 2x" width="58" height="58" alt="" />
+      </a>
+    </div>
+    <div class="site-header__side site-header__side--right">
+      <ul class="site-header__links" role="list">
+        <!-- @nav-right -->
+      </ul>
+      <a class="site-header__cta" href="{{ctaHref}}"{{ctaCurrent}}>{{ctaLabel}}</a>
+      <a class="site-header__icon" href="{{universityUrl}}" rel="noopener" target="_blank" aria-label="{{universityName}} website (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.6 3.6 8.5S14.6 17.9 12 20.5M12 3.5C9.4 6.1 8.4 9.1 8.4 12s1 5.9 3.6 8.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      </a>
+      <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="visually-hidden">Menu</span><span class="site-header__burger-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden data-menu>
+  <nav aria-label="Mobile">
+    <ul class="mobile-menu__links" role="list">
+      <!-- @nav-mobile -->
+    </ul>
+  </nav>
+  <p class="mobile-menu__foot">{{instituteName}} · {{universityName}}</p>
+</div>

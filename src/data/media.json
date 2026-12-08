@@ -1,0 +1,311 @@
+{
+  "hero": {
+    "woman": {
+      "w": 579,
+      "h": 1536,
+      "offX": 305,
+      "offY": 0,
+      "widths": [
+        579
+      ]
+    },
+    "desk": {
+      "w": 667,
+      "h": 469,
+      "widths": [
+        667
+      ]
+    },
+    "laptop": {
+      "w": 1500,
+      "h": 850,
+      "widths": [
+        900,
+        1500
+      ]
+    },
+    "idcard": {
+      "w": 2692,
+      "h": 6016,
+      "title": {
+        "left": 12.11,
+        "top": 55.485,
+        "width": 78.38,
+        "height": 2.128
+      },
+      "pivotX": 49.926,
+      "source": "4096x6144",
+      "widths": [
+        420,
+        840
+      ]
+    },
+    "hod": {
+      "w": 1024,
+      "h": 1064,
+      "widths": [
+        640,
+        1024
+      ]
+    }
+  },
+  "brand": {
+    "crest": [
+      96,
+      192,
+      360
+    ],
+    "universityCrest": null
+  },
+  "members": {
+    "khadija-kanwal": {
+      "folder": "DR. Khadija Kanwal",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/DR. Khadija Kanwal/Dr. Khadija Kanwal Data.pdf",
+      "photo": {
+        "card": "/img/faculty/khadija-kanwal-card",
+        "full": "/img/faculty/khadija-kanwal-full",
+        "cardWidths": [
+          160,
+          320
+        ],
+        "fullWidths": [
+          480,
+          900
+        ],
+        "source": {
+          "width": 1024,
+          "height": 1536,
+          "bytes": 101223
+        },
+        "lowRes": false,
+        "aspect": 0.6667,
+        "focal": [
+          0.46,
+          0.385
+        ]
+      },
+      "cv": "/cv/khadija-kanwal.pdf",
+      "cutout": "/img/hero/hod-cutout"
+    },
+    "aiza-shabir": {
+      "folder": "Ms. Aiza Shabir",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/Ms. Aiza Shabir/Ms. Aiza Sabbir Data.pdf",
+      "photo": {
+        "card": "/img/faculty/aiza-shabir-card",
+        "full": "/img/faculty/aiza-shabir-full",
+        "cardWidths": [
+          160,
+          320
+        ],
+        "fullWidths": [
+          480,
+          900
+        ],
+        "source": {
+          "width": 959,
+          "height": 1280,
+          "bytes": 197704
+        },
+        "lowRes": false,
+        "aspect": 0.7492,
+        "focal": [
+          0.5,
+          0.34
+        ]
+      },
+      "cv": "/cv/aiza-shabir.pdf"
+    },
+    "aqsa-jameel": {
+      "folder": "Ms. Aqsa Jameel",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/Ms. Aqsa Jameel/Ms Aqsa Jameel Data.pdf",
+      "photo": {
+        "card": "/img/faculty/aqsa-jameel-card",
+        "full": "/img/faculty/aqsa-jameel-full",
+        "cardWidths": [
+          160,
+          320
+        ],
+        "fullWidths": [
+          480,
+          900
+        ],
+        "source": {
+          "width": 1080,
+          "height": 1054,
+          "bytes": 79646
+        },
+        "lowRes": false,
+        "aspect": 1.0247,
+        "focal": [
+          0.48,
+          0.32
+        ]
+      },
+      "cv": "/cv/aqsa-jameel.pdf"
+    },
+    "fariha-zulfiqar": {
+      "folder": "Ms. Fariha Zulfiqar",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/Ms. Fariha Zulfiqar/Ms. FARIHA ZULFIQAR Data.pdf",
+      "photo": null,
+      "cv": "/cv/fariha-zulfiqar.pdf"
+    },
+    "hareem-ayesha": {
+      "folder": "Ms. Hareem Ayesha",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/Ms. Hareem Ayesha/Ms. Hareem Ayesha Data.pdf",
+      "photo": null,
+      "cv": "/cv/hareem-ayesha.pdf"
+    },
+    "humera-batool-gill": {
+      "folder": "Ms. Humera Batool Gill",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/Ms. Humera Batool Gill/Ms Humera Batool Gill Data.pdf",
+      "photo": {
+        "card": "/img/faculty/humera-batool-gill-card",
+        "full": "/img/faculty/humera-batool-gill-full",
+        "cardWidths": [
+          160
+        ],
+        "fullWidths": [
+          420
+        ],
+        "source": {
+          "width": 420,
+          "height": 521,
+          "bytes": 71163
+        },
+        "lowRes": true,
+        "aspect": 0.8061,
+        "focal": [
+          0.5,
+          0.36
+        ]
+      },
+      "cv": null
+    },
+    "laiba-rehman": {
+      "folder": "Ms. Laiba Rehman",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/Ms. Laiba Rehman/Ms Laiba Rehman Data.pdf",
+      "photo": {
+        "card": "/img/faculty/laiba-rehman-card",
+        "full": "/img/faculty/laiba-rehman-full",
+        "cardWidths": [
+          160,
+          320
+        ],
+        "fullWidths": [
+          480
+        ],
+        "source": {
+          "width": 693,
+          "height": 850,
+          "bytes": 74063
+        },
+        "lowRes": false,
+        "aspect": 0.8153,
+        "focal": [
+          0.45,
+          0.3
+        ]
+      },
+      "cv": null
+    },
+    "meherwar-fatima": {
+      "folder": "Ms. Meherwar Fatima",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/Ms. Meherwar Fatima/MEHERWAR FATIMA Data.pdf",
+      "photo": {
+        "card": "/img/faculty/meherwar-fatima-card",
+        "full": "/img/faculty/meherwar-fatima-full",
+        "cardWidths": [
+          160,
+          320
+        ],
+        "fullWidths": [
+          480
+        ],
+        "source": {
+          "width": 827,
+          "height": 1063,
+          "bytes": 540490
+        },
+        "lowRes": false,
+        "aspect": 0.778,
+        "focal": [
+          0.5,
+          0.36
+        ]
+      },
+      "cv": "/cv/meherwar-fatima.pdf"
+    },
+    "saroosh-jaffar": {
+      "folder": "Ms. Saroosh Jaffar",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/Ms. Saroosh Jaffar/Ms. Saroosh Jaffar Data.pdf",
+      "photo": null,
+      "cv": "/cv/saroosh-jaffar.pdf"
+    },
+    "sehrish-raza": {
+      "folder": "Ms. Sehrish Raza",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/Ms. Sehrish Raza/Ms Sehrish Raza Data.pdf",
+      "photo": {
+        "card": "/img/faculty/sehrish-raza-card",
+        "full": "/img/faculty/sehrish-raza-full",
+        "cardWidths": [
+          160,
+          320
+        ],
+        "fullWidths": [
+          480
+        ],
+        "source": {
+          "width": 855,
+          "height": 1280,
+          "bytes": 121531
+        },
+        "lowRes": false,
+        "aspect": 0.668,
+        "focal": [
+          0.5,
+          0.3
+        ]
+      },
+      "cv": "/cv/sehrish-raza.pdf"
+    },
+    "tanzeela-kousar": {
+      "folder": "Ms. Tanzeela Kousar",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/Ms. Tanzeela Kousar/Dr. Tanzeela Kousar Data.pdf",
+      "photo": {
+        "card": "/img/faculty/tanzeela-kousar-card",
+        "full": "/img/faculty/tanzeela-kousar-full",
+        "cardWidths": [
+          122
+        ],
+        "fullWidths": [
+          169
+        ],
+        "source": {
+          "width": 169,
+          "height": 234,
+          "bytes": 16598
+        },
+        "lowRes": true,
+        "aspect": 0.7222,
+        "focal": [
+          0.5,
+          0.36
+        ]
+      },
+      "cv": "/cv/tanzeela-kousar.pdf"
+    },
+    "wajeeha-yaseen": {
+      "folder": "Ms. Wajeeha Yaseen",
+      "dataPdf": "/home/user/faculty-site/source/Faculty/Ms. Wajeeha Yaseen/Ms Wajeeha Yaseen Data.pdf",
+      "photo": null,
+      "cv": "/cv/wajeeha-yaseen.pdf"
+    }
+  },
+  "fonts": {
+    "thunder": false,
+    "preload": [
+      "/fonts/anton-latin.woff2",
+      "/fonts/space-grotesk-var.woff2"
+    ]
+  }
+}

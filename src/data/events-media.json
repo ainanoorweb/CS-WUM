@@ -1,0 +1,685 @@
+{
+  "hero": {
+    "w": 1170,
+    "h": 1242,
+    "ar": "1170 / 1242",
+    "avif": "/img/events/hero/core.avif",
+    "webp": "/img/events/hero/core.webp",
+    "png": "/img/events/hero/core.png"
+  },
+  "events": {
+    "conference-2024": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2024/conference-2024-1-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/conference-2024/conference-2024-1-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2024/conference-2024-1-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/conference-2024/conference-2024-1-1600.webp"
+          }
+        ],
+        "w": 1600,
+        "h": 1066,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2024/conference-2024-2-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/conference-2024/conference-2024-2-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2024/conference-2024-2-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/conference-2024/conference-2024-2-1600.webp"
+          }
+        ],
+        "w": 1600,
+        "h": 1066,
+        "alpha": false
+      }
+    ],
+    "conference-2025": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-1-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/conference-2025/conference-2025-1-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-1-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/conference-2025/conference-2025-1-1600.webp"
+          }
+        ],
+        "w": 1600,
+        "h": 1066,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-2-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-2-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-3-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-3-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-4-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-4-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-5-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-5-820.webp"
+          }
+        ],
+        "w": 1500,
+        "h": 1000,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-6-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-6-820.webp"
+          }
+        ],
+        "w": 1500,
+        "h": 1000,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-7-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-7-820.webp"
+          }
+        ],
+        "w": 1500,
+        "h": 1000,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-8-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-8-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-9-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-9-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-10-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-10-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-11-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-11-820.webp"
+          }
+        ],
+        "w": 1000,
+        "h": 1500,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-12-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-12-820.webp"
+          }
+        ],
+        "w": 853,
+        "h": 1280,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-13-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-13-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-14-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-14-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-15-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-15-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-16-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/conference-2025/conference-2025-16-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      }
+    ],
+    "tech-expo-2024": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2024/tech-expo-2024-1-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2024/tech-expo-2024-1-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2024/tech-expo-2024-2-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2024/tech-expo-2024-2-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2024/tech-expo-2024-3-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2024/tech-expo-2024-3-820.webp"
+          }
+        ],
+        "w": 853,
+        "h": 1280,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2024/tech-expo-2024-4-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2024/tech-expo-2024-4-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2024/tech-expo-2024-5-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2024/tech-expo-2024-5-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      }
+    ],
+    "tech-expo-2026": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2026/tech-expo-2026-1-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2026/tech-expo-2026-1-820.webp"
+          }
+        ],
+        "w": 1599,
+        "h": 1066,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2026/tech-expo-2026-2-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2026/tech-expo-2026-2-820.webp"
+          }
+        ],
+        "w": 1599,
+        "h": 1066,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2026/tech-expo-2026-3-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/tech-expo-2026/tech-expo-2026-3-820.webp"
+          }
+        ],
+        "w": 1599,
+        "h": 1066,
+        "alpha": false
+      }
+    ],
+    "convocation-7": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/convocation-7/convocation-7-1-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/convocation-7/convocation-7-1-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/convocation-7/convocation-7-1-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/convocation-7/convocation-7-1-1600.webp"
+          }
+        ],
+        "w": 1600,
+        "h": 1066,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/convocation-7/convocation-7-2-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/convocation-7/convocation-7-2-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/convocation-7/convocation-7-2-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/convocation-7/convocation-7-2-1600.webp"
+          }
+        ],
+        "w": 1600,
+        "h": 1066,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/convocation-7/convocation-7-3-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/convocation-7/convocation-7-3-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/convocation-7/convocation-7-3-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/convocation-7/convocation-7-3-1600.webp"
+          }
+        ],
+        "w": 1600,
+        "h": 1066,
+        "alpha": false
+      }
+    ],
+    "convocation-8": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/convocation-8/convocation-8-1-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/convocation-8/convocation-8-1-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/convocation-8/convocation-8-1-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/convocation-8/convocation-8-1-1600.webp"
+          }
+        ],
+        "w": 2080,
+        "h": 725,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/convocation-8/convocation-8-2-820.avif"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/convocation-8/convocation-8-2-1600.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/convocation-8/convocation-8-2-820.webp"
+          },
+          {
+            "w": 1600,
+            "src": "/img/events/convocation-8/convocation-8-2-1600.webp"
+          }
+        ],
+        "w": 2048,
+        "h": 1366,
+        "alpha": false
+      }
+    ],
+    "react-native-seminar": [
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/react-native-seminar/react-native-seminar-1-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/react-native-seminar/react-native-seminar-1-820.webp"
+          }
+        ],
+        "w": 900,
+        "h": 600,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/react-native-seminar/react-native-seminar-2-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/react-native-seminar/react-native-seminar-2-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 853,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/react-native-seminar/react-native-seminar-3-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/react-native-seminar/react-native-seminar-3-820.webp"
+          }
+        ],
+        "w": 1322,
+        "h": 863,
+        "alpha": false
+      },
+      {
+        "avif": [
+          {
+            "w": 820,
+            "src": "/img/events/react-native-seminar/react-native-seminar-4-820.avif"
+          }
+        ],
+        "webp": [
+          {
+            "w": 820,
+            "src": "/img/events/react-native-seminar/react-native-seminar-4-820.webp"
+          }
+        ],
+        "w": 1280,
+        "h": 721,
+        "alpha": false
+      }
+    ]
+  }
+}

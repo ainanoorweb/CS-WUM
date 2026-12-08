@@ -1,0 +1,18 @@
+{
+  "source": "laptop-mockup.png",
+  "image": {
+    "width": 1500,
+    "height": 850
+  },
+  "px": {
+    "left": 166,
+    "top": 49,
+    "right": 1335,
+    "bottom": 753
+  },
+  "left": 11.0667,
+  "top": 5.7647,
+  "width": 77.9333,
+  "height": 82.8235,
+  "radius": 0
+}

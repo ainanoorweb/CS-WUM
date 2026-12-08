@@ -1,0 +1,151 @@
+# CS & IT — The Women University Multan · website
+
+Static, multi-page site for the Institute of Computer Science & IT.
+**Faculty** (`/faculty/`): a scroll-driven 3-D intro dives into a laptop screen that
+holds the faculty folders, followed by the HOD spotlight.
+**Events** (`/events/`): a cinematic hero (central asset + six category panels that
+expand on a pinned scroll), then an editorial event exhibition with a category filter.
+
+- **Stack:** Vite 6 (multi-page), vanilla JS modules, modern CSS (`@layer`, container queries, `@property`), GSAP 3 (ScrollTrigger, Flip, MotionPath) and Lenis.
+- **Output:** plain static files in `dist/`. Any static host works (Apache, Nginx, Netlify, GitHub Pages, cPanel).
+
+## Quick start
+
+Needs Node 20+ and Python 3. The asset step also needs `unar` (or `unrar`/`7z`) for the RAR archive and `pdftotext` (poppler-utils).
+
+```bash
+npm install
+```
+
+```bash
+npm run setup     # = npm run assets && npm run data (only after source files change)
+```
+
+```bash
+npm run dev       # http://localhost:5173/faculty/
+```
+
+```bash
+npm run build     # → dist/
+```
+
+```bash
+npm run preview   # serve dist/ locally
+```
+
+The generated outputs (`public/img`, `public/cv`, `public/fonts`,
+`src/data/*.json`, `src/styles/generated/*`) are already generated in this project. `npm run setup` is
+only needed after something in `source/Faculty/` changes.
+
+### Deploying under a sub-folder
+
+If the site is served from e.g. `https://wum.edu.pk/csit/`, set `BASE` when building:
+
+```bash
+BASE=/csit/ npm run build
+```
+
+## Project layout
+
+```
+faculty/index.html          page 1 (each page = a folder with index.html)
+index.html                  root → redirects to /faculty/ (keeps #/faculty/<slug> links)
+src/site.config.js          names, nav, social links, privacy + copy flags  ← edit me
+src/partials/               header.html, footer.html (shared by every page)
+src/styles/                 tokens, base, layout, components/*, pages/*, generated/*
+src/js/core/                lenis, gsap, header, footer, motion, utils
+src/js/components/          folder-card, profile-overlay, hod, id-card-physics
+src/js/render/markup.js     card/profile templates (used at build time AND in the browser)
+src/data/faculty.json       generated faculty records (do not hand-edit; see below)
+scripts/                    asset + data pipeline
+source/Faculty/             the client's original files (archive extracted)
+docs/                       ANALYSIS, MOTION-MAP, DESIGN-TOKENS, ADDING-A-PAGE
+```
+
+## Settings (`src/site.config.js`)
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `SHOW_PHONE` | `false` | Show phone numbers in expanded profiles. Turn on only after every member consents |
+| `facultyCount.plus` | `false` | Render the HOD counter as "12+" |
+| `USE_DRAFT_WORDING` | `false` | Use the draft's original copy (with its typos) instead of the corrected copy |
+| `nav`, `social` | — | Header/footer links. A social link with an empty `href` shows as a muted "coming soon" icon |
+| `universityUrl` | `https://wum.edu.pk` | Linked from the globe icon in the header |
+
+## Adding or updating a faculty member
+
+1. Create a folder in `source/Faculty/` named like the others, e.g. `Ms. Firstname Lastname/`. It needs:
+   - `… Data.pdf`, the member's data sheet in the same format as the others (required; this is where every text field comes from)
+   - one photo (`.jpg`/`.jpeg`/`.png`), optional; without one, a monogram is shown
+   - any other `.pdf`, which is treated as the CV (optional; without one, "CV coming soon" is shown)
+2. Optional: in `scripts/members.config.mjs`, set the face focal point, crop zoom or sort order. Mark the HOD with `isHod: true`.
+3. Run:
+
+   ```bash
+   npm run setup
+   ```
+
+   The data step prints one line per member (publications, honours, photo, CV). Check it.
+4. If a PDF export glued words together, fix the text in `scripts/faculty.overrides.json`, never in `faculty.json`.
+5. Rebuild:
+
+   ```bash
+   npm run build
+   ```
+
+Each profile is directly linkable as `/faculty/#/faculty/<slug>`, for example
+`#/faculty/khadija-kanwal`.
+
+## Events page (`/events/`)
+
+All event content lives in **`src/data/events.js`** (categories + the nine prepared
+event records). Photos are processed separately:
+
+```bash
+npm run events
+```
+
+That reads the folders in `source/Events/Events/`, encodes every photo to AVIF/WebP
+into `public/img/events/<slug>/`, trims and encodes the supplied central hero asset
+into `public/img/events/hero/`, and writes `src/data/events-media.json`. The hero,
+the six category panels, the category filter and the event chapters all read from the
+same data file, so they never drift.
+
+**Add or change an event:** edit the record in `src/data/events.js` (title, date,
+description, social links, `categoryId`, `status: 'upcoming'` when relevant). To add
+photos, drop them in a folder under `source/Events/Events/`, map that folder to the
+event's slug in the `MAP` at the top of `scripts/prepare-events.mjs`, then run
+`npm run events`. A category with no events shows "More events coming soon"; an event
+with no photos gets a branded placeholder. Each category is deep-linkable as
+`/events/#events/<categoryId>` (e.g. `#events/conferences`).
+
+Source photos are never modified, and no event photo or link is ever invented.
+
+## Achievements page (`/achievements/`)
+
+- **Content:** `src/data/achievements.js` holds `HOD`, `PILLARS` and `ACHIEVEMENTS`.
+  - Edit a card's `title`, `date`, `description[]` and `links[]` there.
+  - A card with `links: []` shows "Official details coming soon".
+  - Cards 4–6 use designed visuals (`visual: 'dashboard' | 'live' | 'deploy'`), not photos.
+- **Images:** run `npm run achievements` (`scripts/prepare-achievements.mjs`). It writes AVIF/WebP to `public/img/achievements/` and `src/data/achievements-media.json`.
+  - Each photo maps to exactly one card by filename slug. Never swap them.
+  - To replace the HOD cutout, put a transparent PNG at `source/Achievements/hod-cutout.png` and rerun the script.
+- **Motion:**
+  - On desktop, one pinned, scrubbed timeline moves the cutout from the hero through each card to the finale.
+  - On mobile (≤760 px), the cards stack.
+  - With reduced motion, everything is shown statically.
+  - Deep links work with `#ach-<id>`.
+
+## Accessibility and motion
+
+- Every folder card is a real list item with a heading, a link to its CV and a button for the profile. Everything works by keyboard.
+- The profile is a modal dialog: focus is trapped inside it, and Esc, the Back button and the scrim all close it. Focus then returns to the button that opened it.
+- `prefers-reduced-motion` gets a fully static layout. There is no pin and no smooth scroll, only short fades. See `docs/MOTION-MAP.md`.
+- All content is in the HTML at build time; the motion only rearranges it. The faculty grid is server-rendered from `faculty.json`.
+
+## Docs
+
+- `docs/ANALYSIS.md`: asset inventory, video breakdown and data gaps or inconsistencies found
+- `docs/MOTION-MAP.md`: every animation, its trigger, timing and reduced-motion fallback
+- `docs/DESIGN-TOKENS.md`: colours, type, shadows, radii, motion and layout tokens
+- `docs/ADDING-A-PAGE.md`: how to build Events, Achievements, FAQ and other pages on the same base

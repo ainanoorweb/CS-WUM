@@ -1,0 +1,57 @@
+<!-- MASTER FOOTER — shared by every page. Placeholder tokens are filled by vite.config.js. -->
+<footer class="site-footer" data-footer>
+  <div class="site-footer__glyphs" aria-hidden="true" data-glyphs></div>
+
+  <button class="site-footer__card hang" type="button" data-hang data-back-to-top aria-label="Back to top">
+    <span class="hang__swing" data-hang-swing>
+      <span class="hang__ribbon" aria-hidden="true"></span>
+    <span class="hang__body">
+      <picture>
+        <source type="image/avif" srcset="{{base}}img/hero/id-card@420.avif 420w, {{base}}img/hero/id-card@840.avif 840w" sizes="180px" />
+        <source type="image/webp" srcset="{{base}}img/hero/id-card@420.webp 420w, {{base}}img/hero/id-card@840.webp 840w" sizes="180px" />
+        <img src="{{base}}img/hero/id-card@420.png" alt="" loading="lazy" decoding="async" width="420" height="939" />
+      </picture>
+      <span class="id-title" data-id-title>{{hodPost}}</span>
+      <span class="hang__label" aria-hidden="true">Back to top ↑</span>
+    </span>
+    </span>
+  </button>
+
+  <div class="site-footer__top container">
+    <div class="site-footer__brand">
+      <div class="site-footer__crests">
+        <img class="site-footer__crest" src="{{base}}img/brand/crest@192.webp" width="96" height="96" alt="{{instituteName}} crest" loading="lazy" />
+        <!-- @university-crest -->
+      </div>
+      <p class="site-footer__tagline">
+        <span class="site-footer__tagline-1">Where Technology</span>
+        <em class="site-footer__tagline-2">{{footerLine2}}<span class="caret" aria-hidden="true"></span></em>
+      </p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <ul role="list"><!-- @footer-col-1 --></ul>
+      <ul role="list"><!-- @footer-col-2 --></ul>
+      <div class="site-footer__social">
+        <p>Find Us On Social Media:</p>
+        <ul class="social" role="list"><!-- @social --></ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="site-footer__giant" data-giant>
+    <div class="site-footer__peek" aria-hidden="true">
+      <picture>
+        <source type="image/avif" srcset="{{base}}img/hero/woman.avif" />
+        <source type="image/webp" srcset="{{base}}img/hero/woman.webp" />
+        <img src="{{base}}img/hero/woman.png" alt="" loading="lazy" decoding="async" width="579" height="1536" />
+      </picture>
+    </div>
+    <p class="site-footer__giant-text"><span class="visually-hidden">CS &amp; IT</span>
+      <span aria-hidden="true" data-mag>C</span><span aria-hidden="true" data-mag>S</span><span aria-hidden="true" class="sp"> </span><span aria-hidden="true" data-mag class="amp">&amp;</span><span aria-hidden="true" class="sp"> </span><span aria-hidden="true" data-mag>I</span><span aria-hidden="true" data-mag>T</span>
+    </p>
+  </div>
+
+  <div class="site-footer__bar">
+    <p>© <span data-year>{{year}}</span> {{instituteName}}, {{universityName}}</p>
+  </div>
+</footer>
