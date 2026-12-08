@@ -223,3 +223,8 @@ a.social__link:hover {
     display: none;
   }
 }
+
+/* no social URLs configured → hide the whole block */
+.site-footer__social:has(.social:empty) {
+  display: none;
+}

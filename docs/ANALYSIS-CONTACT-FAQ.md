@@ -51,21 +51,22 @@ Backend: `public/api/contact.php` with honeypot, min-fill-time, per-IP rate limi
 | `faq.categories[]` (6) + `faq.items[]` (22) | Cabinet, filter tabs, popular chips, search index, JSON-LD |
 | any `verify: true` | "Please confirm with the department" pill, excluded from FAQPage JSON-LD |
 
-## Defaults applied where no answer was given
+## Decisions (confirmed or applied)
 
-To keep progress unblocked, these follow the brief's safe defaults:
-
-- `site.config.js`: `showOfficeHours: false`, `showPhoneNumbers: true`, individual faculty phones never rendered here. `social.*` empty — no social block until URLs arrive.
-- Contact page "A real person reads every message." sentence is **hidden** until you confirm.
-- Map shows both campuses neutrally; no "Institute is here" claim.
-- `contactFormTo` placeholder set to `info@wum.edu.pk` (the verified front-desk inbox from the JSON) so form submissions don't black-hole — replace in `site.config.js` when you give a real target.
-- No Urdu translations shipped (would need your review before going live).
-- Social media: block hidden entirely (no empty icons shown).
+- **Form delivery.** GitHub Pages cannot run PHP. So with `contact.endpoint` empty (the default), "Send message" opens the visitor's email app with the message ready, addressed to **info@wum.edu.pk** (confirmed). The success card says "Almost there." and explains this honestly. On cPanel, upload `public/api/contact.php`, create `config.php`, and set `contact.endpoint: '/api/contact.php'` in `site.config.js`. The form then posts JSON and shows "Message sent. Reference WUM-XXXXXX."
+- **Campus.** Not stated (your choice). Both campuses are shown neutrally; the map and cards never say "the Institute is here".
+- **Phones / hours.** `showPhoneNumbers: true` (university and admissions numbers from the JSON only), `showOfficeHours: false`. Individual faculty phone numbers never appear on Contact or FAQ.
+- **"A real person reads every message."** Hidden until you confirm it.
+- **Social.** All `social.*` hrefs are empty, so the footer social block and any icons are hidden. No URLs were made up.
+- **Variable Thunder axis.** No variable font file exists, so the "SAY HELLO" letters use scale/skew springs near the cursor instead of a weight axis.
+- **Map.** Leaflet 1.9.4 (npm, lazy-loaded when the section is near) with OpenStreetMap tiles tinted by a CSS filter. If tiles or the script fail, Google Maps links are shown instead.
+- **Simplified from the brief.** The lanyard "loader" is the hanging Visitor Pass drop. The folder→form Flip morph is replaced by "Write to us" links that scroll to the form. No Urdu (stretch goal, needs your review).
+- **3D objects.** The five glossy objects (@, envelope, phone, pin, chat bubble) are inline SVG placeholders. When you generate `obj-*.webp`, they can be swapped in.
 
 ## Open questions (section 8 of the brief)
 
-1. **Destination inbox** for the form (`contactFormTo`) and whether an SMTP account is available.
-2. Which campus houses the Institute of CS&IT.
+1. ~~Destination inbox~~ → info@wum.edu.pk. Still open: is there an SMTP account (or cPanel hosting) for the PHP endpoint?
+2. Which campus houses the Institute of CS&IT (currently not stated, by your choice).
 3. Official office hours.
 4. Real social media URLs.
 5. Current admission status for BSCS/BSIT/MS/ADP and accreditation status.

@@ -60,6 +60,7 @@ function sitePartials() {
           .replace(
             '<!-- @social -->',
             site.social
+              .filter((s) => s.href) // no URL, no icon (the block hides itself when empty)
               .map((s) => {
                 const svg = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${SOCIAL_ICONS[s.id] || ''}</svg>`;
                 return s.href
@@ -75,6 +76,16 @@ function sitePartials() {
               : `<span class="site-footer__crest site-footer__crest--slot" role="img" aria-label="${esc(site.universityName)} crest (image pending)"><span aria-hidden="true">University<br>crest</span></span>`,
           )
           .replace('<!-- @faculty-grid -->', faculty.map((m) => folderCard(m, { base })).join(''))
+          .replace('<!-- @faq-jsonld -->', () => {
+            // FAQPage structured data from the same knowledge file (unverified answers are left out)
+            const kb = readJSON('public/data/wum-knowledge.json');
+            const ld = {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: kb.faq.items.filter((i) => !i.verify).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+            };
+            return `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
+          })
           .replace(/<!-- @preload-fonts -->/, media.fonts.preload.map((f) => `<link rel="preload" href="${base}${f.slice(1)}" as="font" type="font/woff2" crossorigin>`).join('\n    '));
 
         const vars = {
@@ -96,6 +107,9 @@ function sitePartials() {
           facultyCount: String(faculty.length),
           facultyPlus: site.facultyCount.plus ? '+' : '',
           year: String(new Date().getFullYear()),
+          contactTo: site.contact.contactFormTo,
+          contactAction: site.contact.endpoint ? href(site.contact.endpoint) : `mailto:${site.contact.contactFormTo}`,
+          contactEnctype: site.contact.endpoint ? 'application/x-www-form-urlencoded' : 'text/plain',
         };
         out = out.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? esc(vars[k]) : m));
         return out;

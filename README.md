@@ -136,6 +136,21 @@ Source photos are never modified, and no event photo or link is ever invented.
   - With reduced motion, everything is shown statically.
   - Deep links work with `#ach-<id>`.
 
+## Contact (`/contact/`) and FAQ (`/faq/`)
+
+- **All facts** come from `public/data/wum-knowledge.json` (contact channels, campuses, motto, FAQ). Edit that file; both pages and the chat assistant update together. Items with `"verify": true` show "Please confirm with the department" and are left out of the FAQ structured data.
+- **Settings** in `src/site.config.js` → `contact`: `contactFormTo`, `endpoint`, `showOfficeHours`, `showPhoneNumbers`.
+- **Contact form on GitHub Pages:** there is no PHP, so the form opens the visitor's email app with the message ready (to `contactFormTo`).
+- **Contact form on cPanel (PHP 8.1+):**
+  1. Upload the built site. `dist/api/contact.php` is included.
+  2. Copy `api/contact.sample-config.php` to `api/config.php` and fill in `to`, `from` (an address on your domain) and, optionally, SMTP (needs PHPMailer via Composer).
+  3. Set `contact.endpoint: '/api/contact.php'` in `site.config.js` and rebuild.
+  4. Test: send a message from `/contact/`; you should see "Message sent. Reference WUM-…", the email should arrive, and a row should appear in the CSV log. From a terminal:
+     `curl -X POST -H "Content-Type: application/json" -d '{"who":"Other","topic":"Events","name":"Test","email":"you@example.com","message":"This is a test message from curl.","consent":"yes"}' https://your-site/api/contact.php`
+  - Guards: hidden honeypot field, 3-second minimum fill time, 5 messages per hour per IP, CR/LF stripped from header values, CSV formula injection blocked. `config.php` is git-ignored and blocked by `.htaccess`.
+- **Chat assistant** (`public/chat-widget/`): loaded on every page by the footer after first paint. It answers offline from the same JSON (BM25 search in `search.js`). API: `WUMChat.open()`, `WUMChat.ask(q)`, or any `[data-open-chat]` element. **AI mode** (optional, needs PHP): upload `chat-widget/server/`, copy `config.sample.php` to `config.php`, add an API key there (never in the browser), and set `data-endpoint` on the widget script in `src/js/core/footer.js`. Without it the widget stays offline.
+- **Deep links:** `/faq/#q-<id>` opens that answer; `/contact/#letter` jumps to the form.
+
 ## Accessibility and motion
 
 - Every folder card is a real list item with a heading, a link to its CV and a button for the profile. Everything works by keyboard.
@@ -148,4 +163,5 @@ Source photos are never modified, and no event photo or link is ever invented.
 - `docs/ANALYSIS.md`: asset inventory, video breakdown and data gaps or inconsistencies found
 - `docs/MOTION-MAP.md`: every animation, its trigger, timing and reduced-motion fallback
 - `docs/DESIGN-TOKENS.md`: colours, type, shadows, radii, motion and layout tokens
+- `docs/ANALYSIS-CONTACT-FAQ.md`: Contact + FAQ decisions, data mapping and open questions
 - `docs/ADDING-A-PAGE.md`: how to build Events, Achievements, FAQ and other pages on the same base

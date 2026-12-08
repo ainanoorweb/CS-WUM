@@ -124,3 +124,26 @@ and swings the "FACULTY · 2026" tag with scroll velocity.
 **Mobile (760 px and below):** stacked flow, a ribbon scrub, card and media reveals. The ring and orbit are hidden.
 
 **Reduced motion:** a static layout. The pin is never created.
+
+## Contact (`/contact/`)
+
+- **Hero intro (~2.8 s):** glow settles → "SAY HELLO" letters mask up (40 ms stagger) → the five glossy objects pop in (back.out, 100 ms stagger) → the Visitor Pass drops on its lanyard (hanging-card physics) → copy and hint fade up.
+- **Idle:** each object floats (sine yoyo, own phase). Signal rings ripple out from the cursor on a canvas (max 3 in flight, paused off-screen).
+- **Cursor (desktop):** 3-depth parallax + tilt on the objects; letters near the cursor spring in scaleY/skew (elastic).
+- **Scroll:** objects drift apart and fade, the pass lifts out, the word sinks. The light section wipes up over the hero on a curved clip-path.
+- **Folders:** deal in on scroll (shared `dealOnScroll`). Open = flap drops, paper lifts (shared folder-card).
+- **Letter form:** steps slide; invalid fields shake; send = sheet folds into the envelope, stamp, the envelope flies off along a dashed trail; confetti on success.
+- **Map:** pins drop with a bounce, shadows grow; the map flies to the selected campus.
+- **Marquee:** two motto rows in opposite directions, paused off-screen.
+- **Reduced motion:** no rings, parallax, springs, confetti or marquee movement. Steps and the pass flip switch instantly; everything else is a simple fade or static.
+
+## FAQ (`/faq/`)
+
+- **Hero:** three serif "?" at different depths/blur rise in, "ANY QUESTIONS?" letters mask up, then eyebrow / sub / search / chips stagger. The "?" float idly, follow the cursor at 3 depths and drift up on scroll. A faint grid of small "?" slides away from the cursor.
+- **Search:** the placeholder types real questions from the JSON until focus. `/` focuses search. Results filter instantly; matches get a yellow marker swipe.
+- **Tabs:** GSAP Flip re-orders/filters cards like drawers; the yellow indicator slides to the active tab.
+- **Cards:** stagger in on scroll (batch). Hover tilt ≤ 3°. Open = height springs (power4.out), the paper slides up, lines stagger in (60 ms). + rotates to ×. 👍 sparkles. Deep link `#q-<id>` scrolls, opens and pulses a yellow outline.
+- **Counter:** "07 / 22" and a progress line follow scroll (desktop only).
+- **Still stuck?:** the laptop rises and tilts to face the camera; tiles stagger in. The screen loops a scripted chat (real question + first sentence of its real answer), paused off-screen.
+- **Launcher hint:** after 12 s with no interaction the chat launcher bounces once with "Can't find it? Ask me." (once per session).
+- **Reduced motion:** no Flip, tilt, typewriter, parallax, sparkles or hint. Panels open instantly; the chat demo shows a static exchange.

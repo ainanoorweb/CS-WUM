@@ -15,6 +15,7 @@ export function initFooter() {
   if (!footer) return;
   const year = footer.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
+  loadChat();
 
   if (prefersReducedMotion()) return;
 
@@ -54,4 +55,24 @@ export function initFooter() {
     });
     giant.addEventListener('pointerleave', () => movers.forEach((m) => (m.x(0), m.y(0))));
   }
+}
+
+/** The CS&IT assistant (public/chat-widget, offline FAQ mode) on every page, after first paint. */
+function loadChat() {
+  if (document.querySelector('script[data-kb][src*="wum-chat"]')) return;
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  const add = () => {
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = `${base}/chat-widget/wum-chat.js`;
+    Object.assign(s.dataset, {
+      kb: `${base}/data/wum-knowledge.json`,
+      contactUrl: `${base}/contact/`,
+      faqUrl: `${base}/faq/`,
+      logo: `${base}/img/brand/crest@96.webp`,
+    });
+    document.body.append(s);
+  };
+  if (document.readyState === 'complete') (window.requestIdleCallback ? requestIdleCallback(add) : setTimeout(add, 200));
+  else addEventListener('load', () => setTimeout(add, 300), { once: true });
 }

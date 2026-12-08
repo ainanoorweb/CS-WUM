@@ -5,3 +5,4 @@ dist/
 .DS_Store
 .env
 public/chat-widget/server/config.php
+public/api/config.php

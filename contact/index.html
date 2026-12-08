@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-page="contact">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Contact Us — {{instituteName}}, {{universityName}}</title>
+    <meta name="description" content="Contact the {{instituteName}}, {{universityName}}: admissions office, university front desk and the Institute, with campus locations." />
+    <meta name="theme-color" content="#12257a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Contact Us — {{instituteName}}" />
+    <meta property="og:description" content="Admissions, the university front desk and the Institute of CS & IT — phones, emails and campus maps." />
+    <meta property="og:image" content="{{base}}og-faculty.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="{{base}}favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="{{base}}apple-touch-icon.png" />
+    <!-- @preload-fonts -->
+    <script>
+      (function (d) {
+        var c = d.documentElement.classList;
+        c.add('js');
+        c.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'motion');
+      })(document);
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/pages/contact.css" />
+  </head>
+  <body class="page-contact">
+    <!-- @include header -->
+
+    <main id="main">
+      <!-- ================= HERO: "SAY HELLO" + visitor pass ================= -->
+      <section class="ct-hero" data-ct-hero data-header-blend data-cursor-theme="dark" aria-labelledby="ct-title">
+        <div class="ct-hero__bg" aria-hidden="true"><span class="ct-hero__glow"></span><div class="grain"></div></div>
+        <canvas class="ct-hero__rings" data-rings aria-hidden="true"></canvas>
+
+        <div class="ct-hero__objects" aria-hidden="true">
+          <span class="ct-obj ct-obj--at" data-obj data-depth="0.6">
+            <svg viewBox="0 0 120 120"><defs><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe75a"/><stop offset=".5" stop-color="#ffd80b"/><stop offset="1" stop-color="#e8a900"/></linearGradient></defs><path fill="url(#gy)" stroke="#111" stroke-width="3" d="M60 8a52 52 0 1 0 27 96l-6-12a38 38 0 1 1 18-32v6c0 6-4 10-9 10s-9-4-9-10V42H69v5a22 22 0 1 0 3 29 22 22 0 0 0 37-8c1-3 1-6 1-8v-6A52 52 0 0 0 60 8Zm0 40a12 12 0 1 1 0 24 12 12 0 0 1 0-24Z"/><ellipse cx="44" cy="30" rx="14" ry="6" fill="#fff" opacity=".55" transform="rotate(-25 44 30)"/></svg>
+          </span>
+          <span class="ct-obj ct-obj--mail" data-obj data-depth="1">
+            <svg viewBox="0 0 140 100"><rect x="6" y="14" width="128" height="80" rx="12" fill="url(#gy)" stroke="#111" stroke-width="3"/><path d="M8 22l62 42 62-42" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/><circle cx="70" cy="64" r="11" fill="#111"/><rect x="18" y="22" width="40" height="7" rx="3.5" fill="#fff" opacity=".5"/></svg>
+          </span>
+          <span class="ct-obj ct-obj--phone" data-obj data-depth="0.35">
+            <svg viewBox="0 0 120 120"><path fill="url(#gy)" stroke="#111" stroke-width="3" d="M30 14c6-4 14-3 18 3l10 16c3 5 2 12-3 15l-8 6c4 12 13 22 25 27l6-8c4-5 10-6 15-3l16 10c6 4 7 12 3 18l-6 8c-6 8-17 11-27 7C46 100 22 76 13 43c-3-10 0-20 9-26Z"/><path d="M26 24c4-3 8-3 11 0" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6" fill="none"/></svg>
+          </span>
+          <span class="ct-obj ct-obj--pin" data-obj data-depth="0.8">
+            <svg viewBox="0 0 100 130"><path fill="url(#gy)" stroke="#111" stroke-width="3" d="M50 6a40 40 0 0 0-40 40c0 30 40 76 40 76s40-46 40-76A40 40 0 0 0 50 6Z"/><circle cx="50" cy="46" r="15" fill="#fff" stroke="#111" stroke-width="3"/><ellipse cx="34" cy="24" rx="10" ry="5" fill="#fff" opacity=".55" transform="rotate(-30 34 24)"/></svg>
+          </span>
+          <span class="ct-obj ct-obj--chat" data-obj data-depth="0.5">
+            <svg viewBox="0 0 140 120"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f93ff"/><stop offset="1" stop-color="#2149d6"/></linearGradient></defs><path fill="url(#gb)" stroke="#111" stroke-width="3" d="M24 10h92a16 16 0 0 1 16 16v46a16 16 0 0 1-16 16H62l-28 24 4-24H24A16 16 0 0 1 8 72V26a16 16 0 0 1 16-16Z"/><circle cx="46" cy="49" r="8" fill="#ffd80b" stroke="#111" stroke-width="2.5"/><circle cx="70" cy="49" r="8" fill="#ffd80b" stroke="#111" stroke-width="2.5"/><circle cx="94" cy="49" r="8" fill="#ffd80b" stroke="#111" stroke-width="2.5"/></svg>
+          </span>
+        </div>
+
+        <h1 class="ct-hero__word" id="ct-title" data-ct-word>Say Hello</h1>
+
+        <!-- Visitor pass: hangs on the lanyard; click flips it to quick-copy contacts -->
+        <div class="ct-pass hang" data-pass>
+          <div class="hang__swing" data-hang-swing>
+            <span class="hang__ribbon" aria-hidden="true"></span>
+            <div class="vpass" data-pass-card>
+              <div class="vpass__face vpass__front">
+                <span class="vpass__clip" aria-hidden="true"></span>
+                <p class="vpass__kicker">Visitor pass</p>
+                <p class="vpass__year">2026</p>
+                <p class="vpass__uni">{{universityName}}</p>
+                <p class="vpass__inst">Institute of CS &amp; IT</p>
+                <span class="vpass__bar" aria-hidden="true"></span>
+                <button class="vpass__flip" type="button" data-pass-flip data-cursor="FLIP" aria-expanded="false" aria-controls="vpass-back">
+                  <span>Quick contacts</span> <span aria-hidden="true">↻</span>
+                </button>
+              </div>
+              <div class="vpass__face vpass__back" id="vpass-back">
+                <p class="vpass__kicker">Quick contacts</p>
+                <ul class="vpass__rows" role="list" data-pass-rows></ul>
+                <button class="vpass__back-btn" type="button" data-pass-flip aria-label="Turn the pass back over">↺</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ct-hero__copy container">
+          <p class="ct-eyebrow">CS &amp; IT · {{universityName}}</p>
+          <p class="ct-hero__sub">Questions about admissions, programmes or the Institute? Pick a line below or write to us.</p>
+        </div>
+        <a class="ct-hero__hint" href="#lines" data-ct-hint><span>Scroll</span><span class="ct-hero__hint-line" aria-hidden="true"></span></a>
+      </section>
+
+      <!-- ================= CHOOSE YOUR LINE ================= -->
+      <section class="ct-lines" id="lines" aria-labelledby="lines-title">
+        <div class="container">
+          <header class="ct-head">
+            <p class="ct-eyebrow ct-eyebrow--ink">Choose your line</p>
+            <h2 class="ct-title" id="lines-title" data-split>Who should you talk to?</h2>
+          </header>
+          <ul class="folder-grid ct-folders" role="list" data-folders></ul>
+          <noscript><p>Admissions office: admissions@wum.edu.pk · University front desk: info@wum.edu.pk</p></noscript>
+        </div>
+      </section>
+
+      <!-- ================= THE LETTER (contact form) ================= -->
+      <section class="ct-letter" id="letter" aria-labelledby="letter-title">
+        <div class="container ct-letter__grid">
+          <div class="ct-letter__intro">
+            <p class="ct-eyebrow ct-eyebrow--ink">Write to us</p>
+            <h2 class="ct-title ct-title--xl" id="letter-title" data-split>Drop us a line</h2>
+            <p class="ct-letter__note">Four quick steps. Your message goes to <strong>{{contactTo}}</strong>.</p>
+          </div>
+
+          <div class="ct-letter__stage" data-letter-stage>
+            <div class="sheet" data-sheet>
+              <span class="sheet__clip" aria-hidden="true"></span>
+              <div class="sheet__progress" aria-hidden="true" data-progress>
+                <svg viewBox="0 0 300 24" preserveAspectRatio="none"><path class="sheet__path" d="M4 12 C 60 2, 90 22, 150 12 S 240 2, 296 12" /><path class="sheet__path-done" data-progress-line d="M4 12 C 60 2, 90 22, 150 12 S 240 2, 296 12" /></svg>
+                <span class="sheet__pen" data-pen></span>
+              </div>
+              <p class="visually-hidden" aria-live="polite" data-step-live></p>
+
+              <form class="letter" data-letter action="{{contactAction}}" method="post" enctype="{{contactEnctype}}" novalidate>
+                <!-- honeypot (bots fill it, people never see it) -->
+                <div class="letter__hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+                <input type="hidden" name="started" value="" data-started />
+
+                <fieldset class="step is-current" data-step="1">
+                  <legend class="step__title" tabindex="-1">Who's writing?</legend>
+                  <div class="chips" role="radiogroup" aria-label="Who's writing?">
+                    <label class="chip"><input type="radio" name="who" value="Prospective student" required /><span>Prospective student</span></label>
+                    <label class="chip"><input type="radio" name="who" value="Parent / guardian" /><span>Parent / guardian</span></label>
+                    <label class="chip"><input type="radio" name="who" value="Current student" /><span>Current student</span></label>
+                    <label class="chip"><input type="radio" name="who" value="Alumna" /><span>Alumna</span></label>
+                    <label class="chip"><input type="radio" name="who" value="Industry / collaborator" /><span>Industry / collaborator</span></label>
+                    <label class="chip"><input type="radio" name="who" value="Other" /><span>Other</span></label>
+                  </div>
+                  <p class="field__err" data-err="who" hidden></p>
+                </fieldset>
+
+                <fieldset class="step" data-step="2">
+                  <legend class="step__title" tabindex="-1">What's it about?</legend>
+                  <div class="chips" role="radiogroup" aria-label="What's it about?">
+                    <label class="chip"><input type="radio" name="topic" value="Admissions" required /><span>Admissions</span></label>
+                    <label class="chip"><input type="radio" name="topic" value="Programmes & eligibility" /><span>Programmes &amp; eligibility</span></label>
+                    <label class="chip"><input type="radio" name="topic" value="Faculty / research" /><span>Faculty / research</span></label>
+                    <label class="chip"><input type="radio" name="topic" value="Events" /><span>Events</span></label>
+                    <label class="chip"><input type="radio" name="topic" value="Feedback or complaint" /><span>Feedback or complaint</span></label>
+                    <label class="chip"><input type="radio" name="topic" value="Collaboration" /><span>Collaboration</span></label>
+                    <label class="chip"><input type="radio" name="topic" value="Something else" /><span>Something else</span></label>
+                  </div>
+                  <p class="field__err" data-err="topic" hidden></p>
+                </fieldset>
+
+                <fieldset class="step" data-step="3">
+                  <legend class="step__title" tabindex="-1">Tell us more</legend>
+                  <p class="step__help">We only use these details to reply to you.</p>
+                  <div class="field">
+                    <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder=" " />
+                    <label for="f-name">Full name</label>
+                    <p class="field__err" data-err="name" hidden></p>
+                  </div>
+                  <div class="field">
+                    <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder=" " pattern="[^@\s]+@[^@\s]+\.[^@\s]+" />
+                    <label for="f-email">Email</label>
+                    <p class="field__err" data-err="email" hidden></p>
+                  </div>
+                  <div class="field">
+                    <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder=" " aria-describedby="f-phone-help" />
+                    <label for="f-phone">Phone / WhatsApp <span class="field__opt">(optional)</span></label>
+                    <p class="field__help" id="f-phone-help">Only if you'd like a call back.</p>
+                  </div>
+                  <div class="field field--area">
+                    <textarea id="f-msg" name="message" rows="4" required minlength="20" maxlength="1500" placeholder=" " aria-describedby="f-msg-count"></textarea>
+                    <label for="f-msg">Message</label>
+                    <p class="field__count" id="f-msg-count" data-count>0 / 1500</p>
+                    <p class="field__err" data-err="message" hidden></p>
+                  </div>
+                </fieldset>
+
+                <fieldset class="step" data-step="4">
+                  <legend class="step__title" tabindex="-1">Ready to send?</legend>
+                  <dl class="review" data-review></dl>
+                  <label class="consent">
+                    <input type="checkbox" name="consent" value="yes" required />
+                    <span>I agree that the Institute may contact me about this enquiry.</span>
+                  </label>
+                  <p class="field__err" data-err="consent" hidden></p>
+                </fieldset>
+
+                <div class="letter__nav">
+                  <button class="btn-ghost" type="button" data-prev hidden>← Back</button>
+                  <button class="btn-ink" type="button" data-next data-magnet>Next →</button>
+                  <button class="btn-ink btn-ink--send" type="submit" data-send data-magnet>Send message</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- send animation props -->
+            <div class="envelope" data-envelope aria-hidden="true">
+              <span class="envelope__back"></span>
+              <span class="envelope__front"></span>
+              <span class="envelope__flap" data-flap></span>
+              <span class="stamp" data-stamp><span>WUM · CS&amp;IT</span><b data-stamp-date></b></span>
+            </div>
+            <svg class="envelope__trail" data-trail viewBox="0 0 600 400" aria-hidden="true"><path d="M300 300 C 380 220, 520 260, 560 120 S 520 -40, 640 -80" fill="none" /></svg>
+
+            <div class="sent" data-sent hidden tabindex="-1">
+              <p class="sent__kicker">Thank you</p>
+              <h3 class="sent__title" data-sent-title>Message ready.</h3>
+              <p class="sent__text" data-sent-text></p>
+              <div class="sent__actions">
+                <button class="btn-ink" type="button" data-again data-magnet>Send another</button>
+                <a class="btn-ghost" href="{{base}}faq/">Browse the FAQ</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FIND US (map) ================= -->
+      <section class="ct-map" id="find-us" aria-labelledby="map-title">
+        <div class="container">
+          <header class="ct-head">
+            <p class="ct-eyebrow ct-eyebrow--ink">Find us</p>
+            <h2 class="ct-title" id="map-title" data-split>Two campuses, one city</h2>
+          </header>
+          <div class="ct-map__grid">
+            <div class="ct-map__frame">
+              <div class="ct-map__map" data-map role="region" aria-label="Map of the university campuses"></div>
+              <span class="ct-map__distance" data-distance hidden></span>
+            </div>
+            <div class="ct-map__side">
+              <div class="seg" role="tablist" aria-label="Campus" data-seg></div>
+              <div class="ct-map__card" data-campus-card aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MOTTO ================= -->
+      <section class="ct-motto" aria-label="University motto" data-cursor-theme="dark">
+        <div class="marquee" data-marquee data-dir="1"></div>
+        <div class="marquee" data-marquee data-dir="-1"></div>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+
+    <script type="module" src="/src/js/pages/contact.js"></script>
+  </body>
+</html>

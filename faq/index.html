@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-page="faq">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>FAQ — {{instituteName}}, {{universityName}}</title>
+    <meta name="description" content="Answers about admissions, eligibility, fees and scholarships, hostels, campuses and the {{instituteName}} at {{universityName}}. Search them, or ask our assistant." />
+    <meta name="theme-color" content="#12257a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Frequently asked questions — {{instituteName}}" />
+    <meta property="og:description" content="Search the answers about admissions, programmes, fees, campus life and the Institute, or ask our assistant." />
+    <meta property="og:image" content="{{base}}og-faculty.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="{{base}}favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="{{base}}apple-touch-icon.png" />
+    <!-- @preload-fonts -->
+    <!-- @faq-jsonld -->
+    <script>
+      (function (d) {
+        var c = d.documentElement.classList;
+        c.add('js');
+        c.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'motion');
+      })(document);
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/pages/faq.css" />
+  </head>
+  <body class="page-faq">
+    <!-- @include header -->
+
+    <main id="main">
+      <!-- ================= HERO: ANY QUESTIONS? + search ================= -->
+      <section class="fq-hero" data-fq-hero data-header-blend data-cursor-theme="dark" aria-labelledby="fq-title">
+        <div class="fq-hero__bg" aria-hidden="true"><span class="fq-hero__glow"></span><div class="grain"></div></div>
+        <div class="fq-hero__field" data-qfield aria-hidden="true"></div>
+        <div class="fq-hero__marks" aria-hidden="true">
+          <span class="fq-mark fq-mark--back" data-mark data-depth="0.25">?</span>
+          <span class="fq-mark fq-mark--mid" data-mark data-depth="0.5">?</span>
+          <span class="fq-mark fq-mark--front" data-mark data-depth="0.9">?</span>
+        </div>
+
+        <div class="container fq-hero__inner">
+          <p class="eyebrow fq-hero__eyebrow">CS &amp; IT · The Women University Multan</p>
+          <h1 class="fq-hero__title" id="fq-title" data-fq-title>Any Questions?</h1>
+          <p class="fq-hero__sub">Search the answers, or ask our assistant.</p>
+
+          <form class="fq-search" role="search" data-search action="#questions">
+            <label class="visually-hidden" for="fq-q">Search the questions</label>
+            <svg class="fq-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <input id="fq-q" type="search" name="q" autocomplete="off" spellcheck="false" placeholder="Search the questions" data-search-input aria-describedby="fq-count" />
+            <kbd class="fq-search__kbd" aria-hidden="true">/</kbd>
+            <button class="fq-search__clear" type="button" data-search-clear hidden aria-label="Clear search">×</button>
+          </form>
+          <p class="fq-search__count" id="fq-count" aria-live="polite" data-search-count></p>
+
+          <div class="fq-popular">
+            <span class="fq-popular__label">Popular:</span>
+            <ul class="fq-popular__list" data-popular></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= THE CABINET ================= -->
+      <section class="fq-cabinet" id="questions" aria-labelledby="fq-cab-title">
+        <div class="fq-cabinet__paper" aria-hidden="true"></div>
+        <div class="container">
+          <p class="eyebrow">The filing cabinet</p>
+          <h2 class="fq-cabinet__title" id="fq-cab-title" data-split>Frequently asked</h2>
+        </div>
+
+        <div class="fq-tabs-wrap">
+          <div class="container">
+            <div class="fq-tabs" role="tablist" aria-label="Question categories" data-tabs>
+              <span class="fq-tabs__ind" data-tab-ind aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="container fq-cabinet__grid">
+          <aside class="fq-counter" aria-hidden="true">
+            <div class="fq-counter__num"><span data-counter-now>01</span><span class="fq-counter__sep">/</span><span data-counter-total>00</span></div>
+            <div class="fq-counter__bar"><span data-counter-bar></span></div>
+          </aside>
+
+          <div class="fq-list-wrap">
+            <ol class="fq-list" data-faq-list></ol>
+
+            <div class="fq-empty" data-empty hidden>
+              <svg class="fq-empty__drawer" viewBox="0 0 240 150" aria-hidden="true">
+                <rect x="20" y="20" width="200" height="110" rx="10" fill="#fff" stroke="#111" stroke-width="3"/>
+                <path d="M20 58h200" stroke="#111" stroke-width="3"/>
+                <rect x="38" y="62" width="164" height="78" rx="6" fill="url(#fqd)" stroke="#111" stroke-width="3" transform="translate(0 6)"/>
+                <rect x="98" y="88" width="44" height="12" rx="6" fill="#111"/>
+                <defs><linearGradient id="fqd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe75a"/><stop offset="1" stop-color="#f0b400"/></linearGradient></defs>
+              </svg>
+              <p class="fq-empty__text" data-empty-text></p>
+              <p class="fq-empty__sub">Ask the assistant or write to us.</p>
+              <div class="fq-empty__acts">
+                <button class="btn-ink" type="button" data-ask-query>Ask the assistant</button>
+                <a class="btn-ghost" href="{{base}}contact/#letter">Contact us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STILL STUCK? ================= -->
+      <section class="fq-stuck" data-header-blend data-cursor-theme="dark" aria-labelledby="fq-stuck-title">
+        <div class="fq-stuck__bg" aria-hidden="true"><div class="grain"></div></div>
+        <div class="container">
+          <p class="eyebrow fq-stuck__eyebrow">Still stuck?</p>
+          <h2 class="fq-stuck__title" id="fq-stuck-title" data-split>We've got you</h2>
+
+          <div class="fq-stuck__grid">
+            <div class="fq-tiles">
+              <button class="fq-tile fq-tile--ai" type="button" data-open-chat data-cursor="OPEN">
+                <span class="fq-tile__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 10h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22l-9 8v-8H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" fill="#ffd80b" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="22" r="2.6" fill="#111"/><circle cx="24" cy="22" r="2.6" fill="#111"/><circle cx="32" cy="22" r="2.6" fill="#111"/></svg></span>
+                <span class="fq-tile__title">Ask the AI assistant</span>
+                <span class="fq-tile__text">Answers from this site, any time.</span>
+                <span class="fq-tile__go" aria-hidden="true">→</span>
+              </button>
+              <a class="fq-tile" href="{{base}}contact/#letter" data-cursor="OPEN">
+                <span class="fq-tile__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="27" rx="4" fill="#ffd80b" stroke="#111" stroke-width="2.5"/><path d="m6 13 18 14 18-14" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
+                <span class="fq-tile__title">Write to us</span>
+                <span class="fq-tile__text">Send a message from the Contact page.</span>
+                <span class="fq-tile__go" aria-hidden="true">→</span>
+              </a>
+              <div class="fq-tile fq-tile--call" data-call-tile>
+                <span class="fq-tile__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 6c2 0 3 1 4 3l3 7c1 2 0 3-1 4l-3 3c2 5 6 9 11 11l3-3c1-1 2-2 4-1l7 3c2 1 3 2 3 4v5c0 2-2 4-4 4C21 46 2 27 2 10c0-2 2-4 4-4Z" fill="#ffd80b" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
+                <span class="fq-tile__title">Call admissions</span>
+                <span class="fq-tile__text" data-call-text></span>
+                <span class="fq-tile__acts" data-call-acts></span>
+              </div>
+            </div>
+
+            <div class="fq-laptop" data-fq-laptop aria-hidden="true">
+              <div class="fq-laptop__device" data-laptop-device>
+                <picture>
+                  <source type="image/avif" srcset="{{base}}img/hero/laptop-mockup@900.avif 900w, {{base}}img/hero/laptop-mockup@1500.avif 1500w" sizes="(max-width: 760px) 92vw, 46vw" />
+                  <source type="image/webp" srcset="{{base}}img/hero/laptop-mockup@900.webp 900w, {{base}}img/hero/laptop-mockup@1500.webp 1500w" sizes="(max-width: 760px) 92vw, 46vw" />
+                  <img class="fq-laptop__img" src="{{base}}img/hero/laptop-mockup@1500.png" width="1500" height="850" alt="" loading="lazy" decoding="async" />
+                </picture>
+                <div class="fq-laptop__screen">
+                  <div class="fq-chat">
+                    <div class="fq-chat__bar"><span class="fq-chat__dot"></span>WUM assistant <em>· offline answers</em></div>
+                    <div class="fq-chat__log" data-demo-log></div>
+                  </div>
+                </div>
+              </div>
+              <div class="fq-laptop__shadow"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- @include footer -->
+    <script type="module" src="/src/js/pages/faq.js"></script>
+  </body>
+</html>

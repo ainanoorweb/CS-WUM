@@ -46,6 +46,17 @@ export default {
     cta: { id: 'student-portal', label: 'Student Portal', href: 'https://wum.edu.pk/student-area/' },
   },
 
+  // Contact + FAQ pages (data itself lives in public/data/wum-knowledge.json)
+  contact: {
+    // Destination inbox for the contact form.
+    contactFormTo: 'info@wum.edu.pk',
+    // PHP endpoint for the form. Empty while the site is on GitHub Pages (no PHP): the form then
+    // opens the visitor's email app with the message filled in. On cPanel set it to '/api/contact.php'.
+    endpoint: '',
+    showOfficeHours: false,
+    showPhoneNumbers: true,
+  },
+
   // Social links — an empty href renders a muted, non-clickable icon ("coming soon").
   social: [
     { id: 'facebook', label: 'Facebook', href: '' },

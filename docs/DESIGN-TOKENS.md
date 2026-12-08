@@ -95,3 +95,10 @@ These are measured from the real images, so layout stays correct if an image is 
 - `--su` is the hero stage unit (`min(1vw, 1.792svh)`). It keeps the hero composition locked to the draft's 16:9 frame at any viewport.
 - `--u` is the HOD section unit (`1vw`; `1.15vw` at ≤1024px; `2.4vw` on mobile).
 - `--chars` is the length of the HOD rank word, set by `hod.js`. Longer ranks shrink so they span the same width as the draft's word.
+
+## Contact + FAQ
+
+- Both pages use the existing tokens only: `--g-hero` (blue heroes), `--g-gloss` (yellow objects, + buttons, indicator), `--g-word` (SAY HELLO fill), `--c-surface` (light sections), `--c-blue-tint` (verify pill).
+- Shared in `components/premium.css`: `.btn-ink`, `.btn-ghost`, `.eyebrow`, the custom cursor, toast, page curtain, `.ch` letter masks and the focus ring (yellow with black inner outline) for `.page-contact` / `.page-faq`.
+- FAQ cards: border 1.5 px ink, radius `4px 20px 20px 20px` with a folder tab; light from the top-left so shadows fall to the bottom-right.
+- Contact pins and the FAQ + button use the same gloss: `--g-gloss` + 1.5–2.5 px ink outline + inset white highlight.

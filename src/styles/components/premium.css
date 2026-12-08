@@ -1,0 +1,202 @@
+/* ==========================================================================
+   SHARED "PREMIUM" LAYER — cursor, toast, page curtain, letter masks.
+   JS: src/js/core/{cursor,magnetic,copy,page-transition,split-text}.js
+   ========================================================================== */
+
+/* — custom cursor (fine pointers only; html.has-cursor) — */
+.has-cursor,
+.has-cursor a,
+.has-cursor button,
+.has-cursor label,
+.has-cursor [role='tab'] {
+  cursor: none;
+}
+.has-cursor input:not([type='checkbox']):not([type='radio']),
+.has-cursor textarea,
+.has-cursor select {
+  cursor: text;
+}
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  --cur: #0b0b0c;
+  --cur-ink: #fff;
+}
+.cursor.is-on {
+  opacity: 1;
+}
+.cursor.is-dark {
+  --cur: var(--c-yellow);
+  --cur-ink: #0b0b0c;
+}
+.cursor.is-field {
+  opacity: 0;
+}
+.cursor__dot,
+.cursor__ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  will-change: transform;
+}
+.cursor__dot {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: var(--cur);
+}
+.cursor__ring {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  display: grid;
+  place-items: center;
+}
+.cursor__ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--cur);
+  transition: transform 0.35s var(--ease-out), background-color 0.35s;
+}
+.cursor.is-hover .cursor__ring::before {
+  transform: scale(1.5);
+}
+.cursor.has-label .cursor__ring::before {
+  transform: scale(2.1);
+  background: var(--cur);
+}
+.cursor__label {
+  position: relative;
+  font: 700 10px/1 var(--f-ui);
+  letter-spacing: 0.12em;
+  color: var(--cur-ink);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cursor.has-label .cursor__label {
+  opacity: 1;
+}
+.cursor.has-label .cursor__dot {
+  opacity: 0;
+}
+
+/* — toast (copy feedback) — */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 9998;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  font: 600 0.92rem/1.3 var(--f-ui);
+  box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.45);
+  transform: translate(-50%, 140%);
+  transition: transform 0.45s var(--ease-out);
+  pointer-events: none;
+}
+.toast.is-on {
+  transform: translate(-50%, 0);
+}
+
+/* — page curtain — */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: var(--g-hero);
+  visibility: hidden;
+  transform: translateY(100%);
+  pointer-events: none;
+}
+.curtain img {
+  width: 96px;
+  height: 96px;
+  filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.4));
+}
+
+/* — letter masks — */
+.ch {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.ch__i {
+  display: inline-block;
+}
+.ch--sp {
+  width: 0.28em;
+}
+
+/* — focus ring (yellow with black inner outline) for the new pages — */
+.page-contact :focus-visible,
+.page-faq :focus-visible {
+  outline: 3px solid var(--c-yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--c-ink);
+}
+.ch-w {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* — shared buttons (Contact + FAQ) — */
+.btn-ink,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font: 600 0.98rem/1 var(--f-ui);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.btn-ink {
+  border: 0;
+  background: var(--c-ink);
+  color: #fff;
+  box-shadow: 0 12px 26px -12px rgb(0 0 0 / 0.55);
+}
+.btn-ink:hover {
+  background: var(--c-blue-pressed);
+}
+.btn-ink[disabled] {
+  opacity: 0.6;
+}
+.btn-ghost {
+  border: 1.5px solid var(--c-ink);
+  background: transparent;
+  color: var(--c-ink);
+}
+.btn-ghost:hover {
+  background: var(--c-ink);
+  color: #fff;
+}
+
+
+/* — eyebrow used on Contact + FAQ — */
+.eyebrow {
+  margin: 0 0 14px;
+  font: 600 0.8rem/1.2 var(--f-ui);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-blue-hover);
+}
