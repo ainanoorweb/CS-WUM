@@ -77,7 +77,8 @@ export const EVENTS = [
     id: 'conference-2026', eventNumber: '03', categoryId: 'conferences', category: 'Conferences',
     title: 'International Conference 2026', date: '9 December 2026', status: 'upcoming',
     description: 'An upcoming international academic gathering by the Institute of CS & IT, bringing together research, innovation, and academic exchange.',
-    images: pics('conference-2026'), socialLinks: [],
+    images: pics('conference-2026'),
+    socialLinks: [fb('https://www.facebook.com/share/p/1FW8dYHarR/', 'View on Facebook')],
   },
   {
     id: 'tech-expo-2024', eventNumber: '04', categoryId: 'tech-expos', category: 'Tech Expos',

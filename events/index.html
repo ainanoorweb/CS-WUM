@@ -90,10 +90,18 @@
       </div>
 
       <!-- ===================== EVENT COLLECTION (Juice-inspired) ================== -->
-      <section class="ev-collection" data-ev-collection aria-label="Event collection">
-        <nav class="ev-filter" data-ev-filter aria-label="Filter events by category"></nav>
-        <div class="ev-chapters" data-ev-chapters></div>
-        <p class="ev-empty" data-ev-empty hidden>More events coming soon</p>
+      <section class="ev-show" data-ev-show data-header-blend aria-label="Event exhibition">
+        <div class="ev-show__stage" data-ev-stage>
+          <div class="ev-show__bgs" data-ev-bgs aria-hidden="true"></div>
+          <div class="ev-show__fx" aria-hidden="true">
+            <span class="ev-orb ev-orb--a"></span><span class="ev-orb ev-orb--b"></span><span class="ev-orb ev-orb--c"></span>
+            <div class="ev-show__grain"></div>
+            <div class="ev-show__sparks" data-ev-sparks></div>
+            <div class="ev-show__dim" data-ev-dim></div>
+          </div>
+          <nav class="ev-show__cats" data-ev-cats aria-label="Event categories"></nav>
+          <div class="ev-show__slides" data-ev-slides></div>
+        </div>
       </section>
     </main>
 

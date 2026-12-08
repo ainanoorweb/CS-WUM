@@ -17,6 +17,7 @@ import { CATEGORIES, EVENTS, ICONS, eventsByCategory } from '../../data/events.j
 
 const BASE = import.meta.env.BASE_URL || '/';
 const reduced = prefersReducedMotion();
+gsap.config({ nullTargetWarn: false }); // some slides have no side pictures
 const withBase = (p) => (p ? BASE.replace(/\/$/, '') + p : p);
 const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const icon = (name, cls = 'ev-ic') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
@@ -68,86 +69,279 @@ function renderChips() {
   });
 }
 
-/* ============================ FILTER NAV ============================ */
-function renderFilter() {
-  const nav = $('[data-ev-filter]');
-  const mk = (id, label) => {
-    const b = el(`<button class="ev-chip" data-chip="${id}">${esc(label)}</button>`);
-    b.addEventListener('click', () => selectCategory(id, { scroll: true }));
-    return b;
-  };
-  nav.appendChild(mk('all', 'All Events'));
-  CATEGORIES.forEach((c) => nav.appendChild(mk(c.id, c.label)));
-}
-
-/* ============================ EVENT CHAPTERS ============================ */
-function socialLink(s) {
-  const ic = s.type === 'facebook' ? 'facebook' : 'link';
-  return `<a class="ev-social" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.label)} (opens in a new tab)">${icon(ic, 'ev-social__ic')}<span>${esc(s.label)}</span></a>`;
-}
-
-function mediaComposition(ev) {
-  const imgs = ev.images || [];
-  if (!imgs.length) {
-    return `<div class="ev-media ev-media--empty" aria-hidden="true"><span class="ev-media__mark">${icon(catOf(ev).icon, 'ev-media__ico')}</span><span class="ev-media__soon">${ev.status === 'upcoming' ? 'Upcoming' : 'Photos coming soon'}</span></div>`;
-  }
-  const [lead, ...rest] = imgs;
-  const support = rest.slice(0, 3);
-  return `<div class="ev-media" data-media>
-    <figure class="ev-media__lead" data-reveal>${picture(lead, { alt: ev.title, sizes: '(max-width:760px) 92vw, 46vw' })}</figure>
-    ${support.length ? `<div class="ev-media__grid">${support.map((im, i) => `<figure class="ev-media__cell" data-reveal style="--d:${i + 1}">${picture(im, { alt: '', sizes: '(max-width:760px) 44vw, 22vw' })}</figure>`).join('')}</div>` : ''}
-  </div>`;
-}
-
+/* ============================ EXHIBITION STAGE ============================ */
+// One event per slide. Desktop: the stage is sticky inside a tall section, every 100vh of
+// scroll is one slide, and each change plays a timeline (composition exits up, the next one
+// rises from below) — then the scroll snaps to the slide. Phones: slides simply stack.
+const WORD = { conferences: 'Conference', 'tech-expos': 'Tech Expo', convocations: 'Convocation', 'seminars-workshops': 'Seminar', 'mou-collaborations': 'MOU', 'academic-student-events': 'Campus' };
+const BG = {
+  conferences: 'radial-gradient(120% 90% at 50% 62%, #5b86ff 0%, #2f5cf0 38%, #1a3fbf 72%, #12297f 100%)',
+  'tech-expos': 'radial-gradient(120% 90% at 50% 62%, #8a6dff 0%, #5a44e6 40%, #3523a8 74%, #1f1470 100%)',
+  convocations: 'radial-gradient(38% 34% at 50% 72%, rgb(255 216 11 / 0.30), transparent 72%), radial-gradient(120% 90% at 50% 62%, #3f4fc4 0%, #27318f 40%, #181d5e 74%, #0a1030 100%)',
+  'seminars-workshops': 'radial-gradient(120% 90% at 50% 62%, #39b6f0 0%, #1d84d6 40%, #1457ae 74%, #0d3478 100%)',
+};
+const SVG = {
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.2c-.4-.1-1.6-.2-2.9-.2C11.4 2 9.8 3.6 9.8 6.5v2H7v3.6h2.8V22H14v-9.9h2.9l.5-3.6H14Z"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.27 0 .53.04.77.12V9.7a5.7 5.7 0 1 0 4.93 5.65V9.1a7.3 7.3 0 0 0 4.3 1.38V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  org: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+};
 const catOf = (ev) => CATEGORIES.find((c) => c.id === ev.categoryId) || CATEGORIES[0];
+const pad = (n) => String(n).padStart(2, '0');
+const SLIDES = EVENTS.map((ev) => ({ ev, imgs: [...(ev.images || [])] }));
+const isDesktop = () => matchMedia('(min-width: 761px)').matches;
+let current = 0;
+let anchor = 0;
+let navUntil = 0;
 
-function renderChapters() {
-  const wrap = $('[data-ev-chapters]');
-  EVENTS.forEach((ev, i) => {
-    const sources = [...(ev.socialLinks || [])];
-    if (ev.officialSource) sources.push({ type: 'link', ...ev.officialSource });
-    if (ev.externalSource) sources.push({ type: 'link', ...ev.externalSource });
-    const meta = [ev.date, ev.location, ev.organizer].filter(Boolean);
-    const chapter = el(`
-      <article class="ev-chapter" data-chapter data-cat="${ev.categoryId}" data-flip="${i % 2 ? 'right' : 'left'}" id="event-${ev.id}">
-        <div class="ev-chapter__text" data-text>
-          <div class="ev-chapter__num">${esc(ev.eventNumber)}<span>/ ${String(EVENTS.length).padStart(2, '0')}</span></div>
-          <p class="ev-chapter__cat"><span class="ev-dot"></span>${esc(ev.category)}${ev.status === 'upcoming' ? '<span class="ev-badge">Upcoming</span>' : ''}</p>
-          <h3 class="ev-chapter__title">${esc(ev.title)}</h3>
-          ${ev.subtitle ? `<p class="ev-chapter__sub">${esc(ev.subtitle)}</p>` : ''}
-          ${meta.length ? `<p class="ev-chapter__meta">${meta.map(esc).join(' &nbsp;·&nbsp; ')}</p>` : ''}
-          <p class="ev-chapter__desc">${esc(ev.description)}</p>
-          ${sources.length ? `<div class="ev-chapter__socials">${sources.map(socialLink).join('')}</div>` : ''}
-        </div>
-        <div class="ev-chapter__media">${mediaComposition(ev)}</div>
-      </article>`);
-    wrap.appendChild(chapter);
-  });
+function sourcesOf(ev) {
+  const list = [...(ev.socialLinks || [])];
+  if (ev.officialSource) list.push({ type: 'link', ...ev.officialSource });
+  if (ev.externalSource) list.push({ type: 'link', ...ev.externalSource });
+  return list;
 }
 
-/* ============================ NAVIGATION / FILTER ============================ */
-let active = 'all';
-function selectCategory(id, { scroll = false, push = true } = {}) {
-  active = id;
-  $$('[data-chip]').forEach((c) => c.classList.toggle('is-active', c.dataset.chip === id));
-  $$('[data-cat-chip]').forEach((p) => p.classList.toggle('is-active', p.dataset.catChip === id));
-  const chapters = $$('[data-chapter]');
-  let shown = 0;
-  chapters.forEach((ch) => {
-    const on = id === 'all' || ch.dataset.cat === id;
-    ch.hidden = !on;
-    if (on) shown++;
-  });
-  $('[data-ev-empty]').hidden = shown > 0;
-  if (push) history.replaceState(null, '', `#events/${id}`);
-  ScrollTrigger.refresh();
-  if (scroll) {
-    const target = shown > 0 ? chapters.find((c) => !c.hidden) : $('[data-ev-filter]');
-    scrollTo(target, { offset: -70 });
+function heroFrame(slide, eager) {
+  const { ev, imgs } = slide;
+  if (!imgs.length) {
+    return `<div class="ev-frame ev-frame--empty"><div class="ev-frame__in">
+      <span class="ev-frame__mark">${icon(catOf(ev).icon)}</span>
+      ${ev.status === 'upcoming' && ev.date ? `<span class="ev-frame__date">${esc(ev.date)}</span>` : ''}
+      <span class="ev-frame__soon">${ev.status === 'upcoming' ? 'Upcoming' : 'Photos coming soon'}</span>
+    </div></div>`;
   }
+  return `<div class="ev-frame"><div class="ev-frame__in" data-main>${picture(imgs[0], { alt: ev.title, sizes: '(max-width:760px) 66vw, 25vw', eager })}</div></div>`;
 }
 
-/* ============================ ANIMATION ============================ */
+const thumb = (img, i) => `<button class="ev-thumb" type="button" data-thumb="${i}" aria-label="Show photo ${i + 1} in the centre">${picture(img, { alt: '', sizes: '170px' })}</button>`;
+
+function renderShow() {
+  const show = $('[data-ev-show]');
+  show.style.setProperty('--n', SLIDES.length);
+  const bgs = $('[data-ev-bgs]');
+  const wrap = $('[data-ev-slides]');
+  const cats = $('[data-ev-cats]');
+
+  // top pills: the six categories (empty ones say so)
+  CATEGORIES.forEach((c) => {
+    const first = SLIDES.findIndex((s) => s.ev.categoryId === c.id);
+    const b = el(`<button class="ev-pill" type="button" data-pill="${c.id}" ${first < 0 ? 'aria-disabled="true" title="Coming soon"' : ''}>${esc(c.label)}${first < 0 ? '<small>Soon</small>' : ''}</button>`);
+    b.addEventListener('click', () => (first < 0 ? pulse(c.id) : goTo(first)));
+    cats.appendChild(b);
+  });
+
+  // a few drifting sparks around the centre
+  const sparks = $('[data-ev-sparks]');
+  for (let i = 0; i < 22; i++) {
+    const r = (a, b) => (a + Math.random() * (b - a)).toFixed(1);
+    sparks.appendChild(el(`<span class="ev-spark" style="--x:${r(28, 72)}%;--y:${r(30, 90)}%;--s:${r(2, 5)}px;--t:${r(3, 7)}s;--d:-${r(0, 6)}s;--dx:${r(-20, 20)}px"></span>`));
+  }
+
+  SLIDES.forEach((slide, i) => {
+    const { ev, imgs } = slide;
+    const bg = BG[ev.categoryId] || BG.conferences;
+    bgs.appendChild(el(`<div class="ev-bg${i ? '' : ' is-on'}" style="--bg:${bg}"></div>`));
+    const src = sourcesOf(ev);
+    const fbLink = (ev.socialLinks || []).find((s) => s.type === 'facebook');
+    const points = [
+      ev.date && [SVG.calendar, ev.date],
+      ev.location && [SVG.pin, ev.location],
+      ev.organizer && [SVG.org, ev.organizer],
+    ].filter(Boolean);
+    const thumbs = imgs.slice(1, 4);
+    const soc = (name, label, url) => (url
+      ? `<a class="ev-soc" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${label} (opens in a new tab)">${SVG[name]}</a>`
+      : `<span class="ev-soc" aria-disabled="true" title="${label} — not available yet">${SVG[name]}<span class="visually-hidden">${label} — not available yet</span></span>`);
+
+    const node = el(`
+      <article class="ev-slide${i ? '' : ' is-on'}" data-slide="${i}" data-cat="${ev.categoryId}" id="event-${ev.id}" style="--bg:${bg}" aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES.length}: ${esc(ev.title)}">
+        <div class="ev-slide__stage">
+          <p class="ev-slide__word" data-word aria-hidden="true">${esc(WORD[ev.categoryId] || ev.category)}</p>
+          <figure class="ev-slide__hero" data-hero><div class="ev-slide__float" data-float>${heroFrame(slide, i === 0)}</div></figure>
+        </div>
+        <div class="ev-slide__info" data-info>
+          <p class="ev-slide__eyebrow" data-in><b>${pad(i + 1)} / ${pad(SLIDES.length)}</b><span>${esc(ev.category)}</span>${ev.status === 'upcoming' ? '<span class="ev-badge">Upcoming</span>' : ''}</p>
+          <h3 class="ev-slide__title${ev.title.length > 46 ? ' is-long' : ''}" data-in>${esc(ev.title)}</h3>
+          ${ev.subtitle ? `<p class="ev-slide__sub" data-in>${esc(ev.subtitle)}</p>` : ''}
+          <p class="ev-slide__desc" data-in>${esc(ev.description)}</p>
+          ${points.length ? `<ul class="ev-points" data-in>${points.map(([s, t]) => `<li>${s}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}
+        </div>
+        ${thumbs.length ? `<div class="ev-slide__side" data-side>
+          <p class="ev-slide__label" data-in>${imgs.length} photo${imgs.length === 1 ? '' : 's'} from this event</p>
+          <div class="ev-thumbs">${thumbs.map((im, k) => thumb(im, k + 1)).join('')}</div>
+        </div>` : ''}
+        <div class="ev-slide__social" data-in>${soc('instagram', 'Instagram', '')}${soc('facebook', 'Facebook', fbLink?.url)}${soc('tiktok', 'TikTok', '')}</div>
+        ${src[0] ? `<a class="ev-cta" data-in href="${esc(src[0].url)}" target="_blank" rel="noopener">${esc(src[0].label)}${SVG.chev}<span class="visually-hidden"> (opens in a new tab)</span></a>` : ''}
+      </article>`);
+    wrap.appendChild(node);
+
+    // a glass picture swaps places with the centre image
+    node.querySelectorAll('[data-thumb]').forEach((btn) => btn.addEventListener('click', () => {
+      const k = +btn.dataset.thumb;
+      [slide.imgs[0], slide.imgs[k]] = [slide.imgs[k], slide.imgs[0]];
+      const main = node.querySelector('[data-main]');
+      main.innerHTML = picture(slide.imgs[0], { alt: ev.title, sizes: '(max-width:760px) 66vw, 25vw', eager: true });
+      btn.innerHTML = picture(slide.imgs[k], { alt: '', sizes: '170px', eager: true });
+      if (!reduced) {
+        gsap.fromTo(main.firstElementChild, { scale: 1.12, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.8, ease: 'power3.out' });
+        gsap.fromTo(btn.firstElementChild, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 });
+      }
+    }));
+  });
+  fitWords();
+  addEventListener('resize', fitWords);
+  markActive(0);
+}
+
+// size each giant word so it spans ~60% of the stage and never more than ~44% of its height
+function fitWords() {
+  const desk = isDesktop();
+  $$('[data-word]').forEach((w) => {
+    w.style.removeProperty('--word-size');
+    w.style.fontSize = '100px';
+    const k = w.scrollWidth / 100; // width per px of font-size
+    const size = desk ? Math.min((innerWidth * 0.54) / k, innerHeight * 0.42) : Math.min((innerWidth * 0.9) / k, innerWidth * 0.36);
+    w.style.fontSize = '';
+    w.style.setProperty(desk ? '--word-size' : '--word-size-m', size.toFixed(1) + 'px');
+  });
+}
+
+function markActive(i) {
+  const cat = SLIDES[i].ev.categoryId;
+  $$('[data-pill]').forEach((p) => p.classList.toggle('is-active', p.dataset.pill === cat));
+  $$('[data-cat-chip]').forEach((p) => p.classList.toggle('is-active', p.dataset.catChip === cat));
+  // warm up the neighbours' photos so a change never waits on the network
+  [i - 1, i, i + 1].forEach((j) => $$(`[data-slide="${j}"] img`).forEach((im) => { im.loading = 'eager'; }));
+}
+
+function pulse(catId) {
+  const p = $(`[data-pill="${catId}"]`);
+  p.classList.remove('is-pulse');
+  void p.offsetWidth;
+  p.classList.add('is-pulse');
+}
+
+/* --- transitions --- */
+let tl = null;
+function show(to, dir) {
+  const from = current;
+  if (to === from) return;
+  current = to;
+  markActive(to);
+  const A = $(`[data-slide="${from}"]`);
+  const B = $(`[data-slide="${to}"]`);
+  const bgA = $$('.ev-bg')[from];
+  const bgB = $$('.ev-bg')[to];
+  if (tl) tl.progress(1).kill();
+  if (reduced || !isDesktop()) {
+    A.classList.remove('is-on'); B.classList.add('is-on');
+    bgA.classList.remove('is-on'); bgB.classList.add('is-on');
+    return;
+  }
+  const H = innerHeight;
+  const q = (n, s) => n.querySelectorAll(s);
+  B.classList.add('is-on');
+  gsap.set(bgB, { opacity: 0 });
+  bgB.classList.add('is-on');
+  tl = gsap.timeline({
+    onComplete: () => {
+      A.classList.remove('is-on');
+      bgA.classList.remove('is-on');
+      gsap.set([...q(A, '[data-hero],[data-word],[data-in],.ev-thumb'), bgA, bgB], { clearProps: 'transform,opacity,visibility' });
+    },
+  });
+  // out: the composition lifts off (image slightly ahead of the word), chrome text fades
+  tl.to(q(A, '[data-hero]'), { y: -H * dir, duration: 0.85, ease: 'power3.in' }, 0)
+    .to(q(A, '[data-word]'), { y: -H * 1.05 * dir, duration: 0.95, ease: 'power3.in' }, 0.05)
+    .to(q(A, '[data-in], .ev-thumb'), { y: -18 * dir, autoAlpha: 0, duration: 0.35, stagger: 0.02, ease: 'power2.in' }, 0)
+    // background: dips darker, then the next colour arrives
+    .fromTo('[data-ev-dim]', { opacity: 0 }, { opacity: 0.32, duration: 0.45, ease: 'sine.in', yoyo: true, repeat: 1 }, 0.2)
+    .to(bgB, { opacity: 1, duration: 0.9, ease: 'sine.inOut' }, 0.3)
+    // in: image rises and settles first, the giant word follows up behind it
+    .fromTo(q(B, '[data-hero]'), { y: H * 0.85 * dir, scale: 0.92 }, { y: 0, scale: 1, duration: 1.15, ease: 'power3.out' }, 0.55)
+    .fromTo(q(B, '[data-word]'), { y: H * 0.7 * dir }, { y: 0, duration: 1.2, ease: 'power4.out' }, 0.68)
+    .fromTo(q(B, '[data-in]'), { y: 22 * dir, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.06, ease: 'power3.out' }, 0.75)
+    .fromTo(q(B, '.ev-thumb'), { x: 40, autoAlpha: 0, scale: 0.9 }, { x: 0, autoAlpha: 1, scale: 1, duration: 0.7, stagger: 0.09, ease: 'back.out(1.5)' }, 0.85)
+    .fromTo('[data-ev-sparks]', { scale: 0.8, autoAlpha: 0.3 }, { scale: 1, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.7);
+}
+
+/* --- scroll mapping + snap (desktop) --- */
+let st = null;
+const slideTop = (i) => st.start + i * innerHeight;
+function goTo(i) {
+  if (!isDesktop() || !st) {
+    scrollTo($(`[data-slide="${i}"]`), { offset: -(innerWidth <= 760 ? 120 : 0) });
+    return;
+  }
+  anchor = i;
+  const d = Math.min(2.2, 0.9 + Math.abs(i - current) * 0.25);
+  navUntil = performance.now() + d * 1000 + 200; // no snapping while a jump is in flight
+  scrollTo(slideTop(i), { duration: d });
+}
+
+function initShow() {
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 761px)', () => {
+    let idle;
+    st = ScrollTrigger.create({
+      trigger: '[data-ev-show]',
+      start: 'top top',
+      end: () => '+=' + (SLIDES.length - 1) * innerHeight,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        const i = Math.max(0, Math.min(SLIDES.length - 1, Math.round((scrollY - self.start) / innerHeight)));
+        if (i !== current) show(i, i > current ? 1 : -1);
+        // snap: when scrolling settles inside the stage, move to the slide the scroll leans toward
+        clearTimeout(idle);
+        idle = setTimeout(() => {
+          if (performance.now() < navUntil) return;
+          const off = (scrollY - self.start) / innerHeight;
+          if (off <= 0.02 || off >= SLIDES.length - 1.02) return;
+          // one gesture = one slide: lean past the anchor by a little and the next slide takes over
+          let t = off > anchor ? Math.ceil(off - 0.06) : Math.floor(off + 0.06);
+          t = Math.max(0, Math.min(SLIDES.length - 1, t));
+          anchor = t;
+          if (t !== current) show(t, t > current ? 1 : -1);
+          if (Math.abs(off - t) > 0.004) scrollTo(slideTop(t), { duration: 0.9 });
+        }, 140);
+      },
+    });
+    // the first composition rises in when the stage arrives
+    if (!reduced) {
+      const s0 = $('[data-slide="0"]');
+      const intro = gsap.timeline({ paused: true })
+        .fromTo(s0.querySelector('[data-hero]'), { y: 160, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2, ease: 'power3.out' }, 0)
+        .fromTo(s0.querySelector('[data-word]'), { y: 200 }, { y: 0, duration: 1.3, ease: 'power4.out' }, 0.12)
+        .fromTo(s0.querySelectorAll('[data-in]'), { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.06, ease: 'power3.out' }, 0.25)
+        .fromTo(s0.querySelectorAll('.ev-thumb'), { x: 40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.7, stagger: 0.09, ease: 'back.out(1.5)' }, 0.35);
+      ScrollTrigger.create({ trigger: '[data-ev-show]', start: 'top 55%', once: true, onEnter: () => intro.play() });
+    }
+    return () => { st?.kill(); st = null; clearTimeout(idle); };
+  });
+  // phones: each slide eases in as it arrives; the pill follows the slide in view
+  mm.add('(max-width: 760px)', () => {
+    $$('[data-slide]').forEach((s, i) => {
+      ScrollTrigger.create({ trigger: s, start: 'top 50%', end: 'bottom 50%', onToggle: (self) => self.isActive && markActive(i) });
+      if (!reduced) gsap.from(s.querySelectorAll('[data-hero], [data-in], .ev-thumb'), { y: 40, autoAlpha: 0, duration: 0.8, stagger: 0.06, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 70%' } });
+    });
+  });
+  // idle float of the centre picture
+  if (!reduced) gsap.to('[data-float]', { y: -10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+}
+
+/* hero chips / Explore / #events/<category> */
+function selectCategory(id, { scroll = false, push = true } = {}) {
+  if (push) history.replaceState(null, '', `#events/${id}`);
+  if (!scroll) return;
+  const first = SLIDES.findIndex((s) => s.ev.categoryId === id);
+  goTo(first < 0 ? 0 : first);
+  if (first < 0 && id !== 'all') setTimeout(() => pulse(id), 900);
+}
+
+
 function splitWords(node) {
   const words = node.textContent.trim().split(/\s+/);
   node.innerHTML = words.map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
@@ -227,25 +421,6 @@ function animate() {
       gsap.set([layer, ...chips, ...tiles, ...body, '.ev-hero__title'], { clearProps: 'left,top,transform' });
     };
   });
-
-
-  // chapters: text lines rise, media masks reveal + gentle scale
-  $$('[data-chapter]').forEach((ch) => {
-    const txt = ch.querySelector('[data-text]');
-    gsap.from(txt.children, {
-      yPercent: 40, autoAlpha: 0, duration: 0.8, ease: EASE.enter, stagger: 0.08,
-      scrollTrigger: { trigger: ch, start: 'top 68%' },
-    });
-    ch.querySelectorAll('[data-reveal]').forEach((fig, i) => {
-      const img = fig.querySelector('img, picture');
-      gsap.set(fig, { clipPath: 'inset(0 0 100% 0)' });
-      gsap.to(fig, { clipPath: 'inset(0 0 0% 0)', duration: 1.0, ease: EASE.move, scrollTrigger: { trigger: fig, start: 'top 85%' } });
-      if (img) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.3, ease: 'power2.out', scrollTrigger: { trigger: fig, start: 'top 85%' } });
-    });
-    // parallax drift on the lead image while the chapter is in view
-    const lead = ch.querySelector('.ev-media__lead img');
-    if (lead) gsap.fromTo(lead, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: ch, start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
 }
 
 /* ============================ BOOT ============================ */
@@ -253,20 +428,15 @@ initLenis();
 initHeader();
 initFooter();
 renderChips();
-renderFilter();
-renderChapters();
+renderShow();
+if (!reduced) animate();
+initShow();
+onFontsAndImages(() => { fitWords(); ScrollTrigger.refresh(); });
 
 // deep link: #events/<categoryId>
 const hash = (location.hash.match(/#events\/([\w-]+)/) || [])[1];
-selectCategory(hash && (hash === 'all' || CATEGORIES.some((c) => c.id === hash)) ? hash : 'all', { push: false });
-
-if (!reduced) {
-  animate();
-  onFontsAndImages(() => ScrollTrigger.refresh());
-  if (hash) requestAnimationFrame(() => selectCategory(active, { scroll: true, push: false }));
-}
-
+if (hash) requestAnimationFrame(() => selectCategory(hash, { scroll: true, push: false }));
 addEventListener('hashchange', () => {
-  const h = (location.hash.match(/#events\/([\w-]+)/) || [])[1] || 'all';
-  if (h !== active) selectCategory(h, { scroll: true, push: false });
+  const h = (location.hash.match(/#events\/([\w-]+)/) || [])[1];
+  if (h) selectCategory(h, { scroll: true, push: false });
 });
