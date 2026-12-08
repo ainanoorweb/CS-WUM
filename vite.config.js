@@ -108,8 +108,9 @@ function sitePartials() {
           facultyPlus: site.facultyCount.plus ? '+' : '',
           year: String(new Date().getFullYear()),
           contactTo: site.contact.contactFormTo,
-          contactAction: site.contact.endpoint ? href(site.contact.endpoint) : `mailto:${site.contact.contactFormTo}`,
-          contactEnctype: site.contact.endpoint ? 'application/x-www-form-urlencoded' : 'text/plain',
+          // without a server endpoint the script opens the email app; the form never posts to mailto: (browsers flag that on HTTPS)
+          contactAction: site.contact.endpoint ? href(site.contact.endpoint) : '#letter',
+          contactEnctype: 'application/x-www-form-urlencoded',
         };
         out = out.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? esc(vars[k]) : m));
         return out;
