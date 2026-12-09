@@ -97,7 +97,8 @@
   .hm-hero__scene {
     position: absolute;
     left: 50%;
-    bottom: -5%;
+    /* short screens (laptops): the building sits a little lower so the sky band keeps room for the title */
+    bottom: min(-5%, calc((100vh - 900px) * 0.4 - 5%));
     width: max(106vw, 152vh); /* smaller than the stage's height needs: leaves a band of sky above */
     aspect-ratio: 1920 / 836;
     translate: -50% 0;
@@ -109,9 +110,9 @@
     --f: min(11vw, 20vh);
     --ty: calc(var(--header-h) + 3vh);
     position: absolute;
-    left: 50%;
+    left: 0;
+    right: 0;
     top: var(--ty);
-    translate: -50% 0;
     display: flex;
     justify-content: center;
     gap: 0.22em;
@@ -131,7 +132,10 @@
   }
   .hm-tc {
     display: inline-block;
-    padding-inline: 0.005em;
+    /* the fill is painted only inside each letter's box: give the box room above and below the
+       glyph (and take it back with negative margins) so no letter is ever clipped */
+    padding: 0.14em 0.01em 0.12em;
+    margin-block: -0.14em -0.12em;
     transform-origin: 50% 100%;
     background: linear-gradient(180deg, #ffffff 0%, #f6f5ff 38%, #d4dcff 72%, #b9c6ff 100%);
     -webkit-background-clip: text;

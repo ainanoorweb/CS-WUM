@@ -170,12 +170,16 @@ function fitTitle() {
   const top = (header ? header.getBoundingClientRect().bottom : 80) + Math.max(16, innerHeight * 0.025);
   const domeTop = sr.top + sr.height * DOME_TOP;
   const avail = domeTop - top - Math.max(16, innerHeight * 0.03);
+  // measure the letters themselves (not the box) at a 100px size, then scale to the space
   title.style.setProperty('--f', '100px');
-  const h = title.offsetHeight, w = title.scrollWidth;
-  const f = Math.max(28, Math.min((avail / h) * 100, ((innerWidth * 0.94) / w) * 100, 300));
+  const lines = [...title.children];
+  const box = (k) => lines.map((l) => l.getBoundingClientRect()[k]);
+  const w = Math.max(...box('right')) - Math.min(...box('left'));
+  const h = Math.max(...box('bottom')) - Math.min(...box('top'));
+  const f = Math.max(28, Math.min((avail / h) * 100, ((innerWidth * 0.92) / w) * 100, 300));
   title.style.setProperty('--f', `${f.toFixed(1)}px`);
   // centre it in the band of sky
-  title.style.setProperty('--ty', `${(top + Math.max(0, (avail - title.offsetHeight) / 2)).toFixed(1)}px`);
+  title.style.setProperty('--ty', `${(top + Math.max(0, (avail - (h * f) / 100) / 2)).toFixed(1)}px`);
 }
 
 function hero() {
@@ -185,7 +189,10 @@ function hero() {
     l.innerHTML = [...l.textContent].map((c) => (c === ' ' ? ' ' : `<span class="hm-tc">${esc(c)}</span>`)).join('');
   });
   fitTitle();
+  // refit whenever a web font finishes loading (the display face changes the letter widths)
   document.fonts?.ready.then(fitTitle);
+  document.fonts?.addEventListener?.('loadingdone', fitTitle);
+  addEventListener('load', fitTitle);
   addEventListener('resize', fitTitle);
   if (reduced) {
     gsap.set('[data-hero-line] > *, .hm-line > span', { autoAlpha: 1, yPercent: 0 });
