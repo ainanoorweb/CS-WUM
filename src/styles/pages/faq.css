@@ -53,35 +53,32 @@
   }
   .fq-mark {
     position: absolute;
-    font: 400 1px / 0.8 var(--f-serif);
     user-select: none;
   }
+  .fq-mark img {
+    display: block;
+    height: 100%;
+    width: auto;
+  }
   .fq-mark--back {
-    right: 30%;
-    top: 4%;
-    font-size: min(40vw, 70vh);
-    color: rgb(255 255 255 / 0.5);
-    filter: blur(10px);
+    right: 33%;
+    top: 8%;
+    height: min(30vw, 52vh);
+    filter: blur(8px);
     opacity: 0.35;
   }
   .fq-mark--mid {
-    right: -2%;
-    top: 30%;
-    font-size: min(30vw, 54vh);
-    color: rgb(200 210 255 / 0.8);
-    filter: blur(3px);
+    right: 1%;
+    top: 34%;
+    height: min(22vw, 40vh);
+    filter: blur(2px) drop-shadow(0 18px 24px rgb(5 12 60 / 0.35));
     opacity: 0.6;
   }
   .fq-mark--front {
-    right: 9%;
-    top: 10%;
-    font-size: min(46vw, 82vh);
-    background: var(--g-gloss);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 24px 30px rgb(5 12 60 / 0.45)) drop-shadow(-2px -2px 0 rgb(255 255 255 / 0.3));
+    right: 12%;
+    top: 14%;
+    height: min(34vw, 62vh);
+    filter: drop-shadow(0 24px 30px rgb(5 12 60 / 0.45));
   }
   .fq-hero__inner {
     position: relative;
@@ -701,9 +698,10 @@
   .fq-tile--ai .fq-tile__icon {
     background: var(--c-ink);
   }
-  .fq-tile__icon svg {
-    width: 34px;
-    height: 34px;
+  .fq-tile__icon img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
   }
   .fq-tile__title {
     font: 700 clamp(1.5rem, 2.2vw, 2rem) / 1 var(--f-display);
@@ -869,19 +867,19 @@
       min-height: 100svh;
     }
     .fq-mark--front {
-      right: -4%;
-      top: 9%;
-      font-size: 62vw;
+      right: 2%;
+      top: 12%;
+      height: 46vw;
     }
     .fq-mark--mid {
-      top: 20%;
-      right: 40%;
-      font-size: 40vw;
+      top: 22%;
+      right: 44%;
+      height: 30vw;
     }
     .fq-mark--back {
-      font-size: 80vw;
-      right: 10%;
-      top: 4%;
+      height: 56vw;
+      right: 14%;
+      top: 6%;
     }
     .fq-hero__title {
       font-size: 19vw;

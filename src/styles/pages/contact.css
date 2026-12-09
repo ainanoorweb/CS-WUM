@@ -96,17 +96,17 @@
     position: absolute;
     display: block;
     perspective: 600px;
-    filter: drop-shadow(10px 24px 18px rgb(0 0 30 / 0.4));
+    filter: drop-shadow(8px 20px 16px rgb(0 0 30 / 0.35));
   }
-  .ct-obj svg {
+  .ct-obj img {
     display: block;
     width: 100%;
     height: auto;
   }
   .ct-obj--at { left: 7%; top: 24%; width: clamp(70px, 8vw, 130px); }
   .ct-obj--mail { left: 22%; top: 46%; width: clamp(90px, 10vw, 160px); }
-  .ct-obj--phone { right: 30%; top: 20%; width: clamp(60px, 6vw, 100px); }
-  .ct-obj--pin { right: 6%; bottom: 30%; width: clamp(56px, 5.5vw, 90px); }
+  .ct-obj--phone { right: 30%; top: 20%; width: clamp(70px, 7vw, 115px); }
+  .ct-obj--pin { right: 6%; bottom: 30%; width: clamp(80px, 8vw, 130px); }
   .ct-obj--chat { left: 40%; top: 16%; width: clamp(80px, 8vw, 130px); }
 
 

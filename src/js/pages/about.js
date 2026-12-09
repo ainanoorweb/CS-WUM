@@ -60,7 +60,7 @@ function drawCard() {
   const w = card.offsetWidth, h = card.offsetHeight;
   if (!w || !h) return;
   const top = (1 - shape.reveal) * h;
-  const cx = 0, cy = 0; // a plain rounded rectangle
+  const cx = w * 0.15, cy = h * 0.2; // the long diagonal cut at the bottom-left (draft)
   const pts = [[0, top], [w, top], [w, h], [cx, h], [0, Math.max(top, h - cy)]];
   card.style.clipPath = `path('${roundedPath(pts, shape.r)}')`;
 }
