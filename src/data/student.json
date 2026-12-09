@@ -1,0 +1,2172 @@
+{
+ "term": "Fall 2026",
+ "shift": "Morning",
+ "files": {
+  "timetable": "docs/fall-2026/Fall_2026_Class_Timetable.pdf",
+  "datesheetPdf": "docs/fall-2026/Fall_2026_Date_Sheet.pdf",
+  "datesheetDocx": "docs/fall-2026/Fall_2026_Date_Sheet.docx",
+  "curriculum": "docs/fall-2026/HEC_Curriculum_Computer_Science_2025.pdf"
+ },
+ "scheme": {
+  "pdf": "docs/fall-2026/hec/bscs-scheme-of-studies.pdf",
+  "src": "docs/fall-2026/hec/bscs-scheme-of-studies.webp",
+  "w": 1100,
+  "h": 1555,
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ "outlines": {
+  "DS": {
+   "name": "Data Structures",
+   "pdf": "docs/fall-2026/hec/data-structures.pdf",
+   "pages": [
+    24
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/data-structures-1.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "IS": {
+   "name": "Information Security",
+   "pdf": "docs/fall-2026/hec/information-security.pdf",
+   "pages": [
+    24,
+    25
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/information-security-1.webp",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "src": "docs/fall-2026/hec/information-security-2.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "AI": {
+   "name": "Artificial Intelligence",
+   "pdf": "docs/fall-2026/hec/artificial-intelligence.pdf",
+   "pages": [
+    25
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/artificial-intelligence-1.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "OS": {
+   "name": "Operating Systems",
+   "pdf": "docs/fall-2026/hec/operating-systems.pdf",
+   "pages": [
+    25
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/operating-systems-1.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "CA": {
+   "name": "Computer Organization & Architecture",
+   "pdf": "docs/fall-2026/hec/computer-organization-architecture.pdf",
+   "pages": [
+    25
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/computer-organization-architecture-1.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "AOA": {
+   "name": "Design and Analysis of Algorithms",
+   "pdf": "docs/fall-2026/hec/design-and-analysis-of-algorithms.pdf",
+   "pages": [
+    25,
+    26
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/design-and-analysis-of-algorithms-1.webp",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "src": "docs/fall-2026/hec/design-and-analysis-of-algorithms-2.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "TOA": {
+   "name": "Theory of Automata",
+   "pdf": "docs/fall-2026/hec/theory-of-automata.pdf",
+   "pages": [
+    26
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/theory-of-automata-1.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "CC": {
+   "name": "Cloud Computing",
+   "pdf": "docs/fall-2026/hec/cloud-computing.pdf",
+   "pages": [
+    26
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/cloud-computing-1.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "Calculus": {
+   "name": "Calculus and Analytical Geometry",
+   "pdf": "docs/fall-2026/hec/calculus-and-analytical-geometry.pdf",
+   "pages": [
+    26
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/calculus-and-analytical-geometry-1.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "SRE": {
+   "name": "Software Requirement Engineering",
+   "pdf": "docs/fall-2026/hec/software-requirement-engineering.pdf",
+   "pages": [
+    27
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/software-requirement-engineering-1.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "WT": {
+   "name": "Web Technologies",
+   "pdf": "docs/fall-2026/hec/web-technologies.pdf",
+   "pages": [
+    38
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/web-technologies-1.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "DBA": {
+   "name": "DB Administration & Management",
+   "pdf": "docs/fall-2026/hec/db-administration-management.pdf",
+   "pages": [
+    38,
+    39
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/db-administration-management-1.webp",
+     "w": 1100,
+     "h": 1555
+    },
+    {
+     "src": "docs/fall-2026/hec/db-administration-management-2.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "SNA": {
+   "name": "System & Network Administration",
+   "pdf": "docs/fall-2026/hec/system-network-administration.pdf",
+   "pages": [
+    39
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/system-network-administration-1.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  },
+  "HCI": {
+   "name": "Human Computer Interaction",
+   "pdf": "docs/fall-2026/hec/human-computer-interaction.pdf",
+   "pages": [
+    53
+   ],
+   "shots": [
+    {
+     "src": "docs/fall-2026/hec/human-computer-interaction-1.webp",
+     "w": 1100,
+     "h": 1555
+    }
+   ]
+  }
+ },
+ "classes": [
+  {
+   "id": "bscs-3-a",
+   "program": "BSCS",
+   "semester": 3,
+   "section": "A",
+   "courses": [
+    {
+     "code": "CS-201",
+     "title": "Data Structures",
+     "abbr": "DS",
+     "credits": "4(3-3)",
+     "teacher": "Ms. Sehrish Raza"
+    },
+    {
+     "code": "CS-202",
+     "title": "Information Security",
+     "abbr": "IS",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Meherwar Fatima"
+    },
+    {
+     "code": "CS-204",
+     "title": "Artificial Intelligence",
+     "abbr": "AI",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Khadija Kanwal"
+    },
+    {
+     "code": "STAT-201",
+     "title": "Probability & Statistics",
+     "abbr": "P&S",
+     "credits": "3(3-0)",
+     "teacher": "Ms Tooba Nihal"
+    },
+    {
+     "code": "MATH-101",
+     "title": "QR 2 (Calculus and Analytical Geometry)",
+     "abbr": "Calculus",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-ENG-102",
+     "title": "Expository Writing",
+     "abbr": "EW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    }
+   ],
+   "timetable": {
+    "page": 17,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2025–2029",
+   "datesheet": {
+    "page": 17,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Artificial Intelligence",
+      "time": "08:30-10:30",
+      "venue": "R3"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Information Security",
+      "time": "08:30-10:30",
+      "venue": "R3"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Expository Writing",
+      "time": "08:30-10:30",
+      "venue": "R3"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Probability & Statistics",
+      "time": "08:30-10:30",
+      "venue": "R3"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "QR 2 (Calculus and Analytical Geometry)",
+      "time": "08:30-10:30",
+      "venue": "R3"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "Data Structures",
+      "time": "08:30-10:30",
+      "venue": "R3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bscs-3-b",
+   "program": "BSCS",
+   "semester": 3,
+   "section": "B",
+   "courses": [
+    {
+     "code": "CS-201",
+     "title": "Data Structures",
+     "abbr": "DS",
+     "credits": "4(3-3)",
+     "teacher": "Ms. Sehrish Raza"
+    },
+    {
+     "code": "CS-202",
+     "title": "Information Security",
+     "abbr": "IS",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Saroosh Jaffar"
+    },
+    {
+     "code": "CS-204",
+     "title": "Artificial Intelligence",
+     "abbr": "AI",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Khadija Kanwal"
+    },
+    {
+     "code": "STAT-201",
+     "title": "Probability & Statistics",
+     "abbr": "P&S",
+     "credits": "3(3-0)",
+     "teacher": "Ms. Shahida Tabassum"
+    },
+    {
+     "code": "MATH-101",
+     "title": "QR 2 (Calculus and Analytical Geometry)",
+     "abbr": "Calculus",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-ENG-102",
+     "title": "Expository Writing",
+     "abbr": "EW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    }
+   ],
+   "timetable": {
+    "page": 18,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2025–2029",
+   "datesheet": {
+    "page": 18,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Artificial Intelligence",
+      "time": "08:30-10:30",
+      "venue": "lab 2"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Information Security",
+      "time": "08:30-10:30",
+      "venue": "lab 2"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Expository Writing",
+      "time": "08:30-10:30",
+      "venue": "lab 2"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Probability & Statistics",
+      "time": "08:30-10:30",
+      "venue": "lab 2"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "QR 2 (Calculus and Analytical Geometry)",
+      "time": "08:30-10:30",
+      "venue": "lab 2"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "Data Structures",
+      "time": "08:30-10:30",
+      "venue": "lab 2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bscs-5-a",
+   "program": "BSCS",
+   "semester": 5,
+   "section": "A",
+   "courses": [
+    {
+     "code": "CS-301",
+     "title": "Operating Systems",
+     "abbr": "OS",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Aiza Shabir"
+    },
+    {
+     "code": "CS-303",
+     "title": "Domain Core 4 (Computer Architecture)",
+     "abbr": "CA",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Wajeeha Yaseen"
+    },
+    {
+     "code": "CS-304",
+     "title": "Web Technologies",
+     "abbr": "WT",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Meherwar Fatima"
+    },
+    {
+     "code": "CS-305",
+     "title": "Advanced Programming",
+     "abbr": "AP",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Tanzeela Kousar"
+    },
+    {
+     "code": "CS-302",
+     "title": "Domain Core 3 (HCI & Computer Graphics)",
+     "abbr": "HCI",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Saira Nasir"
+    },
+    {
+     "code": "CS-XX",
+     "title": "Social Science (Introduction to Management)",
+     "abbr": "",
+     "credits": "2(2-0)",
+     "teacher": ""
+    }
+   ],
+   "timetable": {
+    "page": 9,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2024–2028",
+   "datesheet": {
+    "page": 13,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Computer Architecture",
+      "time": "11:00-01:00",
+      "venue": "j2"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Advanced Programming",
+      "time": "11:00-01:00",
+      "venue": "J2"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Web Technologies",
+      "time": "11:00-01:00",
+      "venue": "J 2"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Introduction to Management",
+      "time": "11:00-01:00",
+      "venue": "J 2"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "HCI & Computer Graphics",
+      "time": "11:00-01:00",
+      "venue": "J 2"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "Operating System",
+      "time": "11:00-01:00",
+      "venue": "J 2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bscs-5-b",
+   "program": "BSCS",
+   "semester": 5,
+   "section": "B",
+   "courses": [
+    {
+     "code": "CS-301",
+     "title": "Operating Systems",
+     "abbr": "OS",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Aiza Shabir"
+    },
+    {
+     "code": "CS-303",
+     "title": "Domain Core 4 (Computer Architecture)",
+     "abbr": "CA",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Wajeeha Yaseen"
+    },
+    {
+     "code": "CS-304",
+     "title": "Web Technologies",
+     "abbr": "WT",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Meherwar Fatima"
+    },
+    {
+     "code": "CS-305",
+     "title": "Advanced Programming",
+     "abbr": "AP",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Tanzeela Kousar"
+    },
+    {
+     "code": "CS-XX",
+     "title": "Social Science (Introduction to Management)",
+     "abbr": "",
+     "credits": "2(2-0)",
+     "teacher": ""
+    },
+    {
+     "code": "CS-302",
+     "title": "Domain Core 3 (HCI & Computer Graphics)",
+     "abbr": "HCI",
+     "credits": "3(2-3)",
+     "teacher": "Mr. Nabeel Jamal (TA)"
+    }
+   ],
+   "timetable": {
+    "page": 10,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2024–2028",
+   "datesheet": {
+    "page": 14,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Computer Architecture",
+      "time": "11:00-01:00",
+      "venue": "J3"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Advanced Programming",
+      "time": "11:00-01:00",
+      "venue": "J 3"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Web Technologies",
+      "time": "11:00-01:00",
+      "venue": "J 3"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Introduction to Management",
+      "time": "11:00-01:00",
+      "venue": "J 3"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "HCI & Computer Graphics",
+      "time": "11:00-01:00",
+      "venue": "J3"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "Operating System",
+      "time": "11:00-01:00",
+      "venue": "J 3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bscs-5-c",
+   "program": "BSCS",
+   "semester": 5,
+   "section": "C",
+   "courses": [
+    {
+     "code": "CS-301",
+     "title": "Operating Systems",
+     "abbr": "OS",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Aiza Shabir"
+    },
+    {
+     "code": "CS-303",
+     "title": "Domain Core 4 (Computer Architecture)",
+     "abbr": "CA",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Wajeeha Yaseen"
+    },
+    {
+     "code": "CS-304",
+     "title": "Web Technologies",
+     "abbr": "WT",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Meherwar Fatima"
+    },
+    {
+     "code": "CS-305",
+     "title": "Advanced Programming",
+     "abbr": "AP",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Tanzeela Kousar"
+    },
+    {
+     "code": "CS-XX",
+     "title": "Social Science (Introduction to Management)",
+     "abbr": "",
+     "credits": "2(2-0)",
+     "teacher": ""
+    },
+    {
+     "code": "CS-302",
+     "title": "Domain Core 3 (HCI & Computer Graphics)",
+     "abbr": "HCI",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Rabia Noreen (TA)"
+    }
+   ],
+   "timetable": {
+    "page": 11,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2024–2028",
+   "datesheet": {
+    "page": 15,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Computer Architecture",
+      "time": "11:00-01:00",
+      "venue": "Lab 3"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Advanced Programming",
+      "time": "11:00-01:00",
+      "venue": "Lab 3"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Web Technologies",
+      "time": "11:00-01:00",
+      "venue": "Lab 3"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Introduction to Management",
+      "time": "11:00-01:00",
+      "venue": "Lab 3"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "HCI & Computer Graphics",
+      "time": "11:00-01:00",
+      "venue": "Lab 3"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "Operating System",
+      "time": "11:00-01:00",
+      "venue": "Lab 3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bscs-5-d",
+   "program": "BSCS",
+   "semester": 5,
+   "section": "D",
+   "courses": [
+    {
+     "code": "CS-301",
+     "title": "Operating Systems",
+     "abbr": "OS",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Aiza Shabir"
+    },
+    {
+     "code": "CS-303",
+     "title": "Domain Core 4 (Computer Architecture)",
+     "abbr": "CA",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Wajeeha Yaseen"
+    },
+    {
+     "code": "CS-304",
+     "title": "Web Technologies",
+     "abbr": "WT",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Meherwar Fatima"
+    },
+    {
+     "code": "CS-305",
+     "title": "Advanced Programming",
+     "abbr": "AP",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Tanzeela Kousar"
+    },
+    {
+     "code": "CS-XX",
+     "title": "Social Science (Introduction to Management)",
+     "abbr": "",
+     "credits": "2(2-0)",
+     "teacher": ""
+    },
+    {
+     "code": "CS-302",
+     "title": "Domain Core 3 (HCI & Computer Graphics)",
+     "abbr": "HCI",
+     "credits": "3(2-3)",
+     "teacher": "Mr. M. Asif (TA)"
+    }
+   ],
+   "timetable": {
+    "page": 12,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2024–2028",
+   "datesheet": {
+    "page": 16,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "HCI & Computer Graphics",
+      "time": "11:00-01:00",
+      "venue": "Lab 4"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Advanced Programming",
+      "time": "11:00-01:00",
+      "venue": "Lab 4"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Web Technologies",
+      "time": "11:00-01:00",
+      "venue": "Lab 4"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Introduction to Management",
+      "time": "11:00-01:00",
+      "venue": "Lab 4"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Computer Architecture",
+      "time": "11:00-01:00",
+      "venue": "Lab 4"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "Operating System",
+      "time": "11:00-01:00",
+      "venue": "Lab 4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bscs-7-a",
+   "program": "BSCS",
+   "semester": 7,
+   "section": "A",
+   "courses": [
+    {
+     "code": "CS-401",
+     "title": "Analysis of Algorithms",
+     "abbr": "AOA",
+     "credits": "3(3-0)",
+     "teacher": "Ms. Humera Batool Gill"
+    },
+    {
+     "code": "CS-402",
+     "title": "Final Year Project-I",
+     "abbr": "FYP",
+     "credits": "2(0-6)",
+     "teacher": ""
+    },
+    {
+     "code": "CS-403",
+     "title": "Entrepreneurship",
+     "abbr": "ENT",
+     "credits": "2(2-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-MGT-401",
+     "title": "Technical & Business Writing",
+     "abbr": "TBW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "ELEC-401",
+     "title": "Elective Supporting Course (Introduction to Marketing)",
+     "abbr": "MKT",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "CC-401",
+     "title": "Cloud Computing",
+     "abbr": "CC",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Aqsa Jameel"
+    }
+   ],
+   "timetable": {
+    "page": 1,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2023–2027",
+   "datesheet": {
+    "page": 1,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Analysis of Algorithm",
+      "time": "8:30-10:30",
+      "venue": "J2"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Introduction to Marketing",
+      "time": "8:30-10:30",
+      "venue": "J2"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Entrepreneurship",
+      "time": "8:30-10:30",
+      "venue": "J2"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Cloud Computing",
+      "time": "8:30-10:30",
+      "venue": "J2"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Technical & Business Writing",
+      "time": "8:30-10:30",
+      "venue": "J2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bscs-7-b",
+   "program": "BSCS",
+   "semester": 7,
+   "section": "B",
+   "courses": [
+    {
+     "code": "CS-401",
+     "title": "Analysis of Algorithms",
+     "abbr": "AOA",
+     "credits": "3(3-0)",
+     "teacher": "Ms Fariha"
+    },
+    {
+     "code": "CS-402",
+     "title": "Final Year Project-I",
+     "abbr": "FYP",
+     "credits": "2(0-6)",
+     "teacher": ""
+    },
+    {
+     "code": "CS-403",
+     "title": "Entrepreneurship",
+     "abbr": "ENT",
+     "credits": "2(2-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-MGT-401",
+     "title": "Technical & Business Writing",
+     "abbr": "TBW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "ELEC-401",
+     "title": "Elective Supporting Course (Introduction to Marketing)",
+     "abbr": "MKT",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "CC-401",
+     "title": "Cloud Computing",
+     "abbr": "CC",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Humera Batool Gill"
+    }
+   ],
+   "timetable": {
+    "page": 2,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2023–2027",
+   "datesheet": {
+    "page": 2,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Analysis of Algorithm",
+      "time": "8:30-10:30",
+      "venue": "J3"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Introduction to Marketing",
+      "time": "8:30-10:30",
+      "venue": "J3"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Entrepreneurship",
+      "time": "8:30-10:30",
+      "venue": "J3"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Cloud Computing",
+      "time": "8:30-10:30",
+      "venue": "J3"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Technical & Business Writing",
+      "time": "8:30-10:30",
+      "venue": "J3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bscs-7-c",
+   "program": "BSCS",
+   "semester": 7,
+   "section": "C",
+   "courses": [
+    {
+     "code": "CS-401",
+     "title": "Analysis of Algorithms",
+     "abbr": "AOA",
+     "credits": "3(3-0)",
+     "teacher": "Ms. Wajeeha Yaseen"
+    },
+    {
+     "code": "CS-402",
+     "title": "Final Year Project-I",
+     "abbr": "FYP",
+     "credits": "2(0-6)",
+     "teacher": ""
+    },
+    {
+     "code": "CS-403",
+     "title": "Entrepreneurship",
+     "abbr": "ENT",
+     "credits": "2(2-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-MGT-401",
+     "title": "Technical & Business Writing",
+     "abbr": "TBW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "ELEC-401",
+     "title": "Elective Supporting Course (Introduction to Marketing)",
+     "abbr": "MKT",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "CC-401",
+     "title": "Cloud Computing",
+     "abbr": "CC",
+     "credits": "3(2-3)",
+     "teacher": "Ms Humera"
+    }
+   ],
+   "timetable": {
+    "page": 3,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2023–2027",
+   "datesheet": {
+    "page": 3,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Analysis of Algorithm",
+      "time": "8:30-10:30",
+      "venue": "J1"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Introduction to Marketing",
+      "time": "8:30-10:30",
+      "venue": "J1"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Entrepreneurship",
+      "time": "8:30-10:30",
+      "venue": "J1"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Cloud Computing",
+      "time": "8:30-10:30",
+      "venue": "J1"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Technical & Business Writing",
+      "time": "8:30-10:30",
+      "venue": "J1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bscs-7-d",
+   "program": "BSCS",
+   "semester": 7,
+   "section": "D",
+   "courses": [
+    {
+     "code": "CS-401",
+     "title": "Analysis of Algorithms",
+     "abbr": "AOA",
+     "credits": "3(3-0)",
+     "teacher": "Ms. Sehrish Raza"
+    },
+    {
+     "code": "CS-402",
+     "title": "Final Year Project-I",
+     "abbr": "FYP",
+     "credits": "2(0-6)",
+     "teacher": ""
+    },
+    {
+     "code": "CS-403",
+     "title": "Entrepreneurship",
+     "abbr": "ENT",
+     "credits": "2(2-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-MGT-401",
+     "title": "Technical & Business Writing",
+     "abbr": "TBW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "ELEC-401",
+     "title": "Elective Supporting Course (Introduction to Marketing)",
+     "abbr": "MKT",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "CC-401",
+     "title": "Cloud Computing",
+     "abbr": "CC",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Aqsa Jameel"
+    }
+   ],
+   "timetable": {
+    "page": 4,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2023–2027",
+   "datesheet": {
+    "page": 4,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Analysis of Algorithm",
+      "time": "8:30-10:30",
+      "venue": "Lab 3"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Introduction to Marketing",
+      "time": "8:30-10:30",
+      "venue": "Lab 3"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Entrepreneurship",
+      "time": "8:30-10:30",
+      "venue": "Lab 3"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Cloud Computing",
+      "time": "8:30-10:30",
+      "venue": "Lab 3"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Technical & Business Writing",
+      "time": "8:30-10:30",
+      "venue": "Lab 3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bsit-3-a",
+   "program": "BSIT",
+   "semester": 3,
+   "section": "A",
+   "courses": [
+    {
+     "code": "IT-201",
+     "title": "Data Structures",
+     "abbr": "DS",
+     "credits": "4(3-3)",
+     "teacher": "Ms. Sehrish Raza"
+    },
+    {
+     "code": "IT-202",
+     "title": "Information Security",
+     "abbr": "IS",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Saroosh Jaffar"
+    },
+    {
+     "code": "IT-204",
+     "title": "Artificial Intelligence",
+     "abbr": "AI",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Khadija Kanwal"
+    },
+    {
+     "code": "STAT-201",
+     "title": "Probability & Statistics",
+     "abbr": "P&S",
+     "credits": "3(3-0)",
+     "teacher": "Syeda Maryam Siddiqa"
+    },
+    {
+     "code": "MATH-101",
+     "title": "QR 2 (Calculus and Analytical Geometry)",
+     "abbr": "Calculus",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-ENG-102",
+     "title": "Expository Writing",
+     "abbr": "EW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    }
+   ],
+   "timetable": {
+    "page": 19,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2025–2029",
+   "datesheet": {
+    "page": 19,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Artificial Intelligence",
+      "time": "11:00-01:00",
+      "venue": "lab 5"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Probability & Statistics",
+      "time": "11:00-01:00",
+      "venue": "lab 5"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Information Security",
+      "time": "11:00-01:00",
+      "venue": "lab 5"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Expository Writing",
+      "time": "11:00-01:00",
+      "venue": "lab 5"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "QR 2 (Calculus and Analytical Geometry)",
+      "time": "11:00-01:00",
+      "venue": "lab 5"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "Data Structures",
+      "time": "11:00-01:00",
+      "venue": "lab 5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bsit-3-b",
+   "program": "BSIT",
+   "semester": 3,
+   "section": "B",
+   "courses": [
+    {
+     "code": "IT-201",
+     "title": "Data Structures",
+     "abbr": "DS",
+     "credits": "4(3-0)",
+     "teacher": "Ms. Laiba Rehman"
+    },
+    {
+     "code": "IT-202",
+     "title": "Information Security",
+     "abbr": "IS",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Saroosh Jaffar"
+    },
+    {
+     "code": "IT-204",
+     "title": "Artificial Intelligence",
+     "abbr": "AI",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Aiza Shabir"
+    },
+    {
+     "code": "STAT-201",
+     "title": "Probability & Statistics",
+     "abbr": "P&S",
+     "credits": "3(3-0)",
+     "teacher": "Syeda Maryam Siddiqa"
+    },
+    {
+     "code": "MATH-101",
+     "title": "QR 2 (Calculus and Analytical Geometry)",
+     "abbr": "Calculus",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-ENG-102",
+     "title": "Expository Writing",
+     "abbr": "EW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    }
+   ],
+   "timetable": {
+    "page": 20,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2025–2029",
+   "datesheet": {
+    "page": 20,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Artificial Intelligence",
+      "time": "11:00-01:00",
+      "venue": "lab 2"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Probability & Statistics",
+      "time": "11:00-01:00",
+      "venue": "lab 2"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Expository Writing",
+      "time": "11:00-01:00",
+      "venue": "lab 2"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Information Security",
+      "time": "11:00-01:00",
+      "venue": "lab 2"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "QR 2 (Calculus and Analytical Geometry)",
+      "time": "11:00-01:00",
+      "venue": "lab 2"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "Data Structures",
+      "time": "11:00-01:00",
+      "venue": "lab 2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bsit-5-a",
+   "program": "BSIT",
+   "semester": 5,
+   "section": "A",
+   "courses": [
+    {
+     "code": "IT-301",
+     "title": "Operating Systems",
+     "abbr": "OS",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Fariha Zulfiqar"
+    },
+    {
+     "code": "IT-302",
+     "title": "Domain Core 3 (DB Administration & Management)",
+     "abbr": "DBA",
+     "credits": "3(2-3)",
+     "teacher": "Mr. Sohaib"
+    },
+    {
+     "code": "IT-303",
+     "title": "Domain Core 4 (System & Network Administration)",
+     "abbr": "SNA",
+     "credits": "3(2-3)",
+     "teacher": "Mr. Iftikhar Ul Islam"
+    },
+    {
+     "code": "IT-304",
+     "title": "Theory of Automata",
+     "abbr": "TOA",
+     "credits": "3(2-3)",
+     "teacher": "Ms Laiba Rehman"
+    },
+    {
+     "code": "IT-305",
+     "title": "Software Requirement Engineering",
+     "abbr": "SRE",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Tanzeela Kousar"
+    },
+    {
+     "code": "SOC-101",
+     "title": "Social Science (Introduction to Management)",
+     "abbr": "",
+     "credits": "2(2-0)",
+     "teacher": ""
+    }
+   ],
+   "timetable": {
+    "page": 13,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2024–2028",
+   "datesheet": {
+    "page": 9,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "DB Administration & Management",
+      "time": "11:00-01:00",
+      "venue": "J 1"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Theory of Automata",
+      "time": "11:00-01:00",
+      "venue": "J1"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Software Requirement Engineering",
+      "time": "11:00-01:00",
+      "venue": "J 1"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Operating System",
+      "time": "11:00-01:00",
+      "venue": "J 1"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Introduction to Management",
+      "time": "11:00-01:00",
+      "venue": "J 1"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "System & Network Administration",
+      "time": "11:00-01:00",
+      "venue": "J 1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bsit-5-b",
+   "program": "BSIT",
+   "semester": 5,
+   "section": "B",
+   "courses": [
+    {
+     "code": "IT-301",
+     "title": "Operating Systems",
+     "abbr": "OS",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Fariha Zulfiqar"
+    },
+    {
+     "code": "IT-302",
+     "title": "Domain Core 3 (DB Administration & Management)",
+     "abbr": "DBA",
+     "credits": "3(2-3)",
+     "teacher": "Mr. Tariq"
+    },
+    {
+     "code": "IT-303",
+     "title": "Domain Core 4 (System & Network Administration)",
+     "abbr": "SNA",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Saroosh Jaffar"
+    },
+    {
+     "code": "IT-304",
+     "title": "Theory of Automata",
+     "abbr": "TOA",
+     "credits": "3(2-3)",
+     "teacher": "Ms Laiba Rehman"
+    },
+    {
+     "code": "IT-305",
+     "title": "Software Requirement Engineering",
+     "abbr": "SRE",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Hareem Ayesha"
+    },
+    {
+     "code": "SOC-101",
+     "title": "Social Science (Introduction to Management)",
+     "abbr": "",
+     "credits": "2(2-0)",
+     "teacher": ""
+    }
+   ],
+   "timetable": {
+    "page": 14,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2024–2028",
+   "datesheet": {
+    "page": 10,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Operating System",
+      "time": "11:00-01:00",
+      "venue": "R 1"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Theory of Automata",
+      "time": "11:00-01:00",
+      "venue": "R 1"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Software Requirement Engineering",
+      "time": "11:00-01:00",
+      "venue": "R 1"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "DB Administration & Management",
+      "time": "11:00-01:00",
+      "venue": "R 1"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Introduction to Management",
+      "time": "11:00-01:00",
+      "venue": "R 1"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "System & Network Administration",
+      "time": "11:00-01:00",
+      "venue": "R 1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bsit-5-c",
+   "program": "BSIT",
+   "semester": 5,
+   "section": "C",
+   "courses": [
+    {
+     "code": "IT-301",
+     "title": "Operating Systems",
+     "abbr": "OS",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Fariha Zulfiqar"
+    },
+    {
+     "code": "IT-302",
+     "title": "Domain Core 3 (DB Administration & Management)",
+     "abbr": "DBA",
+     "credits": "3(2-3)",
+     "teacher": "Mr. Asghar Ali"
+    },
+    {
+     "code": "IT-303",
+     "title": "Domain Core 4 (System & Network Administration)",
+     "abbr": "SNA",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Saroosh Jaffar"
+    },
+    {
+     "code": "IT-304",
+     "title": "Theory of Automata",
+     "abbr": "TOA",
+     "credits": "3(2-3)",
+     "teacher": "Ms Laiba Rehman"
+    },
+    {
+     "code": "IT-305",
+     "title": "Software Requirement Engineering",
+     "abbr": "SRE",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Hareem Ayesha"
+    },
+    {
+     "code": "SOC-101",
+     "title": "Social Science (Introduction to Management)",
+     "abbr": "",
+     "credits": "2(2-0)",
+     "teacher": ""
+    }
+   ],
+   "timetable": {
+    "page": 15,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2024–2028",
+   "datesheet": {
+    "page": 11,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "DB Administration & Management",
+      "time": "11:00-01:00",
+      "venue": "R 2"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Theory of Automata",
+      "time": "11:00-01:00",
+      "venue": "R 2"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Software Requirement Engineering",
+      "time": "11:00-01:00",
+      "venue": "R 2"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Operating System",
+      "time": "11:00-01:00",
+      "venue": "R 2"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Introduction to Management",
+      "time": "11:00-01:00",
+      "venue": "R 2"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "System & Network Administration",
+      "time": "11:00-01:00",
+      "venue": "R 2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bsit-5-d",
+   "program": "BSIT",
+   "semester": 5,
+   "section": "D",
+   "courses": [
+    {
+     "code": "IT-301",
+     "title": "Operating Systems",
+     "abbr": "OS",
+     "credits": "3(2-3)",
+     "teacher": "Mr. M. Asif (TA)"
+    },
+    {
+     "code": "IT-302",
+     "title": "Domain Core 3 (DB Administration & Management)",
+     "abbr": "DBA",
+     "credits": "3(2-3)",
+     "teacher": "Mr. Atif"
+    },
+    {
+     "code": "IT-303",
+     "title": "Domain Core 4 (System & Network Administration)",
+     "abbr": "SNA",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Aqsa Jameel"
+    },
+    {
+     "code": "IT-304",
+     "title": "Theory of Automata",
+     "abbr": "TOA",
+     "credits": "3(2-3)",
+     "teacher": "Ms Laiba Rehman"
+    },
+    {
+     "code": "IT-305",
+     "title": "Software Requirement Engineering",
+     "abbr": "SRE",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Hareem Ayesha"
+    },
+    {
+     "code": "SOC-101",
+     "title": "Social Science (Introduction to Management)",
+     "abbr": "",
+     "credits": "2(2-0)",
+     "teacher": ""
+    }
+   ],
+   "timetable": {
+    "page": 16,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2024–2028",
+   "datesheet": {
+    "page": 12,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Operating System",
+      "time": "11:00-01:00",
+      "venue": "R 3"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Theory of Automata",
+      "time": "11:00-01:00",
+      "venue": "R 3"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Software Requirement Engineering",
+      "time": "11:00-01:00",
+      "venue": "R 3"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "DB Administration & Management",
+      "time": "11:00-01:00",
+      "venue": "R 3"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Introduction to Management",
+      "time": "11:00-01:00",
+      "venue": "R 3"
+     },
+     {
+      "date": "21-12-2026",
+      "subject": "System & Network Administration",
+      "time": "11:00-01:00",
+      "venue": "R 3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bsit-7-a",
+   "program": "BSIT",
+   "semester": 7,
+   "section": "A",
+   "courses": [
+    {
+     "code": "IT-401",
+     "title": "Analysis of Algorithms",
+     "abbr": "AOA",
+     "credits": "3(3-0)",
+     "teacher": "Ms. Humera Batool Gill"
+    },
+    {
+     "code": "IT-402",
+     "title": "Final Year Project-I",
+     "abbr": "FYP",
+     "credits": "2(0-6)",
+     "teacher": ""
+    },
+    {
+     "code": "IT-403",
+     "title": "Entrepreneurship",
+     "abbr": "ENT",
+     "credits": "2(2-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-MGT-401",
+     "title": "Technical & Business Writing",
+     "abbr": "TBW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "ELEC-401",
+     "title": "Elective Supporting Course (Introduction to Marketing)",
+     "abbr": "MKT",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "CC-401",
+     "title": "Cloud Computing",
+     "abbr": "CC",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Aqsa Jameel"
+    }
+   ],
+   "timetable": {
+    "page": 5,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2023–2027",
+   "datesheet": {
+    "page": 5,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Analysis of Algorithm",
+      "time": "8:30-10:30",
+      "venue": "Lab 4"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Introduction to Marketing",
+      "time": "8:30-10:30",
+      "venue": "Lab 4"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Entrepreneurship",
+      "time": "8:30-10:30",
+      "venue": "Lab 4"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Cloud Computing",
+      "time": "8:30-10:30",
+      "venue": "Lab 4"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Technical & Business Writing",
+      "time": "8:30-10:30",
+      "venue": "Lab 4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bsit-7-b",
+   "program": "BSIT",
+   "semester": 7,
+   "section": "B",
+   "courses": [
+    {
+     "code": "IT-401",
+     "title": "Analysis of Algorithms",
+     "abbr": "AOA",
+     "credits": "3(3-0)",
+     "teacher": "Ms. Fariha Zulfiqar"
+    },
+    {
+     "code": "IT-402",
+     "title": "Final Year Project-I",
+     "abbr": "FYP",
+     "credits": "2(0-6)",
+     "teacher": ""
+    },
+    {
+     "code": "IT-403",
+     "title": "Entrepreneurship",
+     "abbr": "ENT",
+     "credits": "2(2-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-MGT-401",
+     "title": "Technical & Business Writing",
+     "abbr": "TBW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "ELEC-401",
+     "title": "Elective Supporting Course (Introduction to Marketing)",
+     "abbr": "MKT",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "CC-401",
+     "title": "Cloud Computing",
+     "abbr": "CC",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Khansa"
+    }
+   ],
+   "timetable": {
+    "page": 6,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2023–2027",
+   "datesheet": {
+    "page": 6,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Analysis of Algorithm",
+      "time": "8:30-10:30",
+      "venue": "LAb 5"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Introduction to Marketing",
+      "time": "8:30-10:30",
+      "venue": "LAb 5"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Entrepreneurship",
+      "time": "8:30-10:30",
+      "venue": "LAb 5"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Cloud Computing",
+      "time": "8:30-10:30",
+      "venue": "LAb 5"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Technical & Business Writing",
+      "time": "8:30-10:30",
+      "venue": "LAb 5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bsit-7-c",
+   "program": "BSIT",
+   "semester": 7,
+   "section": "C",
+   "courses": [
+    {
+     "code": "IT-401",
+     "title": "Analysis of Algorithms",
+     "abbr": "AOA",
+     "credits": "3(3-0)",
+     "teacher": "Ms. Hareem Ayesha"
+    },
+    {
+     "code": "IT-402",
+     "title": "Final Year Project-I",
+     "abbr": "FYP",
+     "credits": "2(0-6)",
+     "teacher": ""
+    },
+    {
+     "code": "IT-403",
+     "title": "Entrepreneurship",
+     "abbr": "ENT",
+     "credits": "2(2-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-MGT-401",
+     "title": "Technical & Business Writing",
+     "abbr": "TBW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "ELEC-401",
+     "title": "Elective Supporting Course (Introduction to Marketing)",
+     "abbr": "MKT",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "CC-401",
+     "title": "Cloud Computing",
+     "abbr": "CC",
+     "credits": "3(2-3)",
+     "teacher": "Ms. Humera Batool Gill"
+    }
+   ],
+   "timetable": {
+    "page": 7,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2023–2027",
+   "datesheet": {
+    "page": 7,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Analysis of Algorithm",
+      "time": "8:30-10:30",
+      "venue": "R 1"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Introduction to Marketing",
+      "time": "8:30-10:30",
+      "venue": "R 1"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Entrepreneurship",
+      "time": "8:30-10:30",
+      "venue": "R 1"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Cloud Computing",
+      "time": "8:30-10:30",
+      "venue": "R 1"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Technical & Business Writing",
+      "time": "8:30-10:30",
+      "venue": "Lab 2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bsit-7-d",
+   "program": "BSIT",
+   "semester": 7,
+   "section": "D",
+   "courses": [
+    {
+     "code": "IT-401",
+     "title": "Analysis of Algorithms",
+     "abbr": "AOA",
+     "credits": "3(3-0)",
+     "teacher": "Ms. Hareem Ayesha"
+    },
+    {
+     "code": "IT-402",
+     "title": "Final Year Project-I",
+     "abbr": "FYP",
+     "credits": "2(0-6)",
+     "teacher": ""
+    },
+    {
+     "code": "IT-403",
+     "title": "Entrepreneurship",
+     "abbr": "ENT",
+     "credits": "2(2-0)",
+     "teacher": ""
+    },
+    {
+     "code": "G-MGT-401",
+     "title": "Technical & Business Writing",
+     "abbr": "TBW",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "ELEC-401",
+     "title": "Elective Supporting Course (Introduction to Marketing)",
+     "abbr": "MKT",
+     "credits": "3(3-0)",
+     "teacher": ""
+    },
+    {
+     "code": "CC-401",
+     "title": "Cloud Computing",
+     "abbr": "CC",
+     "credits": "3(2-3)",
+     "teacher": "Dr. Aqsa Jameel"
+    }
+   ],
+   "timetable": {
+    "page": 8,
+    "w": 1500,
+    "h": 1159
+   },
+   "session": "2023–2027",
+   "datesheet": {
+    "page": 8,
+    "w": 1500,
+    "h": 844,
+    "exams": [
+     {
+      "date": "14-12-2026",
+      "subject": "Analysis of Algorithm",
+      "time": "8:30-10:30",
+      "venue": "R 2"
+     },
+     {
+      "date": "15-12-2026",
+      "subject": "Introduction to Marketing",
+      "time": "8:30-10:30",
+      "venue": "R 2"
+     },
+     {
+      "date": "16-12-2026",
+      "subject": "Entrepreneurship",
+      "time": "8:30-10:30",
+      "venue": "R 2"
+     },
+     {
+      "date": "17-12-2026",
+      "subject": "Cloud Computing",
+      "time": "8:30-10:30",
+      "venue": "R 2"
+     },
+     {
+      "date": "18-12-2026",
+      "subject": "Technical & Business Writing",
+      "time": "8:30-10:30",
+      "venue": "R2"
+     }
+    ]
+   }
+  }
+ ]
+}

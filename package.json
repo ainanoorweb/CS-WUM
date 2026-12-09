@@ -1,7 +1,7 @@
 {
   "name": "wum-csit-site",
   "version": "1.0.0",
-  "description": "CS & IT Department, The Women University Multan — static multi-page site",
+  "description": "CS & IT Department, The Women University Multan \u2014 static multi-page site",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -13,7 +13,8 @@
     "setup": "npm run assets && npm run data && npm run events && npm run achievements && npm run home",
     "events": "node scripts/prepare-events.mjs",
     "achievements": "node scripts/prepare-achievements.mjs",
-    "home": "node scripts/prepare-home.mjs"
+    "home": "node scripts/prepare-home.mjs",
+    "student-assets": "python3 scripts/student-assets.py"
   },
   "license": "UNLICENSED",
   "devDependencies": {

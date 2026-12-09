@@ -42,8 +42,8 @@ export default {
       { id: 'campus-life', label: 'Campus Life', href: '/campus-life/' },
       { id: 'contact', label: 'Contact Us', href: '/contact/' },
     ],
-    // External button on the right of the header (opens in a new tab)
-    cta: { id: 'student-portal', label: 'Student Portal', href: 'https://wum.edu.pk/student-area/' },
+    // Button on the right of the header: the Student Area (timetables, date sheets, outlines, books)
+    cta: { id: 'student-area', label: 'Student Area', href: '/student-area/' },
   },
 
   // Contact + FAQ pages (data itself lives in public/data/wum-knowledge.json)

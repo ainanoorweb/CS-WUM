@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-page="student-area">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Student Area — {{instituteName}}, {{universityName}}</title>
+    <meta name="description" content="Fall 2026 class timetables, date sheets, HEC course outlines and free textbooks for BSCS and BSIT students of the {{instituteName}}." />
+    <meta name="theme-color" content="#0a1030" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Student Area — {{instituteName}}" />
+    <meta property="og:description" content="Pick your program, semester and section: official timetable, date sheet, HEC outlines and free books." />
+    <meta property="og:image" content="{{base}}og-faculty.jpg" />
+    <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="{{base}}favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="{{base}}apple-touch-icon.png" />
+    <!-- @preload-fonts -->
+    <script>
+      (function (d) {
+        var c = d.documentElement.classList;
+        c.add('js');
+        c.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'motion');
+      })(document);
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/pages/student-area.css" />
+  </head>
+  <body class="page-student">
+    <!-- @include header -->
+
+    <main id="main" class="sa">
+      <!-- ================= HERO + CLASS PICKER ================= -->
+      <section class="sa-hero" data-header-blend aria-labelledby="sa-title">
+        <div class="sa-hero__grid" aria-hidden="true"></div>
+        <div class="sa-wrap sa-hero__inner">
+          <div class="sa-hero__copy">
+            <p class="sa-tag" data-sa-rise><span class="sa-tag__dot"></span>Fall 2026 · live</p>
+            <h1 class="sa-hero__title" id="sa-title" data-sa-title><span>Student</span> <span>Area</span></h1>
+            <p class="sa-hero__lead" data-sa-rise>Your class timetable, date sheet, HEC course outlines and free textbooks. Every paper here is the official one, ready to download.</p>
+          </div>
+
+          <!-- the path a student walks: program → shift → semester → section -->
+          <form class="sa-picker" data-picker aria-label="Find your class" onsubmit="return false">
+            <p class="sa-picker__path" aria-live="polite"><span class="sa-picker__prompt">wum://cs-it/</span><span data-path></span><span class="sa-picker__caret" aria-hidden="true"></span></p>
+
+            <fieldset class="sa-step" data-step="program">
+              <legend><span>01</span> Program</legend>
+              <div class="sa-seg" role="radiogroup">
+                <label class="sa-opt"><input type="radio" name="program" value="BSCS" /><span><b>BSCS</b><small>Computer Science</small></span></label>
+                <label class="sa-opt"><input type="radio" name="program" value="BSIT" /><span><b>BSIT</b><small>Information Technology</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="sa-step" data-step="shift">
+              <legend><span>02</span> Shift</legend>
+              <div class="sa-seg" role="radiogroup">
+                <label class="sa-opt"><input type="radio" name="shift" value="morning" /><span><b>Morning</b><small>Papers published</small></span></label>
+                <label class="sa-opt sa-opt--off"><input type="radio" name="shift" value="evening" /><span><b>Evening</b><small>Not published for Fall 2026</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="sa-step" data-step="semester">
+              <legend><span>03</span> Semester</legend>
+              <div class="sa-seg sa-seg--3" role="radiogroup" data-semesters></div>
+            </fieldset>
+
+            <fieldset class="sa-step" data-step="section">
+              <legend><span>04</span> Section</legend>
+              <div class="sa-seg sa-seg--4" role="radiogroup" data-sections></div>
+            </fieldset>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= WORKSPACE ================= -->
+      <section class="sa-desk" id="desk" data-desk aria-labelledby="sa-desk-title">
+        <div class="sa-wrap">
+          <header class="sa-desk__head">
+            <div>
+              <p class="sa-kicker" data-desk-kicker>Pick your class above</p>
+              <h2 class="sa-desk__title" id="sa-desk-title" data-desk-title>Your desk</h2>
+            </div>
+            <dl class="sa-meta" data-desk-meta></dl>
+          </header>
+
+          <div class="sa-tabs" role="tablist" aria-label="Class resources" data-tabs>
+            <button class="sa-tab" role="tab" id="tab-timetable" aria-controls="panel-timetable" aria-selected="true" data-tab="timetable"><span class="sa-tab__n">01</span>Timetable</button>
+            <button class="sa-tab" role="tab" id="tab-datesheet" aria-controls="panel-datesheet" aria-selected="false" tabindex="-1" data-tab="datesheet"><span class="sa-tab__n">02</span>Date sheet</button>
+            <button class="sa-tab" role="tab" id="tab-outlines" aria-controls="panel-outlines" aria-selected="false" tabindex="-1" data-tab="outlines"><span class="sa-tab__n">03</span>Course outlines</button>
+            <button class="sa-tab" role="tab" id="tab-books" aria-controls="panel-books" aria-selected="false" tabindex="-1" data-tab="books"><span class="sa-tab__n">04</span>Books</button>
+            <span class="sa-tabs__ink" aria-hidden="true" data-tab-ink></span>
+          </div>
+
+          <div class="sa-panels" data-panels>
+            <div class="sa-panel" role="tabpanel" id="panel-timetable" aria-labelledby="tab-timetable" data-panel="timetable"></div>
+            <div class="sa-panel" role="tabpanel" id="panel-datesheet" aria-labelledby="tab-datesheet" data-panel="datesheet" hidden></div>
+            <div class="sa-panel" role="tabpanel" id="panel-outlines" aria-labelledby="tab-outlines" data-panel="outlines" hidden></div>
+            <div class="sa-panel sa-panel--books" role="tabpanel" id="panel-books" aria-labelledby="tab-books" data-panel="books" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ALL PAPERS ================= -->
+      <section class="sa-files" aria-labelledby="sa-files-h">
+        <div class="sa-wrap">
+          <p class="sa-kicker">Complete files</p>
+          <h2 class="sa-h2" id="sa-files-h">Every class, one download.</h2>
+          <ul class="sa-files__list" role="list" data-files></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- paper viewer -->
+    <div class="sa-viewer" data-viewer hidden role="dialog" aria-modal="true" aria-label="Official paper">
+      <div class="sa-viewer__bar">
+        <p class="sa-viewer__title" data-viewer-title></p>
+        <a class="sa-btn sa-btn--yellow" data-viewer-dl download>Download PDF</a>
+        <button class="sa-viewer__close" type="button" data-viewer-close aria-label="Close">×</button>
+      </div>
+      <div class="sa-viewer__scroll" data-viewer-scroll></div>
+    </div>
+
+    <!-- book, opened -->
+    <div class="sa-book" data-book hidden role="dialog" aria-modal="true" aria-labelledby="sa-book-title">
+      <div class="sa-book__inner">
+        <div class="sa-book__text" data-book-text></div>
+        <div class="sa-book__stage" data-book-stage></div>
+      </div>
+      <button class="sa-book__close" type="button" data-book-close>Close <span aria-hidden="true">×</span></button>
+    </div>
+
+    <!-- @include footer -->
+    <script type="module" src="/src/js/pages/student-area.js"></script>
+  </body>
+</html>

@@ -196,3 +196,17 @@ opens), Mission, Objectives and the Core values path.
 - `docs/DESIGN-TOKENS.md`: colours, type, shadows, radii, motion and layout tokens
 - `docs/ANALYSIS-CONTACT-FAQ.md`: Contact + FAQ decisions, data mapping and open questions
 - `docs/ADDING-A-PAGE.md`: how to build Events, Achievements, FAQ and other pages on the same base
+
+## Student Area (`/student-area/`)
+
+Fall 2026 hub: program → shift → semester → section, then four tabs: the official timetable page, the official
+date-sheet page, the HEC outline (CLO) pages of each course, and a shelf of free textbooks.
+
+- Official papers live in `source/Student/`. `npm run student-assets` (or `python3 scripts/student-assets.py`)
+  cuts them into one PDF + one preview image per class under `public/docs/fall-2026/` and writes
+  `src/data/student.json`. Nothing is retyped; the course list and exam dates are read from the same files.
+- Next term: drop the new timetable PDF / date-sheet DOCX into `source/Student/`, update the file names and
+  `TERM` at the top of the script, and run it again.
+- Books (`src/data/books.js`) are only books their authors or publishers give away free; each link opens the
+  official page. Copyrighted textbooks are not hosted.
+- Only morning-shift papers exist for Fall 2026; the Evening option says so until they are published.

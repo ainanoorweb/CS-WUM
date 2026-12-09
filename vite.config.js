@@ -54,7 +54,7 @@ function sitePartials() {
           .replace(
             '<!-- @nav-mobile -->',
             all.map((l) => link(l, 'mobile-menu__link')).join('') +
-              `<li><a class="mobile-menu__link mobile-menu__link--portal" href="${esc(site.nav.cta.href)}" rel="noopener" target="_blank">${esc(site.nav.cta.label)} ↗</a></li>`,
+              `<li><a class="mobile-menu__link mobile-menu__link--portal" href="${href(site.nav.cta.href)}"${site.nav.cta.id === page ? ' aria-current="page"' : ''}>${esc(site.nav.cta.label)}</a></li>`,
           )
           .replace('<!-- @footer-col-1 -->', site.nav.left.map((l) => link(l)).join(''))
           .replace('<!-- @footer-col-2 -->', site.nav.right.map((l) => link(l)).join(''))
