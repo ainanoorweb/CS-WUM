@@ -107,7 +107,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 54%;
+    bottom: 75%; /* sits on the roofline, above the dome: every letter stays fully visible */
     z-index: -2;
     margin: 0;
     text-align: center;
@@ -193,19 +193,20 @@
   }
   .hm-hero__statement {
     margin: 0;
-    font: 400 clamp(2.8rem, 6vw, 6.4rem) / 1.02 var(--f-serif);
-    letter-spacing: -0.01em;
+    font: 700 clamp(3.6rem, 8.4vw, 9rem) / 0.9 var(--f-display);
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
   }
   .hm-line {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.08em;
+    padding: 0.06em 0 0.04em;
   }
   .hm-line > span {
     display: inline-block;
   }
   .hm-hero__statement b {
-    font: italic 400 1em / 1 var(--f-serif);
+    font: inherit;
     color: var(--c-blue);
   }
   .hm-hero__sub {
@@ -626,11 +627,49 @@
       radial-gradient(50% 55% at 50% 48%, rgb(53 107 255 / 0.35), transparent 70%),
       radial-gradient(120% 90% at 50% 120%, #0f1f63, #050a24 60%);
   }
-  .hm-badge__canvas {
+  .hm-badge__stage {
     position: absolute;
     inset: 0;
+    display: grid;
+    place-items: center end;
+    padding: 6vh max(var(--hm-pad), 7vw) 4vh 0;
+    pointer-events: none;
+  }
+  .hm-badge__halo {
+    position: absolute;
+    right: max(var(--hm-pad), 7vw);
+    top: 50%;
+    width: min(46vw, 78vh);
+    aspect-ratio: 1;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(40 120 255 / 0.45), rgb(40 120 255 / 0) 65%);
+    filter: blur(20px);
+  }
+  .hm-badge__emblem {
+    position: relative;
+    width: min(46vw, 78vh);
+    /* zoom into the glowing core of the render */
+    transform-origin: 58.5% 42%;
+    will-change: transform, filter;
+  }
+  .hm-badge__emblem img {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+  }
+  .hm-badge__glow {
+    position: absolute;
+    left: 58.5%;
+    top: 42%;
+    width: 22%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: 0 0;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #fff 0 22%, rgb(200 225 255 / 0.85) 38%, rgb(60 140 255 / 0) 70%);
+    mix-blend-mode: screen;
+    pointer-events: none;
   }
   .hm-badge__copy {
     position: absolute;
@@ -660,8 +699,8 @@
     opacity: 0;
     pointer-events: none;
   }
-  .hm-badge.is-static .hm-badge__canvas {
-    display: none;
+  .hm-badge.is-static .hm-badge__glow {
+    opacity: 0.8;
   }
   .reduced .hm-badge {
     height: auto;
@@ -1553,7 +1592,7 @@
       bottom: 0;
     }
     .hm-hero__word {
-      bottom: 64%;
+      bottom: 77%;
       font-size: 31vw;
     }
     .hm-msg,
@@ -1585,6 +1624,20 @@
     }
     .hm-badge {
       height: 220vh;
+    }
+    .hm-badge__stage {
+      place-items: start center;
+      padding: 13vh 0 0;
+    }
+    .hm-badge__emblem,
+    .hm-badge__halo {
+      width: min(78vw, 46vh);
+    }
+    .hm-badge__halo {
+      right: auto;
+      left: 50%;
+      top: calc(13vh + min(39vw, 23vh));
+      translate: -50% -50%;
     }
     .hm-journey__head {
       margin-left: 0;

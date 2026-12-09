@@ -4,7 +4,7 @@
  *    white fog rises (three parallax layers) until the page is white and the statement appears in it.
  *  2 Messages: Vice-Chancellor and Director, portraits unmasked on scroll, the lead lights up word by word.
  *  3 Programmes: a pinned horizontal track of five cards (PhD marked "coming soon").
- *  4 What you will get: a blue glass badge (three.js); the camera flies into its glowing core, the
+ *  4 What you will get: the electric-blue badge emblem; the view flies into its glowing core, the
  *    screen turns white, and a blue path fills down the page through six stops.
  *  5 Campus map: interactive 3D model (three.js) built from the navigation map.
  *  6 Societies, 7 Student area + feedback portal, 8 Social media wall + phone.
@@ -280,14 +280,14 @@ function programmes() {
 /* =============================================================== badge → journey */
 async function badge() {
   const sec = $('[data-badge]');
-  const canvas = $('[data-badge-canvas]');
+  const stage = $('[data-badge-stage]');
   let api = null;
   try {
-    const { createBadge } = await import('../components/badge-3d.js');
-    api = createBadge(canvas);
+    const { createBadge } = await import('../components/badge-emblem.js');
+    api = createBadge(stage);
   } catch (e) {
     sec.classList.add('is-static');
-    console.warn('Badge: WebGL unavailable', e);
+    console.warn('Badge: emblem unavailable', e);
   }
   if (reduced) {
     api?.setProgress(0.4);
@@ -324,6 +324,8 @@ function journey() {
       return [n.left - r.left + n.width / 2, n.top - r.top + n.height / 2];
     });
     const sw = mob ? 10 : Math.min(46, W * 0.03);
+    const f = (n) => Math.round(n * 10) / 10;
+    const P = (q) => `${f(q[0])},${f(q[1])}`;
     let d;
     if (mob) {
       const pts = [[22, 0]];
@@ -334,42 +336,43 @@ function journey() {
       });
       pts.push([22, H + 40]);
       // Catmull–Rom → cubic Bézier
-      d = `M${pts[0][0]},${pts[0][1]}`;
+      d = `M${P(pts[0])}`;
       for (let i = 0; i < pts.length - 1; i++) {
         const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-        const t = 1 / 3;
-        d += ` C${p1[0] + (p2[0] - p0[0]) * t},${p1[1] + (p2[1] - p0[1]) * t} ${p2[0] - (p3[0] - p1[0]) * t},${p2[1] - (p3[1] - p1[1]) * t} ${p2[0]},${p2[1]}`;
+        d += ` C${P([p1[0] + (p2[0] - p0[0]) / 3, p1[1] + (p2[1] - p0[1]) / 3])} ${P([p2[0] - (p3[0] - p1[0]) / 3, p2[1] - (p3[1] - p1[1]) / 3])} ${P(p2)}`;
       }
     } else {
-      // desktop: the path runs straight down through each node (in a lane clear of the stop's text
-      // and photo), crosses over in the empty gap between stops with rounded corners, and rolls
-      // through one open loop in the gaps after stops 2 and 4
-      const r = Math.min(120, W * 0.08); // corner radius
-      const R = Math.max(sw * 1.9, 76); // loop radius: leaves clear space inside the roll
-      const f = (n) => Math.round(n * 10) / 10;
-      const y0 = nodes[0][1] - H * 0.045;
-      d = `M${f(-sw * 2)},${f(y0 - r)} L${f(nodes[0][0] - r)},${f(y0 - r)} Q${f(nodes[0][0])},${f(y0 - r)} ${f(nodes[0][0])},${f(y0)}`;
-      nodes.forEach(([x, y], i) => {
+      // like the reference: the path passes each node heading down (clear of the stop's text),
+      // sweeps out to the far edge between stops, and after stops 2 and 4 rolls through one round,
+      // open loop on the way
+      const C = (c1, c2, p) => ` C${P(c1)} ${P(c2)} ${P(p)}`;
+      const [x0, y0] = nodes[0];
+      const start = [-W * 0.05, y0 - H * 0.04]; // enters from the left, well below the section heading
+      d = `M${P(start)}` + C([x0 * 0.55, start[1]], [x0, y0 - H * 0.05], [x0, y0]);
+      nodes.forEach(([x1, y1], i) => {
         const nxt = nodes[i + 1];
         if (!nxt) return;
-        const my = (y + nxt[1]) / 2, dir = nxt[0] > x ? 1 : -1, x2 = nxt[0];
-        const roll = i === 1 || i === 3, a = R * 0.36, span = 2 * Math.PI * a;
-        // keep straight runs either side of the roll so the corners never crowd it
-        const rc = roll ? Math.max(sw, Math.min(r, (Math.abs(x2 - x) - span) / 2 - sw)) : r;
-        d += ` L${f(x)},${f(my - rc)} Q${f(x)},${f(my)} ${f(x + dir * rc)},${f(my)}`;
-        if (roll) {
-          // prolate trochoid: one round roll above the line, entering and leaving horizontally
-          const xm = (x + x2) / 2;
-          d += ` L${f(xm - dir * span / 2)},${f(my)}`;
-          for (let k = 1; k <= 72; k++) {
-            const t = (k / 72) * 2 * Math.PI;
-            d += ` L${f(xm - dir * span / 2 + dir * (a * t + R * Math.sin(t)))},${f(my - R * (1 - Math.cos(t)))}`;
+        const [x2, y2] = nxt, gap = y2 - y1, v = gap * 0.42, h = gap * 0.12;
+        const E = x1 < W / 2 ? W * 0.93 : W * 0.07, dir = Math.sign(E - x1);
+        if (i === 1 || i === 3) {
+          const R = Math.max(sw * 2.2, W * 0.06), a = R * 0.36, span = 2 * Math.PI * a;
+          const yl = y1 + gap * 0.44, lx = (x1 + E) / 2 - (dir * span) / 2;
+          d += C([x1, y1 + v * 0.8], [lx - dir * h * 2, yl], [lx, yl]);
+          for (let k = 1; k <= 48; k++) {
+            const t = (k / 48) * 2 * Math.PI;
+            d += ` L${P([lx + dir * (a * t + R * Math.sin(t)), yl - R * (1 - Math.cos(t))])}`;
           }
+          const ex = lx + dir * span, yE = y1 + gap * 0.62;
+          d += C([ex + dir * h * 1.5, yl], [E, yE - h * 1.5], [E, yE]);
+          d += C([E, yE + h * 2], [x2, y2 - v * 1.3], [x2, y2]);
+        } else {
+          const my = (y1 + y2) / 2;
+          d += C([x1, y1 + v], [E, my - h * 2], [E, my]) + C([E, my + h * 2], [x2, y2 - v * 1.3], [x2, y2]);
         }
-        d += ` L${f(x2 - dir * rc)},${f(my)} Q${f(x2)},${f(my)} ${f(x2)},${f(my + rc)}`;
       });
       const [lx, ly] = nodes.at(-1);
-      d += ` L${f(lx)},${f(H + 40)}`;
+      const end = [lx + (lx < W / 2 ? W * 0.4 : -W * 0.4), H + 40];
+      d += C([lx, ly + H * 0.25], [end[0], end[1] - H * 0.25], end);
     }
     // decorative blue tape, drifting at the sides
     const tapeA = `M${W * 1.02},${H * 0.08} C${W * 0.86},${H * 0.1} ${W * 0.84},${H * 0.16} ${W * 0.9},${H * 0.19} S${W * 1.05},${H * 0.14} ${W * 0.92},${H * 0.24} S${W * 0.84},${H * 0.3} ${W * 1.03},${H * 0.31}`;

@@ -47,6 +47,9 @@
   .sa-note--tight {
     margin: 0;
   }
+  .sa-btn--big + .sa-note {
+    margin-top: 18px;
+  }
   .sa-dim {
     color: var(--c-text-muted);
   }
@@ -495,7 +498,8 @@
     color: var(--c-text-muted);
   }
   .sa-empty .sa-empty__big {
-    font: 400 clamp(1.9rem, 3vw, 2.8rem) / 1.1 var(--f-serif);
+    font: 600 clamp(1.6rem, 2.6vw, 2.4rem) / 1.15 var(--f-ui);
+    letter-spacing: -0.02em;
     color: var(--c-text);
     margin-bottom: 0.8rem;
   }
@@ -1052,7 +1056,8 @@
     filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.08));
   }
   .sa-cover__title {
-    font: 400 1.5rem / 1.02 var(--f-serif);
+    font: 700 1.12rem / 1.12 var(--f-ui);
+    letter-spacing: -0.01em;
     padding-left: 8px;
     text-wrap: balance;
   }
@@ -1079,7 +1084,8 @@
     gap: 4px;
   }
   .sa-shelf__now b {
-    font: 400 clamp(1.4rem, 2.2vw, 1.9rem) / 1.1 var(--f-serif);
+    font: 600 clamp(1.15rem, 1.8vw, 1.5rem) / 1.2 var(--f-ui);
+    letter-spacing: -0.01em;
   }
   .sa-shelf__now small {
     font: 500 0.75rem / 1.3 var(--sa-mono);
@@ -1124,7 +1130,8 @@
     padding: clamp(80px, 10vh, 120px) 0 60px;
   }
   .sa-book__title {
-    font: 400 clamp(2.6rem, 5vw, 4.6rem) / 1 var(--f-serif);
+    font: 700 clamp(2rem, 4vw, 3.6rem) / 1.05 var(--f-ui);
+    letter-spacing: -0.025em;
     margin: 0 0 1rem;
     text-wrap: balance;
   }

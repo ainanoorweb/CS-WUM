@@ -370,7 +370,7 @@ function openBook(el) {
       { x: from.left - to.left, y: from.top - to.top, scaleX: from.width / to.width, scaleY: from.height / to.height, rotateY: -18, transformOrigin: '0 0' },
       { x: 0, y: 0, scaleX: 1, scaleY: 1, rotateY: 0, duration: 0.9, ease: 'expo.inOut' },
       0,
-    ).from($$('[data-book-text] > *'), { y: 24, autoAlpha: 0, stagger: 0.05, duration: 0.6, ease: 'power3.out' }, 0.45);
+    ).fromTo($$('[data-book-text] > *'), { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: 0.05, duration: 0.6, ease: 'power3.out', clearProps: 'transform' }, 0.45);
   }
   $('[data-book-close]').focus({ preventScroll: true });
 }

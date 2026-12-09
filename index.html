@@ -78,7 +78,13 @@
       <!-- ================= 4. WHAT YOU WILL GET: the badge, then the journey path ================= -->
       <section class="hm-badge" data-badge data-header-blend aria-label="What you will get">
         <div class="hm-badge__pin" data-badge-pin>
-          <canvas class="hm-badge__canvas" data-badge-canvas aria-hidden="true"></canvas>
+          <div class="hm-badge__stage" data-badge-stage aria-hidden="true">
+            <span class="hm-badge__halo" data-emblem-halo></span>
+            <div class="hm-badge__emblem" data-emblem>
+              <img src="{{base}}img/home/badge.webp" srcset="{{base}}img/home/badge@640.webp 640w, {{base}}img/home/badge.webp 1276w" sizes="(max-width: 760px) 80vw, 46vw" width="1276" height="1233" alt="" decoding="async" />
+              <span class="hm-badge__glow" data-emblem-glow></span>
+            </div>
+          </div>
           <div class="hm-badge__copy" data-badge-copy>
             <p class="hm-eyebrow hm-eyebrow--light" data-journey-eyebrow></p>
             <h2 class="hm-badge__title" data-journey-title></h2>
