@@ -111,7 +111,7 @@
     background:
       radial-gradient(70% 55% at 50% 35%, rgb(140 175 255 / 0.55), transparent 70%),
       var(--c-blue);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%, 0 85%);
+    clip-path: inset(0 round 22px);
     container-type: inline-size;
     overflow: hidden;
     z-index: 1;
@@ -247,6 +247,7 @@
   }
   .ab-hero__title {
     display: grid;
+    width: max-content;
     margin-top: auto;
     font-family: var(--f-display);
     font-size: clamp(3.2rem, min(6.4vw, 10vh), 8rem);

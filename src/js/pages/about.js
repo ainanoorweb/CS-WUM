@@ -60,12 +60,48 @@ function drawCard() {
   const w = card.offsetWidth, h = card.offsetHeight;
   if (!w || !h) return;
   const top = (1 - shape.reveal) * h;
-  const cx = 0.14 * w * shape.k, cy = 0.15 * h * shape.k;
+  const cx = 0, cy = 0; // a plain rounded rectangle
   const pts = [[0, top], [w, top], [w, h], [cx, h], [0, Math.max(top, h - cy)]];
   card.style.clipPath = `path('${roundedPath(pts, shape.r)}')`;
 }
 new ResizeObserver(drawCard).observe(card);
 drawCard();
+
+/* Type that fits its space exactly: ABOUT US spans the card; "Institute Of" spans the left column,
+   "2013" sits in proportion, and everything shrinks a little if the column would overflow. */
+function fitHero() {
+  const left = $('[data-hero-left]');
+  const title = $('.ab-hero__title');
+  const year = $('.ab-hero__since-year');
+  const word = $('[data-about-word]');
+  const els = [title, year, word];
+  if (innerWidth <= 760) {
+    els.forEach((el) => el.style.removeProperty('font-size'));
+    return;
+  }
+  // ABOUT US: 90% of the card width
+  word.style.fontSize = '100px';
+  const ww = [...word.children].reduce((a, s) => a + s.getBoundingClientRect().width, 0);
+  word.style.fontSize = `${(100 * card.clientWidth * 0.9) / ww}px`;
+  // Institute Of: the full column width
+  title.style.fontSize = '100px';
+  let fs = (100 * left.clientWidth) / title.scrollWidth;
+  const apply = () => {
+    title.style.fontSize = `${fs}px`;
+    year.style.fontSize = `${fs * 1.2}px`;
+  };
+  apply();
+  // overflow test from layout offsets (the intro animation moves things with transforms)
+  const last = left.lastElementChild;
+  const overflows = () => last.offsetTop + last.offsetHeight > left.clientHeight + 1;
+  for (let i = 0; i < 30 && overflows(); i++) {
+    fs *= 0.96;
+    apply();
+  }
+}
+fitHero();
+document.fonts?.ready.then(fitHero);
+addEventListener('resize', fitHero);
 function heroIntro() {
   const tl = gsap.timeline({ delay: 0.15, defaults: { ease: 'expo.out' } });
   tl.to(shape, { reveal: 1, duration: 1.3, ease: 'expo.inOut', onUpdate: drawCard })
