@@ -165,14 +165,17 @@ function fitTitle() {
   const title = $('[data-hero-title]');
   const scene = $('.hm-hero__scene');
   if (!title || !scene) return;
+  const header = $('.site-header__bar');
   const sr = scene.getBoundingClientRect();
-  const top = title.offsetTop;
+  const top = (header ? header.getBoundingClientRect().bottom : 80) + Math.max(16, innerHeight * 0.025);
   const domeTop = sr.top + sr.height * DOME_TOP;
-  const avail = domeTop - top - Math.max(14, innerHeight * 0.025);
+  const avail = domeTop - top - Math.max(16, innerHeight * 0.03);
   title.style.setProperty('--f', '100px');
   const h = title.offsetHeight, w = title.scrollWidth;
-  const f = Math.max(28, Math.min((avail / h) * 100, ((innerWidth * 0.92) / w) * 100, 260));
+  const f = Math.max(28, Math.min((avail / h) * 100, ((innerWidth * 0.94) / w) * 100, 300));
   title.style.setProperty('--f', `${f.toFixed(1)}px`);
+  // centre it in the band of sky
+  title.style.setProperty('--ty', `${(top + Math.max(0, (avail - title.offsetHeight) / 2)).toFixed(1)}px`);
 }
 
 function hero() {
@@ -193,8 +196,7 @@ function hero() {
     .from('[data-building]', { yPercent: 6, scale: 1.06, duration: 2, ease: 'power3.out' }, 0)
     .from('[data-sun]', { autoAlpha: 0, scale: 0.6, duration: 2 }, 0.2)
     .from('[data-fog]', { yPercent: 14, autoAlpha: 0, duration: 1.8, stagger: 0.12 }, 0.2)
-    .fromTo('.hm-hero__t1 .hm-tc', { yPercent: 80, rotationX: -70, autoAlpha: 0 }, { yPercent: 0, rotationX: 0, autoAlpha: 1, duration: 1, stagger: 0.035, ease: 'power4.out' }, 0.35)
-    .fromTo('.hm-hero__t2 .hm-tc', { yPercent: 60, rotationX: -80, scale: 0.9, autoAlpha: 0 }, { yPercent: 0, rotationX: 0, scale: 1, autoAlpha: 1, duration: 1.2, stagger: 0.06, ease: 'power4.out' }, 0.6)
+    .fromTo('[data-hero-title] .hm-tc', { yPercent: 70, rotationX: -75, skewY: 6, autoAlpha: 0 }, { yPercent: 0, rotationX: 0, skewY: 0, autoAlpha: 1, duration: 1.15, stagger: 0.045, ease: 'expo.out' }, 0.35)
     .from('[data-hero-hint]', { autoAlpha: 0, y: 12, duration: 0.8 }, 1.4);
 
   // scroll: fog rises, the building sinks into it, the statement appears in the white
