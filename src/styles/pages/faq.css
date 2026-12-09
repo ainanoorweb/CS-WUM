@@ -244,10 +244,18 @@
 
   /* folder tabs (sticky) */
   .fq-tabs-wrap {
+    /* a page-coloured band: the questions slide under it instead of colliding with the tabs */
     position: sticky;
-    top: calc(var(--header-h) + 8px);
+    top: var(--header-h);
     z-index: 20;
-    margin-bottom: clamp(28px, 4vh, 44px);
+    margin-bottom: clamp(12px, 2vh, 24px);
+    padding: 8px 0 clamp(16px, 2.2vh, 22px);
+    background: linear-gradient(var(--c-surface) 82%, rgb(from var(--c-surface) r g b / 0));
+    transition: top 0.45s var(--ease-out);
+  }
+  /* the header slides away on scroll down: the band moves up with it, so nothing shows above the tabs */
+  body:has(.site-header.is-hidden) .fq-tabs-wrap {
+    top: 0;
   }
   .fq-tabs {
     position: relative;
@@ -904,7 +912,7 @@
       padding: 6px 12px;
     }
     .fq-tabs-wrap {
-      top: calc(var(--header-h) + 4px);
+      padding-top: 4px;
     }
     .fq-tabs-wrap .container {
       width: 100%;

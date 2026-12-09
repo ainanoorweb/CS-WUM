@@ -10,7 +10,7 @@ const photo = (slug) => media.photos[slug] || null;
 
 const DEPT = 'Department of Computer Science & Information Technology';
 const UNI = 'The Women University Multan';
-const focal = (label = 'Focal Person') => ({ label, name: 'Dr. Khadija Kanwal', department: DEPT, university: UNI });
+const focal = (label = 'Focal Person') => ({ label, name: 'Dr. Khadija Kanwal', post: 'Director, Institute of CS & IT', department: DEPT, university: UNI });
 
 // Hero: wordmark, three highlight bubbles on the ring, stacked heading, copy and three tags.
 export const HERO = {

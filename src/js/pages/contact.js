@@ -1,6 +1,6 @@
 /**
  * CONTACT — "The Front Desk".
- * Hero (SAY HELLO, signal rings, glossy objects) → contact directory →
+ * Hero (CONTACT US, signal rings, glossy objects) → contact directory →
  * the letter (stepped form + envelope send) → campus map → motto marquee → master footer.
  * Everything factual renders from public/data/wum-knowledge.json (see core/knowledge.js).
  */

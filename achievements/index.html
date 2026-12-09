@@ -30,19 +30,6 @@
     <!-- @include header -->
 
     <main id="main" class="ac" data-ac>
-      <!-- The travelling HOD bust (desktop with motion): one element that moves from the hero circle,
-           down beside every card, into the finale. Decorative copy; the hero/finale images carry the alt text. -->
-      <div class="ac-trav" data-trav aria-hidden="true">
-        <div class="ac-trav__inner" data-trav-inner>
-          <span class="ac-disk" data-trav-disk></span>
-          <picture class="ac-bust">
-            <source type="image/avif" srcset="{{base}}img/achievements/hod-bust-380.avif 380w, {{base}}img/achievements/hod-bust-760.avif 760w" sizes="60vh" />
-            <source type="image/webp" srcset="{{base}}img/achievements/hod-bust-380.webp 380w, {{base}}img/achievements/hod-bust-760.webp 760w" sizes="60vh" />
-            <img src="{{base}}img/achievements/hod-bust-760.webp" alt="" width="760" height="800" decoding="async" />
-          </picture>
-        </div>
-      </div>
-
       <!-- ================= HERO ================= -->
       <section class="ac-hero" data-ac-hero data-header-blend data-cursor-theme="dark" aria-labelledby="ac-title">
         <div class="ac-hero__bg" aria-hidden="true">
@@ -107,6 +94,7 @@
           <span class="ac-story__num" data-watermark>01</span>
         </div>
         <div class="ac-story__stage" data-stage>
+          <div class="ac-pops" aria-hidden="true" data-pops></div>
           <ol class="ac-cards" role="list" data-cards></ol>
           <div class="ac-story__notes" aria-hidden="true" data-notes></div>
           <div class="ac-counter" aria-hidden="true">

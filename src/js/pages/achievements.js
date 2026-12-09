@@ -1,16 +1,13 @@
 /**
- * ACHIEVEMENTS — a journey with the HOD as the travelling subject.
+ * ACHIEVEMENTS
  *
  *  1. Intro: the ACHIEVEMENTS wordmark starts centred, rises to the top; the white ring draws,
- *     the HOD bust rises into the circle (bottom edge rounded to the circle), three highlight
- *     bubbles slide along the ring, the stacked heading settles from a stair-step indent.
- *  2. Scroll: the hero lifts away with a curved ribbon as its lower edge. The SAME bust
- *     (one fixed element, desktop only) drops through the ribbon and then travels down the page,
- *     switching sides beside each achievement card while cards rise in and leave upward.
- *  3. Finale: the bust settles centre, two smaller busts rise either side, award objects fly in
- *     at different depths (blurred, parallax), and the closing heading lifts into place.
+ *     the HOD bust rises into the circle and stays there; three highlight bubbles slide along the ring.
+ *  2. Scroll: the hero lifts away with a curved ribbon. Achievement cards rise in and leave upward;
+ *     from each card a "live" focal-person pop-up slides out (photo, name, post, what she leads).
+ *  3. Finale: the HOD circle pops up in the middle, award objects fly in, the closing heading lifts.
  *
- *  Mobile (≤760px) and reduced motion: the same content as a stacked page, no travelling layer.
+ *  Mobile (<=760px) and reduced motion: the same content as a stacked page.
  *  Content: src/data/achievements.js only.
  */
 import { initLenis, scrollTo } from '../core/lenis.js';
@@ -118,6 +115,18 @@ function render() {
   // story
   $('[data-cards]').innerHTML = ACHIEVEMENTS.map(cardHTML).join('');
   $('[data-notes]').innerHTML = ACHIEVEMENTS.map((a, i) => `<p class="ac-note ac-note--story ac-note--${i % 2 ? 'right' : 'left'}" data-snote="${i}">${esc(a.theme)}${ARROW}</p>`).join('');
+  // the focal person "live" pop-up that slides out of each card (desktop journey)
+  const bust = `${withBase('/img/achievements/hod-bust-380.webp')}`;
+  $('[data-pops]').innerHTML = ACHIEVEMENTS.map((a, i) => `<div class="ac-pop ac-pop--${i % 2 ? 'left' : 'right'}" data-pop="${i}">
+      <span class="ac-pop__face"><span class="ac-disk"></span><img src="${bust}" alt="" width="380" height="400" loading="lazy" decoding="async" /></span>
+      <span class="ac-pop__body">
+        <span class="ac-pop__live"><i></i>${esc(/supervision/i.test(a.focal.label) ? 'Under supervision of' : a.focal.label)}</span>
+        <b class="ac-pop__name">${esc(a.focal.name)}</b>
+        <span class="ac-pop__post">${esc(a.focal.post)}</span>
+        <span class="ac-pop__for">${esc(a.title)}</span>
+        <span class="ac-pop__org">Institute of CS &amp; IT · ${esc(a.focal.university)}</span>
+      </span>
+    </div>`).join('');
   $('[data-count-total]').textContent = pad(N);
   $('[data-story]').style.setProperty('--n', N);
   $('[data-count-theme]').textContent = ACHIEVEMENTS[0].theme;
@@ -152,7 +161,6 @@ function intro(onDone) {
   const lines = $$('.ac-hero .ac-heading__in');
   const wordRect = word.getBoundingClientRect();
   const toCentre = innerHeight / 2 - (wordRect.top + wordRect.height / 2);
-  const trav = $('[data-trav-inner]');
   const heroBust = $('.ac-circle__slot .ac-bust');
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: onDone });
@@ -161,7 +169,7 @@ function intro(onDone) {
     .to(word, { y: 0, scale: 1, duration: 1.1, ease: 'power3.inOut' }, 1.05)
     .fromTo('[data-ring]', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 1.35)
     .fromTo('.ac-ring__track', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 1.35)
-    .fromTo([trav, heroBust], { yPercent: 40, rotation: -24, autoAlpha: 0 }, { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 1.3, ease: 'back.out(1.3)' }, 1.5)
+    .fromTo(heroBust, { yPercent: 40, rotation: -24, autoAlpha: 0 }, { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 1.3, ease: 'back.out(1.3)' }, 1.5)
     .fromTo(arms, { rotation: (i) => BUBBLE_ANGLES[i] + 70 }, { rotation: (i) => BUBBLE_ANGLES[i], duration: 1.3, stagger: 0.12, ease: 'power3.out' }, 1.9)
     .fromTo(arms.map((a) => a.firstElementChild), { rotation: (i) => -(BUBBLE_ANGLES[i] + 70), scale: 0.3, autoAlpha: 0 }, { rotation: (i) => -BUBBLE_ANGLES[i], scale: 1, autoAlpha: 1, duration: 1.3, stagger: 0.12, ease: 'power3.out' }, 1.9)
     .fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1 }, 1.7)
@@ -202,28 +210,11 @@ let geometry = null; // scroll positions used by the tags / CTA
 function buildJourney() {
   const vw = innerWidth, vh = innerHeight;
   const doc = (el) => el.getBoundingClientRect().top + scrollY;
-  const trav = $('[data-trav]');
-  const story = $('[data-story]'), finale = $('[data-finale]'), finStage = $('[data-finale-stage]');
+  const story = $('[data-story]'), finale = $('[data-finale]');
   const cards = $$('[data-card]');
   const snotes = $$('[data-snote]');
-  const fSlot = $('[data-final-slot]');
-  const fBust = fSlot;
-
-  // base size = hero slot (measured from the untransformed circle); every state = centre + width in viewport px
-  const cr = $('[data-circle]').getBoundingClientRect();
-  const sr = { left: cr.left + cr.width * 0.0737, top: cr.top + cr.height * 0.0176, width: cr.width * 0.8525 };
-  sr.height = (sr.width * 800) / 760;
-  const baseW = sr.width;
-  const aspect = 800 / 760;
-  gsap.set(trav, { width: baseW, x: 0, y: 0, scale: 1, rotation: 0, autoAlpha: 1, transformOrigin: '50% 50%' });
-  const state = (cx, cy, w, r = 0) => ({ x: cx - baseW / 2, y: cy - (baseW * aspect) / 2, scale: w / baseW, rotation: r });
-
-  const hero = state(sr.left + sr.width / 2, sr.top + scrollY + sr.height / 2, sr.width, 0);
-  const bustW = Math.min(vh * 0.52, vw * 0.3);
-  const side = (i) => state(vw * (i % 2 ? 0.67 : 0.33), vh * 0.55, bustW, i % 2 ? 7 : -7);
-  const drop = state(vw * 0.5, vh * 0.8, bustW * 0.92, 14);
-  const fr = fSlot.getBoundingClientRect(), fsr = finStage.getBoundingClientRect();
-  const final = state(fr.left + fr.width / 2, fr.top - fsr.top + fr.height / 2, fr.width, 0);
+  const pops = $$('[data-pop]');
+  const fBust = $('[data-final-slot]');
 
   const storyTop = doc(story);
   const per = (story.offsetHeight - vh) / N;
@@ -234,15 +225,15 @@ function buildJourney() {
   geometry = { storyTop, per };
   const U = (px) => px / vh; // timeline time unit = one viewport of scroll
 
-  gsap.set(trav, hero);
   gsap.set(fBust, { autoAlpha: 0 });
+  // each pop-up starts tucked inside its card (behind it) and slides out once the card has landed
+  const tucked = (i) => ({ xPercent: i % 2 ? -78 : 78, scale: 0.86, rotation: 0, autoAlpha: 0 });
+  gsap.set(pops, { ...tucked(0) });
+  pops.forEach((p, i) => gsap.set(p, tucked(i)));
   gsap.set(cards, { y: vh * 1.1, rotation: (i) => (i % 2 ? -9 : 9), autoAlpha: 1 });
   gsap.set(snotes, { autoAlpha: 0, y: 20 });
 
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
-  // hero lifts away; the bust drops through the ribbon into the first card position
-  tl.to(trav, { ...drop, duration: U(storyTop * 0.55), ease: 'power1.in' }, 0)
-    .to(trav, { ...side(0), duration: U(storyTop * 0.45 + per * 0.15), ease: 'power2.out' }, U(storyTop * 0.55));
 
   cards.forEach((card, i) => {
     const s = storyTop + i * per;
@@ -251,25 +242,21 @@ function buildJourney() {
     if (i === 0) tl.to(card, { y: 0, rotation: 2, duration: U(vh * 0.7), ease: 'power2.out' }, U(storyTop - vh * 0.55));
     else tl.to(card, { y: 0, rotation: i % 2 ? -2 : 2, duration: U(per * 0.32), ease: 'power2.out' }, U(s + per * 0.04));
     tl.to(snotes[i], { autoAlpha: 1, y: 0, duration: U(per * 0.12) }, U(s + per * 0.2));
-    if (i > 0) {
-      // the bust swings across to the other side with a small dip, like the bottle in the reference
-      const from = side(i - 1), to = side(i);
-      tl.to(trav, { x: (from.x + to.x) / 2, y: to.y + vh * 0.1, rotation: 0, scale: to.scale * 0.92, duration: U(per * 0.16), ease: 'power1.in' }, U(s - per * 0.12))
-        .to(trav, { ...to, duration: U(per * 0.2), ease: 'power2.out' }, U(s + per * 0.04));
-    }
     // leave upward
     const exitAt = last ? storyEnd - per * 0.06 : s + per * 0.64;
     const exitLen = last ? per * 0.06 + vh * 0.55 : per * 0.26;
+    // the focal person pops out of the card, then slips back in before the card leaves
+    const popIn = i === 0 ? storyTop + per * 0.1 : s + per * 0.3;
+    tl.to(pops[i], { xPercent: 0, scale: 1, rotation: i % 2 ? 3 : -3, autoAlpha: 1, duration: U(per * 0.14), ease: 'back.out(1.6)' }, U(popIn))
+      .to(pops[i], { ...tucked(i), duration: U(per * 0.1), ease: 'power2.in' }, U(exitAt - per * 0.11));
     tl.to(card, { y: -vh * 1.15, rotation: i % 2 ? 7 : -7, duration: U(exitLen), ease: 'power2.in' }, U(exitAt))
       .to(snotes[i], { autoAlpha: 0, y: -20, duration: U(per * 0.1) }, U(exitAt));
   });
   tl.fromTo('[data-path]', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: U(N * per) }, U(storyTop));
   tl.fromTo('[data-watermark]', { yPercent: 0 }, { yPercent: -30, duration: U(N * per) }, U(storyTop));
 
-  // finale: bust settles centre, then hands over to the static copy inside the stage
-  tl.to(trav, { ...final, duration: U(finTop - storyEnd + per * 0.05), ease: 'power2.inOut' }, U(storyEnd - per * 0.05))
-    .set(trav, { autoAlpha: 0 }, U(finTop))
-    .set(fBust, { autoAlpha: 1 }, U(finTop));
+  // finale: the HOD circle simply pops up in the middle
+  tl.fromTo(fBust, { scale: 0.3, y: vh * 0.12, autoAlpha: 0 }, { scale: 1, y: 0, autoAlpha: 1, duration: U(vh * 0.45), ease: 'back.out(1.5)', immediateRender: false }, U(finTop - vh * 0.3));
   const F = (k) => U(finTop + finRange * k);
   tl.fromTo('.ac-finale__title .ac-heading__in', { yPercent: 110 }, { yPercent: 0, duration: U(vh * 0.4), stagger: U(vh * 0.06), ease: 'power3.out' }, U(finTop - vh * 0.35))
     .fromTo('.ac-finale__head', { y: vh * 0.28 }, { y: 0, duration: F(0.45) - U(finTop - vh * 0.2), ease: 'power2.out' }, U(finTop - vh * 0.2))
@@ -279,7 +266,6 @@ function buildJourney() {
       { x: 0, y: 0, rotation: 0, autoAlpha: 1, duration: F(0.5) - F(0.1), ease: 'power3.out', stagger: F(0.04) - F(0) }, F(0.1))
     .fromTo('[data-finale-label]', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: F(0.2) - F(0), stagger: F(0.05) - F(0) }, F(0.62))
     .fromTo('[data-finale-links]', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: F(0.2) - F(0) }, F(0.72))
-    .fromTo(fBust, { scale: 1 }, { scale: 1.04, duration: F(1) - F(0.1) }, F(0.1))
     .set({}, {}, U(end));
 
   const st = ScrollTrigger.create({ animation: tl, start: 0, end, scrub: 0.7 });
@@ -306,7 +292,7 @@ function buildJourney() {
 
   return () => {
     st.kill(); tl.kill(); st2.kill(); st3.scrollTrigger?.kill(); st3.kill();
-    gsap.set([trav, fBust, ...cards, ...snotes, '[data-mini]', '[data-obj]', '[data-finale-label]', '[data-finale-links]', '.ac-finale__head', '[data-finale-sub]', '.ac-finale__title .ac-heading__in'], { clearProps: 'all' });
+    gsap.set([fBust, ...cards, ...snotes, ...pops, '[data-mini]', '[data-obj]', '[data-finale-label]', '[data-finale-links]', '.ac-finale__head', '[data-finale-sub]', '.ac-finale__title .ac-heading__in'], { clearProps: 'all' });
     geometry = null;
   };
 }
@@ -358,7 +344,7 @@ function apply() {
 
 intro(() => {
   document.documentElement.classList.add('ac-ready');
-  if (!reduced) gsap.to('[data-trav-inner] .ac-bust, .ac-circle__slot .ac-bust', { y: -8, rotation: 1.6, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  if (!reduced) gsap.to('.ac-circle__slot .ac-bust', { y: -8, rotation: 1.6, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   // award objects drift slowly, each on its own phase (rotation only on the img; x/y belong to the cursor parallax)
   if (!reduced) $$('[data-obj] img').forEach((img, i) => gsap.to(img, { rotation: i % 2 ? 4 : -4, scale: 1.03, duration: 3 + (i % 4) * 0.7, delay: i * 0.3, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
 });
