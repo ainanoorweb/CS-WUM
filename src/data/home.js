@@ -80,8 +80,9 @@ const karvaanImg = karvaan && {
 };
 
 export const JOURNEY = {
-  eyebrow: 'What you will get',
-  title: ['Six places,', 'one journey'],
+  eyebrow: 'Six places · one journey',
+  title: ['What you', 'will get'],
+  head: ['Six places,', 'one journey'],
   intro: 'From your first class to your final project, this is what the Institute puts in your hands.',
   ribbon: 'INSTITUTE OF CS & IT',
   stops: [
@@ -110,19 +111,28 @@ export const JOURNEY = {
     {
       id: 'hardware-lab', title: 'Hardware Lab',
       text: 'A dedicated hardware lab for hands-on work with real computer hardware, beside the software labs.',
-      photo: null, alt: '',
+      photo: img('journey-hardware-lab', [500, 820]), alt: 'A laser engraving machine on an aluminium frame, connected to a laptop, engraving a design on wood',
     },
     {
       id: 'sports-ground', title: 'Sports Ground',
-      text: 'The campus sports ground right beside the CS & IT block, with the Sports Centre next door for life beyond the screen.',
-      photo: null, alt: '',
+      text: 'The campus sports ground, with the Sports Centre next door, for life beyond the screen.',
+      photo: img('journey-sports-ground', [500, 820]), alt: 'A university sports team in matching kit lined up on the turf ground',
     },
   ],
 };
 
 /* ---------------------------------------------------------------- societies (names + logos from the Institute) */
-// { name: 'Society name', logo: '/img/societies/<file>.webp', about: 'one line' }
-export const SOCIETIES = [];
+// Names and lines exactly as printed on each society's logo. Logos: source/Home/societies/ (cut into circles by `npm run home`).
+const soc = (id) => `/img/home/soc-${id}-300.webp`;
+export const SOCIETIES = [
+  { name: 'Qirrat & Naat Society', logo: soc('qirrat-naat'), about: 'WUM QNS' },
+  { name: 'Media Club Society', logo: soc('media-club'), about: 'Voice · Vision · Impact' },
+  { name: 'Literary Society', logo: soc('literary'), about: 'Women University Multan' },
+  { name: 'Dramatic Society', logo: soc('dramatic'), about: 'Act · Express · Inspire' },
+  { name: 'Debating and Declamation Society', logo: soc('debating-declamation'), about: 'علم، منطق اور مکالمہ', rtl: true },
+  { name: 'Executive Student Council', logo: soc('executive-student-council'), about: 'Unite, Lead & Achieve' },
+  { name: 'Youth Development Center', logo: soc('youth-development-center'), about: 'Prime Minister Youth Programme' },
+];
 
 /* ---------------------------------------------------------------- student area (content to follow) */
 export const STUDENT_AREA = [

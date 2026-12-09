@@ -99,8 +99,8 @@ Each profile is directly linkable as `/faculty/#/faculty/<slug>`, for example
 ## Home page (`/`)
 
 - **Content:** `src/data/home.js` holds the hero lines, the Vice-Chancellor and Director messages (quoted from wum.edu.pk, with a source link), `PROGRAMS`, the six `JOURNEY` stops, `SOCIETIES`, `STUDENT_AREA` and `FEEDBACK_URL`.
-  - `SOCIETIES` is empty until the Institute sends names and logos. Add `{ name, logo: '/img/societies/<file>.webp', about }` entries; until then the slider shows "logo coming soon" slots.
-  - A journey stop with `photo: null` shows a "Photo coming soon" slot (Hardware Lab, Sports Ground). To add a photo, put `source/Home/journey-<id>.jpg` and set `photo: img('journey-<id>', [500])`.
+  - `SOCIETIES` lists the seven societies. Square logos go in `source/Home/societies/NN-<id>.jpg`; `npm run home` cuts each into a circle (`scripts/home-cutout.py`) and writes `public/img/home/soc-<id>-300.webp`. Set `rtl: true` for an Urdu tagline.
+  - Every journey stop has a photo (`source/Home/journey-<id>.jpg`, set as `photo: img('journey-<id>', [500, 820])`). A stop with `photo: null` shows a "Photo coming soon" slot.
   - The social phone and wall use the event photos and Facebook post links from `src/data/events.js`.
 - **Images:** run `npm run home` (`scripts/prepare-home.mjs`, which calls `scripts/home-cutout.py`; needs Python with numpy, scipy and Pillow).
   - It removes the sky from `source/Home/building-main.jpg` so the wordmark can sit behind the dome, generates the three fog textures, and writes AVIF/WebP to `public/img/home/`.

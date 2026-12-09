@@ -21,16 +21,16 @@
   }
   .hm-title {
     margin: 0;
-    font: 700 clamp(3rem, 7.4vw, 7.6rem) / 0.9 var(--f-display);
+    font: 700 clamp(3rem, 7.4vw, 7.6rem) / 0.95 var(--f-display);
+    padding-top: 0.04em;
     font-synthesis: none;
     text-transform: uppercase;
     color: var(--hm-ink);
   }
   .hm-title em {
-    font: italic 400 1em / 0.9 var(--f-serif);
-    text-transform: none;
+    font: inherit;
+    font-style: normal;
     color: var(--c-blue);
-    letter-spacing: -0.01em;
   }
   .hm-btn {
     display: inline-flex;
@@ -191,8 +191,8 @@
   }
   .hm-hero__statement {
     margin: 0;
-    font: 400 clamp(2.4rem, 5.4vw, 5.6rem) / 1.02 var(--f-ui);
-    letter-spacing: -0.035em;
+    font: 400 clamp(2.8rem, 6vw, 6.4rem) / 1.02 var(--f-serif);
+    letter-spacing: -0.01em;
   }
   .hm-line {
     display: block;
@@ -203,9 +203,8 @@
     display: inline-block;
   }
   .hm-hero__statement b {
-    font: italic 400 1.08em / 1 var(--f-serif);
+    font: italic 400 1em / 1 var(--f-serif);
     color: var(--c-blue);
-    letter-spacing: -0.01em;
   }
   .hm-hero__sub {
     margin: 18px 0 0;
@@ -306,7 +305,7 @@
     color: var(--c-text-muted);
   }
   .hm-msg__sign b {
-    font: 700 1rem/1.2 var(--f-ui);
+    font: 400 1.35rem/1.1 var(--f-serif);
     color: var(--hm-ink);
   }
   .hm-msg__index {
@@ -324,9 +323,9 @@
   }
   .hm-msg__lead {
     margin: 0 0 26px;
-    font: 400 clamp(1.7rem, 2.9vw, 2.9rem) / 1.12 var(--f-serif);
+    font: 500 clamp(1.4rem, 2.2vw, 2.2rem) / 1.28 var(--f-ui);
     color: var(--hm-ink);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.025em;
   }
   .hm-msg__body {
     display: grid;
@@ -348,7 +347,7 @@
     margin: 8px 0 0;
     padding-left: 18px;
     border-left: 3px solid var(--c-yellow);
-    font: italic 400 1.35rem/1.35 var(--f-serif);
+    font: italic 500 1.12rem/1.5 var(--f-ui);
     color: var(--hm-ink);
   }
   .hm-msg__actions {
@@ -446,7 +445,8 @@
   }
   .hm-pcard__code {
     margin: auto 0 0;
-    font: 700 clamp(4.6rem, 7.6vw, 7.6rem) / 0.8 var(--f-display);
+    font: 700 clamp(4rem, 6.4vw, 6.6rem) / 1 var(--f-display);
+    padding: 0.06em 0.04em 0.02em 0;
     letter-spacing: -0.01em;
     white-space: nowrap;
     background: linear-gradient(180deg, #fff 20%, rgb(255 255 255 / 0.15));
@@ -566,16 +566,17 @@
   }
   .hm-badge__title {
     margin: 0;
-    font: 700 clamp(3.2rem, 8vw, 8.4rem) / 0.86 var(--f-display);
+    font: 700 clamp(4rem, 11vw, 12rem) / 0.9 var(--f-display);
+    letter-spacing: 0.005em;
     text-transform: uppercase;
   }
   .hm-badge__title span {
     display: block;
   }
   .hm-badge__title span:last-child {
-    font: italic 400 0.95em / 0.9 var(--f-serif);
-    text-transform: none;
-    color: #9fc0ff;
+    color: transparent;
+    -webkit-text-stroke: 2px #9fc0ff;
+    padding-left: 0.6em;
   }
   .hm-badge__flash {
     position: absolute;
@@ -640,14 +641,11 @@
   }
   .hm-journey__head {
     position: relative;
-    max-width: 680px;
-    margin-left: 34%;
+    max-width: 760px;
+    margin-left: 30%;
     margin-bottom: 6vh;
   }
   .hm-journey__intro {
-    font-size: clamp(1.4rem, 2.2vw, 2.2rem) !important;
-    font-family: var(--f-serif) !important;
-    color: var(--hm-ink) !important;
     margin: 18px 0 0;
     max-width: 40ch;
     font: 400 var(--fs-lead) / 1.45 var(--f-ui);
@@ -723,9 +721,10 @@
   }
   .hm-stop__title {
     margin: 0 0 12px;
-    font: 400 clamp(2.4rem, 4.2vw, 4.4rem) / 0.95 var(--f-serif);
+    font: 700 clamp(2.4rem, 4vw, 4.2rem) / 0.95 var(--f-display);
+    padding-top: 0.04em;
+    text-transform: uppercase;
     color: var(--hm-ink);
-    letter-spacing: -0.02em;
   }
   .hm-stop__text p {
     margin: 0;
@@ -746,6 +745,9 @@
     position: relative;
     z-index: 1;
     width: min(30vw, 420px);
+  }
+  .hm-stop__photo img {
+    object-position: 50% 55%;
   }
   .hm-stop__photo,
   .hm-stop__photo img {
@@ -772,7 +774,8 @@
     color: var(--hm-ink);
   }
   .hm-stop__slot span {
-    font: 400 1.8rem/1 var(--f-serif);
+    font: 700 1.8rem/1 var(--f-display);
+    text-transform: uppercase;
   }
   .hm-stop__slot small {
     font: 600 0.72rem/1 var(--f-ui);
@@ -996,7 +999,7 @@
     width: max-content;
   }
   .hm-socard {
-    width: 230px;
+    width: 260px;
     padding: 22px;
     border-radius: 26px;
     background: #f3f5fa;
@@ -1010,8 +1013,8 @@
     background: #e8eeff;
   }
   .hm-socard__logo {
-    width: 86px;
-    height: 86px;
+    width: 150px;
+    height: 150px;
     margin-bottom: 10px;
     border-radius: 50%;
     display: grid;
@@ -1021,9 +1024,17 @@
     overflow: hidden;
   }
   .hm-socard__logo img {
-    width: 80%;
-    height: 80%;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .hm-socard:hover .hm-socard__logo img {
+    transform: rotate(-12deg) scale(1.05);
+  }
+  .hm-socard [dir='rtl'] {
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', var(--f-ui);
+    font-size: 0.95rem;
   }
   .hm-socard--slot .hm-socard__logo {
     background: transparent;
@@ -1143,12 +1154,11 @@
     transform: scale(1.2) rotate(30deg);
   }
   .hm-feedback__title {
-    font: 700 clamp(2.8rem, 5vw, 5rem) / 0.9 var(--f-display);
+    font: 700 clamp(2.8rem, 5vw, 5rem) / 0.95 var(--f-display);
     text-transform: uppercase;
   }
   .hm-feedback__title em {
-    font: italic 400 1em / 0.9 var(--f-serif);
-    text-transform: none;
+    font-style: normal;
     color: var(--c-yellow);
   }
   .hm-feedback__text {
@@ -1571,5 +1581,19 @@
   .reduced .hm-fbapp__track,
   .reduced .hm-hero__hint i {
     animation: none;
+  }
+}
+
+@layer pages {
+  .hm-journey__head .hm-title em {
+    display: block;
+  }
+}
+
+@layer pages {
+  @media (max-width: 760px) {
+    .hm-journey__head {
+      padding-left: 52px;
+    }
   }
 }

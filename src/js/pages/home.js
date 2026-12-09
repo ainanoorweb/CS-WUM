@@ -95,7 +95,7 @@ function render() {
   // journey
   $('[data-journey-eyebrow]').textContent = JOURNEY.eyebrow;
   $('[data-journey-title]').innerHTML = JOURNEY.title.map((t) => `<span>${esc(t)}</span>`).join('');
-  $('[data-journey-head]').textContent = `${JOURNEY.eyebrow}: ${JOURNEY.title.join(' ')}`;
+  $('[data-journey-head]').innerHTML = `${esc(JOURNEY.head[0])} <em>${esc(JOURNEY.head[1])}</em>`;
   $('[data-journey-intro]').textContent = JOURNEY.intro;
   $('[data-journey-stops]').innerHTML = JOURNEY.stops.map((s, i) => `
     <li class="hm-stop hm-stop--${i % 2 ? 'right' : 'left'}" data-stop id="get-${s.id}">
@@ -113,8 +113,8 @@ function render() {
   // societies
   const soc = $('[data-soc-slider]');
   if (SOCIETIES.length) {
-    const card = (s) => `<li class="hm-socard"><span class="hm-socard__logo"><img src="${withBase(s.logo)}" alt="" loading="lazy" /></span><b>${esc(s.name)}</b>${s.about ? `<small>${esc(s.about)}</small>` : ''}</li>`;
-    soc.innerHTML = `<ul class="hm-soc__row" data-soc-row>${SOCIETIES.map(card).join('')}${SOCIETIES.map(card).join('')}</ul>`;
+    const card = (s, dup) => `<li class="hm-socard"${dup ? ' aria-hidden="true"' : ''}><span class="hm-socard__logo"><img src="${withBase(s.logo)}" alt="${dup ? '' : esc(s.name) + ' logo'}" loading="lazy" decoding="async" /></span><b>${esc(s.name)}</b>${s.about ? `<small${s.rtl ? ' dir="rtl" lang="ur"' : ''}>${esc(s.about)}</small>` : ''}</li>`;
+    soc.innerHTML = `<ul class="hm-soc__row" data-soc-row>${SOCIETIES.map((x) => card(x)).join('')}${SOCIETIES.map((x) => card(x, true)).join('')}</ul>`;
   } else {
     const slot = (i) => `<li class="hm-socard hm-socard--slot" aria-hidden="true"><span class="hm-socard__logo"><i>${String(i + 1).padStart(2, '0')}</i></span><b>Society</b><small>Logo coming soon</small></li>`;
     soc.innerHTML = `<ul class="hm-soc__row" data-soc-row>${Array.from({ length: 12 }, (_, i) => slot(i % 6)).join('')}</ul>

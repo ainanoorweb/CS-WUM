@@ -35,6 +35,11 @@ for (const f of fs.readdirSync(SRC)) {
   if (m) jobs.push([path.join(SRC, f), `journey-${m[1]}`, [500, 820], false]);
 }
 
+for (const f of fs.readdirSync(GEN)) {
+  const m = f.match(/^soc-(.+)\.png$/);
+  if (m) jobs.push([path.join(GEN, f), `soc-${m[1]}`, [300], true]);
+}
+
 fs.copyFileSync(path.join(SRC, 'campus-map.png'), path.join(OUT, 'campus-map.png'));
 
 for (const [file, name, widths, alpha] of jobs) {

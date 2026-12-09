@@ -78,3 +78,41 @@ for name, (w, h, soft, density) in {
     rgba = np.dstack([np.full(al.shape + (3,), 255, np.uint8), (al * 255).astype(np.uint8)])
     Image.fromarray(rgba, 'RGBA').save(os.path.join(OUT, f'{name}.png'))
 print('fog done')
+
+# ---------- society logos: cut each square logo into a clean circle ----------
+# The emblem is found as everything that differs from the corner (background) colour; the circle is
+# centred on it and sized to hold it, then the outside is made transparent. The logo is not redrawn.
+SOC = os.path.join(SRC, 'societies')
+if os.path.isdir(SOC):
+    for f in sorted(os.listdir(SOC)):
+        if not f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+            continue
+        im = Image.open(os.path.join(SOC, f)).convert('RGB')
+        a = np.asarray(im).astype(np.int16)
+        h, w = a.shape[:2]
+        corners = np.array([a[2, 2], a[2, -3], a[-3, 2], a[-3, -3]])
+        bg = np.median(corners, 0)
+        diff = np.abs(a - bg).sum(2) > 60
+        diff = ndimage.binary_opening(diff, iterations=2)
+        ys, xs = np.nonzero(diff)
+        if len(xs) == 0:
+            continue
+        x0, x1, y0, y1 = np.percentile(xs, 0.2), np.percentile(xs, 99.8), np.percentile(ys, 0.2), np.percentile(ys, 99.8)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        # radius: the farthest emblem pixel from the centre (so nothing is cut), plus a small margin
+        d = np.sqrt((xs - cx) ** 2 + (ys - cy) ** 2)
+        r = min(np.percentile(d, 99.97) * 1.04, max(w, h))
+        side = int(r * 2)
+        canvas = Image.new('RGB', (side, side), tuple(int(v) for v in bg))
+        canvas.paste(im, (int(side / 2 - cx), int(side / 2 - cy)))
+        S = 600
+        canvas = canvas.resize((S, S), Image.LANCZOS)
+        mask = Image.new('L', (S * 4, S * 4), 0)
+        from PIL import ImageDraw
+        ImageDraw.Draw(mask).ellipse((0, 0, S * 4 - 1, S * 4 - 1), fill=255)
+        mask = mask.resize((S, S), Image.LANCZOS)
+        out = canvas.convert('RGBA')
+        out.putalpha(mask)
+        name = os.path.splitext(f)[0].split('-', 1)[1]
+        out.save(os.path.join(OUT, f'soc-{name}.png'))
+    print('society logos done')
