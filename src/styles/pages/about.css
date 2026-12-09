@@ -111,7 +111,7 @@
     background:
       radial-gradient(70% 55% at 50% 35%, rgb(140 175 255 / 0.55), transparent 70%),
       var(--c-blue);
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 22% 100%, 0 78%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%, 0 85%);
     container-type: inline-size;
     overflow: hidden;
     z-index: 1;
@@ -238,10 +238,10 @@
   }
   .ab-hero__since-word {
     margin-bottom: 0.18em;
-    font-size: clamp(1.6rem, 2.2vw, 2.6rem);
+    font-size: clamp(1.3rem, min(1.9vw, 3vh), 2.3rem);
   }
   .ab-hero__since-year {
-    font-size: clamp(5rem, 8.6vw, 10rem);
+    font-size: clamp(3.6rem, min(7vw, 11vh), 8.6rem);
     line-height: 0.95;
     font-variant-numeric: tabular-nums;
   }
@@ -249,7 +249,7 @@
     display: grid;
     margin-top: auto;
     font-family: var(--f-display);
-    font-size: clamp(4.4rem, 8.4vw, 10rem);
+    font-size: clamp(3.2rem, min(6.4vw, 10vh), 8rem);
     line-height: 1.02;
     white-space: nowrap;
   }
@@ -257,17 +257,17 @@
     display: block;
   }
   .ab-hero__bottom {
-    margin-top: auto;
+    margin-top: clamp(14px, 3vh, 34px);
   }
   .ab-hero__tag {
-    font: 400 clamp(1.6rem, 2.7vw, 3.2rem) / 1.05 var(--f-ui);
+    font: 400 clamp(1.2rem, min(2.3vw, 3.6vh), 2.8rem) / 1.05 var(--f-ui);
     letter-spacing: -0.02em;
     text-transform: uppercase;
   }
   .ab-hero__text {
-    margin-top: 14px;
-    max-width: 36ch;
-    font: 500 clamp(0.78rem, 0.85vw, 0.95rem) / 1.5 var(--f-ui);
+    margin-top: 10px;
+    max-width: 38ch;
+    font: 500 clamp(0.75rem, min(0.85vw, 1.5vh), 0.95rem) / 1.5 var(--f-ui);
     color: var(--c-text-muted);
   }
   .ab-hero__stats {
@@ -289,14 +289,14 @@
   }
   .ab-stat__num {
     font-family: var(--f-display);
-    font-size: clamp(4.4rem, 8vw, 9.5rem);
+    font-size: clamp(3.4rem, min(7vw, 11vh), 8.6rem);
     line-height: 0.92;
     font-variant-numeric: tabular-nums;
   }
   .ab-stat__label {
     margin-top: 6px;
     font-family: var(--f-display);
-    font-size: clamp(1.3rem, 2.1vw, 2.5rem);
+    font-size: clamp(1.1rem, min(1.9vw, 3vh), 2.3rem);
     line-height: 1.1;
   }
   .ab-hero__scroll {
@@ -341,7 +341,7 @@
       radial-gradient(60% 40% at 80% 10%, rgb(140 175 255 / 0.45), transparent 70%),
       var(--c-blue);
     color: var(--c-white);
-    padding: clamp(80px, 14vh, 160px) 0 clamp(80px, 12vh, 140px);
+    padding: clamp(56px, 9vh, 110px) 0 clamp(80px, 12vh, 140px);
     margin-top: -1px;
   }
   .ab-intro__text {

@@ -37,7 +37,7 @@ function count(el, delay = 0) {
    ========================================================= */
 // The card: a rounded rectangle with the long diagonal cut at the bottom-left (draft + reference).
 const card = $('[data-hero-card]');
-const shape = { reveal: reduced ? 1 : 0, k: 1, r: 26 };
+const shape = { reveal: reduced ? 1 : 0, k: 1, r: 22 };
 function roundedPath(pts, r) {
   // drop duplicate points (the cut collapses while the card grows)
   const P = pts.filter((p, i) => {
@@ -60,7 +60,7 @@ function drawCard() {
   const w = card.offsetWidth, h = card.offsetHeight;
   if (!w || !h) return;
   const top = (1 - shape.reveal) * h;
-  const cx = 0.22 * w * shape.k, cy = 0.22 * h * shape.k;
+  const cx = 0.14 * w * shape.k, cy = 0.15 * h * shape.k;
   const pts = [[0, top], [w, top], [w, h], [cx, h], [0, Math.max(top, h - cy)]];
   card.style.clipPath = `path('${roundedPath(pts, shape.r)}')`;
 }
@@ -101,20 +101,20 @@ function heroIdle() {
 function heroToIntro() {
   mm.add('(min-width: 761px)', () => {
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: '[data-ab-hero]', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1 },
+      scrollTrigger: { trigger: '[data-ab-hero]', start: 'top top', end: '+=70%', pin: true, scrub: 0.35, anticipatePin: 1 },
       defaults: { ease: 'none' },
     });
     tl.to(card, { left: 0, top: 0, width: '100%', height: '100%', duration: 1, onUpdate: drawCard }, 0)
       .to(shape, { k: 0, r: 0, duration: 0.9, onUpdate: drawCard }, 0)
       .to('[data-about-word]', { scale: 1.5, yPercent: -40, opacity: 0, duration: 0.8 }, 0)
-      .to('[data-student]', { yPercent: 8, scale: 1.18, duration: 1 }, 0)
-      .to('[data-student]', { opacity: 0, duration: 0.35 }, 0.6)
+      .to('[data-student]', { yPercent: 6, scale: 1.12, duration: 0.8 }, 0)
+      .to('[data-student]', { opacity: 0, duration: 0.3 }, 0.5)
       .to('[data-hero-left]', { xPercent: -40, opacity: 0, duration: 0.6 }, 0)
       .to('[data-hero-stats]', { xPercent: 40, opacity: 0, duration: 0.6 }, 0)
       .to('[data-hero-scroll]', { opacity: 0, duration: 0.2 }, 0);
     return () => {
       gsap.set(card, { clearProps: 'left,top,width,height' });
-      Object.assign(shape, { k: 1, r: 26 });
+      Object.assign(shape, { k: 1, r: 22 });
       drawCard();
     };
   });
