@@ -168,7 +168,7 @@ function motionMode() {
   tl
     // phase 1 — hero → laptop
     .to(hint, { autoAlpha: 0, duration: 0.08 }, 0)
-    .to(word, { yPercent: 28, autoAlpha: 0, duration: 0.36, ease: 'power1.in' }, 0)
+    .to(word, { yPercent: -45, autoAlpha: 0, duration: 0.36, ease: 'power1.in' }, 0)
     .to(desk, { xPercent: -125, duration: 0.36, ease: 'power2.in' }, 0)
     .to(cardWrap, { yPercent: -125, duration: 0.3, ease: 'power2.in' }, 0)
     .to('.vignette', { opacity: 1, duration: 0.3 }, 0)

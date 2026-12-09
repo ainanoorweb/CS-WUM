@@ -119,7 +119,7 @@
   --edge: max(0px, (100vw - 100 * var(--su)) / 2);
   left: calc(-1 * var(--su) - var(--edge));
   bottom: calc(-1.4 * var(--su));
-  width: calc(38 * var(--su) + var(--edge));
+  width: calc(33 * var(--su) + var(--edge));
 }
 .hero__desk img {
   width: 100%;
@@ -297,7 +297,8 @@
   font-family: var(--f-display);
   font-weight: 900;
   text-transform: uppercase;
-  line-height: 0.88;
+  line-height: 0.92;
+  row-gap: 0.12em;
 }
 .people__title-top {
   font-size: calc(var(--fs-title) * 0.66);
@@ -392,6 +393,23 @@
   transform: translate(-50%, -50%);
   background: radial-gradient(closest-side, rgb(170 195 255 / 0.55), rgb(90 130 255 / 0.18) 55%, transparent);
 }
+@keyframes hod-breathe {
+  50% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.75; }
+}
+@keyframes hod-ripple {
+  50% { scale: 1.05; }
+}
+.motion .hod__glow {
+  animation: hod-breathe 7s ease-in-out infinite;
+}
+.motion .hod__rings circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hod-ripple 6s ease-in-out infinite;
+}
+.motion .hod__rings circle:nth-child(2) { animation-delay: -1.5s; }
+.motion .hod__rings circle:nth-child(3) { animation-delay: -3s; }
+.motion .hod__rings circle:nth-child(4) { animation-delay: -4.5s; }
 .hod__rings {
   position: absolute;
   inset: 0;
@@ -452,10 +470,20 @@
   white-space: nowrap;
 }
 .hod__word--back {
-  left: calc(15.4 * var(--u));
+  /* H, O and half the D stand clear of the photo; the rest of the D slips behind her */
+  left: calc(6 * var(--u));
   top: calc(26.5 * var(--u));
   font-size: calc(17.5 * var(--u));
   z-index: 1;
+}
+.hod__ch {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.06em;
+  vertical-align: top;
+}
+.hod__ch > span {
+  display: inline-block;
 }
 .hod__word--front {
   right: calc(7 * var(--u));
@@ -666,7 +694,7 @@
     top: 35svh;
   }
   .hero__desk {
-    width: 64vw;
+    width: 56vw;
     left: -16vw;
     bottom: 3svh;
   }

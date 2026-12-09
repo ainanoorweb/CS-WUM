@@ -11,7 +11,7 @@ export default {
   SHOW_PHONE: false,
 
   // Faculty counter in the HOD section. `plus: true` renders "12+".
-  facultyCount: { plus: false },
+  facultyCount: { plus: true },
 
   // Draft copy had typos; corrected text is used unless this is true.
   USE_DRAFT_WORDING: false,

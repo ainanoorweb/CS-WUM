@@ -30,12 +30,12 @@
     <!-- @include header -->
 
     <main id="main" class="hm">
-      <!-- ================= 1. HERO: the building, the wordmark behind its dome, white fog rising ================= -->
+      <!-- ================= 1. HERO: the building, white fog rising ================= -->
       <section class="hm-hero" data-hero aria-labelledby="hm-title">
         <div class="hm-hero__stage" data-hero-stage>
           <div class="hm-hero__sky" aria-hidden="true"><span class="hm-hero__sun" data-sun></span></div>
           <div class="hm-hero__scene">
-            <h1 class="hm-hero__word" id="hm-title" data-word><span class="visually-hidden">{{instituteName}}, {{universityName}}. </span><span aria-hidden="true" data-word-text></span></h1>
+            <h1 class="visually-hidden" id="hm-title">{{instituteName}}, {{universityName}}</h1>
             <picture class="hm-hero__building" data-building>
               <source type="image/avif" srcset="{{base}}img/home/building-1280.avif 1280w, {{base}}img/home/building-1920.avif 1920w" sizes="max(118vw, 172vh)" />
               <source type="image/webp" srcset="{{base}}img/home/building-1280.webp 1280w, {{base}}img/home/building-1920.webp 1920w" sizes="max(118vw, 172vh)" />

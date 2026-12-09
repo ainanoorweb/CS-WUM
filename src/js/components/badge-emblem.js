@@ -33,13 +33,16 @@ export function createBadge(stage) {
     const calm = 1 - Math.min(1, fly * 3);
     const bob = Math.sin(t * 1.1) * 8 * calm;
     const turn = (Math.sin(t * 0.55) * 7 + (1 - near) * -16) * calm;
-    const scale = (0.82 + near * 0.18) * (1 + flyE * 26);
+    const scale = (0.82 + near * 0.18) * (1 + flyE * 14);
     const c = ease(Math.min(1, fly * 1.6));
+    // only transform + opacity change per frame (no per-frame filters): the zoom stays on the compositor,
+    // so it neither stutters nor flickers; once the white flash covers the frame the emblem is hidden
+    const gone = fly >= 1;
+    emblem.style.visibility = gone ? 'hidden' : '';
     emblem.style.transform = `translate3d(${dx * c}px, ${bob + (1 - near) * 40 + dy * c}px, 0) perspective(1400px) rotateY(${turn}deg) scale(${scale})`;
     const pulse = 0.5 + Math.sin(t * 2.4) * 0.5;
-    emblem.style.filter = `drop-shadow(0 0 ${22 + pulse * 18}px rgb(40 130 255 / ${0.45 + pulse * 0.2})) brightness(${1 + fly * 1.6})`;
-    glow.style.opacity = String(0.55 + pulse * 0.35 + fly * 0.4);
-    glow.style.transform = `translate(-50%, -50%) scale(${1 + pulse * 0.12 + flyE * 30})`;
+    glow.style.opacity = String(Math.min(1, 0.55 + pulse * 0.35 + fly * 0.6));
+    glow.style.transform = `translate(-50%, -50%) scale(${1 + pulse * 0.12 + flyE * 6})`;
     halo.style.opacity = String((0.5 + pulse * 0.25) * calm);
     if (running) raf = requestAnimationFrame(frame);
   }

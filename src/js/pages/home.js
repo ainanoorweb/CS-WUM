@@ -1,6 +1,6 @@
 /**
  * Home — a story in eight scenes.
- *  1 Hero: the main building under a clear sky; the CS & IT wordmark sits behind the dome; on scroll a
+ *  1 Hero: the main building under a clear sky; on scroll a
  *    white fog rises (three parallax layers) until the page is white and the statement appears in it.
  *  2 Messages: Vice-Chancellor and Director, portraits unmasked on scroll, the lead lights up word by word.
  *  3 Programmes: a pinned horizontal track of five cards (PhD marked "coming soon").
@@ -50,7 +50,6 @@ const words = (text) => text.split(/(\s+)/).map((w) => (/^\s+$/.test(w) ? w : `<
 /* =============================================================== render */
 function render() {
   // hero
-  $('[data-word-text]').innerHTML = [...HERO.wordmark].map((c) => `<span class="hm-ch">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
   $('[data-hero-eyebrow]').textContent = HERO.eyebrow;
   $('[data-hero-statement]').innerHTML = `<span class="hm-line"><span>${esc(HERO.lineA)}</span></span><span class="hm-line"><span>${esc(HERO.lineB)} <b>${esc(HERO.accent)}</b></span></span>`;
   $('[data-hero-sub]').textContent = HERO.sub;
@@ -159,25 +158,8 @@ function render() {
 }
 
 /* =============================================================== hero */
-// Keep the whole CS & IT wordmark below the header: on wide, short screens the CSS size would run under it.
-function fitWord() {
-  const word = $('[data-word]');
-  const scene = word.parentElement;
-  const header = $('.site-header');
-  word.style.removeProperty('font-size');
-  const fs = parseFloat(getComputedStyle(word).fontSize);
-  const top = scene.getBoundingClientRect().top + word.offsetTop; // the stage is pinned, so this holds while scrolling too
-  const limit = (header ? header.getBoundingClientRect().bottom : 80) + Math.max(18, innerHeight * 0.035);
-  // the word grows upward from its bottom edge; its box is ~0.86em tall (0.8 line + 0.06 padding)
-  if (top < limit) word.style.fontSize = `${Math.max(fs * 0.45, fs - (limit - top) / 0.86)}px`;
-}
-
 function hero() {
   const stage = $('[data-hero-stage]');
-  const chars = $$('.hm-ch');
-  fitWord();
-  document.fonts?.ready.then(fitWord);
-  addEventListener('resize', fitWord);
   if (reduced) {
     gsap.set('[data-hero-line] > *, .hm-line > span', { autoAlpha: 1, yPercent: 0 });
     return;
@@ -185,15 +167,13 @@ function hero() {
   // intro
   gsap.timeline({ delay: 0.15 })
     .from('[data-building]', { yPercent: 6, scale: 1.06, duration: 2, ease: 'power3.out' }, 0)
-    .from(chars, { yPercent: 105, duration: 1.2, stagger: 0.06, ease: 'power4.out' }, 0.25)
     .from('[data-sun]', { autoAlpha: 0, scale: 0.6, duration: 2 }, 0.2)
     .from('[data-fog]', { yPercent: 14, autoAlpha: 0, duration: 1.8, stagger: 0.12 }, 0.2)
     .from('[data-hero-hint]', { autoAlpha: 0, y: 12, duration: 0.8 }, 1.2);
 
   // scroll: fog rises, the building sinks into it, the statement appears in the white
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
-  tl.to('[data-word]', { yPercent: -26, autoAlpha: 0.0, duration: 0.55 }, 0)
-    .to('[data-building]', { yPercent: 4, scale: 1.1, duration: 1 }, 0)
+  tl.to('[data-building]', { yPercent: 4, scale: 1.1, duration: 1 }, 0)
     .to('[data-sun]', { yPercent: 40, autoAlpha: 0.3, duration: 1 }, 0)
     .to('[data-fog="back"]', { yPercent: -58, duration: 0.8 }, 0)
     .to('[data-fog="mid"]', { yPercent: -82, duration: 0.85 }, 0)
@@ -208,12 +188,11 @@ function hero() {
 
   // a breath of wind: the fog drifts sideways forever
   $$('[data-fog]').forEach((f, i) => gsap.to(f, { backgroundPositionX: i % 2 ? '-=1400' : '+=1400', duration: 60 + i * 25, ease: 'none', repeat: -1 }));
-  // the wordmark tilts subtly with the pointer
+  // the building drifts subtly with the pointer
   if (!matchMedia('(pointer: coarse)').matches) {
-    const qx = gsap.quickTo('[data-word]', 'x', { duration: 1.2 }), qb = gsap.quickTo('[data-building]', 'x', { duration: 1.4 });
+    const qb = gsap.quickTo('[data-building]', 'x', { duration: 1.4 });
     stage.addEventListener('pointermove', (e) => {
       const nx = e.clientX / innerWidth - 0.5;
-      qx(nx * -18);
       qb(nx * 10);
     });
   }

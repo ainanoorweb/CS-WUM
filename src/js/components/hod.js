@@ -24,8 +24,9 @@ export function hodWords(post) {
 export function initHod(section, hod) {
   const reduced = prefersReducedMotion();
   const w = hodWords(hod.post);
-  section.querySelector('[data-hod-back]').textContent = w.back;
-  section.querySelector('[data-hod-front]').innerHTML = `${w.small ? `<span class="hod__word-small">${esc(w.small)}</span>` : ''}<span class="hod__word-big">${esc(w.big)}</span>`;
+  const chars = (t) => [...t].map((c) => `<span class="hod__ch"><span>${esc(c)}</span></span>`).join('');
+  section.querySelector('[data-hod-back]').innerHTML = chars(w.back);
+  section.querySelector('[data-hod-front]').innerHTML = `${w.small ? `<span class="hod__word-small">${chars(w.small)}</span>` : ''}<span class="hod__word-big">${chars(w.big)}</span>`;
   section.style.setProperty('--chars', Math.max(w.big.length, 6));
   placeBadge(section);
   addEventListener('resize', () => placeBadge(section), { passive: true });
@@ -88,6 +89,13 @@ export function initHod(section, hod) {
       badge.style.translate = `0 ${(gsap.getProperty(front, 'yPercent') * front.offsetHeight) / 100}px`;
     },
   });
+  // the giant words rise letter by letter, the photo settles in, the rings ripple out
+  const enter = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top 55%' } });
+  enter
+    .fromTo(section.querySelectorAll('[data-hod-back] .hod__ch > span'), { yPercent: 105 }, { yPercent: 0, duration: 0.9, stagger: 0.09, ease: 'power4.out' }, 0)
+    .fromTo(section.querySelector('[data-hod-cutout] picture'), { scale: 1.08, autoAlpha: 0, transformOrigin: '50% 100%' }, { scale: 1, autoAlpha: 1, duration: 1.2, ease: 'power3.out' }, 0.1)
+    .fromTo(section.querySelectorAll('[data-hod-front] .hod__ch > span'), { yPercent: 105 }, { yPercent: 0, duration: 0.8, stagger: 0.05, ease: 'power4.out' }, 0.35)
+    .fromTo(section.querySelectorAll('.hod__rings circle'), { scale: 0.7, autoAlpha: 0, transformOrigin: '50% 50%' }, { scale: 1, autoAlpha: 1, duration: 1.4, stagger: 0.12, ease: 'power2.out' }, 0);
   gsap.from(section.querySelectorAll('.hod__intro > *'), { y: 40, autoAlpha: 0, stagger: 0.08, scrollTrigger: { trigger: section, start: 'top 55%' } });
   gsap.from(section.querySelectorAll('.hod__meta > *, .hod__stats > *'), { y: 30, autoAlpha: 0, stagger: 0.08, scrollTrigger: { trigger: section, start: 'top 30%' } });
 
@@ -95,8 +103,6 @@ export function initHod(section, hod) {
   const footer = document.querySelector('[data-footer]');
   if (footer) {
     gsap.to(section, {
-      borderBottomLeftRadius: 'clamp(28px, 5vw, 72px)',
-      borderBottomRightRadius: 'clamp(28px, 5vw, 72px)',
       y: -30,
       ease: 'none',
       scrollTrigger: { trigger: footer, start: 'top bottom', end: 'top 50%', scrub: true },

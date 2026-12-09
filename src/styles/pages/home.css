@@ -651,10 +651,11 @@
     width: min(46vw, 78vh);
     /* zoom into the glowing core of the render */
     transform-origin: 58.5% 42%;
-    will-change: transform, filter;
+    will-change: transform;
   }
   .hm-badge__emblem img {
     display: block;
+    filter: drop-shadow(0 0 30px rgb(40 130 255 / 0.55));
     width: 100%;
     height: auto;
   }
@@ -668,7 +669,7 @@
     translate: 0 0;
     transform: translate(-50%, -50%);
     background: radial-gradient(circle, #fff 0 22%, rgb(200 225 255 / 0.85) 38%, rgb(60 140 255 / 0) 70%);
-    mix-blend-mode: screen;
+    will-change: transform, opacity;
     pointer-events: none;
   }
   .hm-badge__copy {
