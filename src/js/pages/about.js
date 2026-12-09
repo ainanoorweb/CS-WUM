@@ -35,10 +35,40 @@ function count(el, delay = 0) {
 /* =========================================================
    HERO
    ========================================================= */
+// The card: a rounded rectangle with the long diagonal cut at the bottom-left (draft + reference).
+const card = $('[data-hero-card]');
+const shape = { reveal: reduced ? 1 : 0, k: 1, r: 26 };
+function roundedPath(pts, r) {
+  // drop duplicate points (the cut collapses while the card grows)
+  const P = pts.filter((p, i) => {
+    const q = pts[(i + pts.length - 1) % pts.length];
+    return Math.hypot(p[0] - q[0], p[1] - q[1]) > 0.5;
+  });
+  const n = P.length;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const v = P[i], a = P[(i + n - 1) % n], b = P[(i + 1) % n];
+    const la = Math.hypot(a[0] - v[0], a[1] - v[1]), lb = Math.hypot(b[0] - v[0], b[1] - v[1]);
+    const rr = Math.min(r, la / 2, lb / 2);
+    const p1 = [v[0] + ((a[0] - v[0]) / la) * rr, v[1] + ((a[1] - v[1]) / la) * rr];
+    const p2 = [v[0] + ((b[0] - v[0]) / lb) * rr, v[1] + ((b[1] - v[1]) / lb) * rr];
+    d += `${i ? 'L' : 'M'}${p1[0].toFixed(1)},${p1[1].toFixed(1)} Q${v[0].toFixed(1)},${v[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)} `;
+  }
+  return d + 'Z';
+}
+function drawCard() {
+  const w = card.offsetWidth, h = card.offsetHeight;
+  if (!w || !h) return;
+  const top = (1 - shape.reveal) * h;
+  const cx = 0.22 * w * shape.k, cy = 0.22 * h * shape.k;
+  const pts = [[0, top], [w, top], [w, h], [cx, h], [0, Math.max(top, h - cy)]];
+  card.style.clipPath = `path('${roundedPath(pts, shape.r)}')`;
+}
+new ResizeObserver(drawCard).observe(card);
+drawCard();
 function heroIntro() {
-  const card = $('[data-hero-card]');
   const tl = gsap.timeline({ delay: 0.15, defaults: { ease: 'expo.out' } });
-  tl.fromTo(card, { '--reveal': 0 }, { '--reveal': 1, duration: 1.3, ease: 'expo.inOut' })
+  tl.to(shape, { reveal: 1, duration: 1.3, ease: 'expo.inOut', onUpdate: drawCard })
     .fromTo('[data-about-word] span', { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.05 }, '-=0.55')
     .fromTo('[data-student-move]', { yPercent: 18, opacity: 0, scale: 0.94, filter: 'blur(10px)' }, { yPercent: 0, opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.6 }, '-=1.0')
     .fromTo('.ab-hero__crest, .ab-hero__since', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.08 }, '-=1.3')
@@ -70,19 +100,23 @@ function heroIdle() {
 /* the card grows to fill the screen and becomes the blue Introduction */
 function heroToIntro() {
   mm.add('(min-width: 761px)', () => {
-    const card = $('[data-hero-card]');
     const tl = gsap.timeline({
       scrollTrigger: { trigger: '[data-ab-hero]', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1 },
       defaults: { ease: 'none' },
     });
-    tl.to(card, { left: 0, top: 0, width: '100%', height: '100%', borderRadius: 0, '--cut': '0px', duration: 1 }, 0)
+    tl.to(card, { left: 0, top: 0, width: '100%', height: '100%', duration: 1, onUpdate: drawCard }, 0)
+      .to(shape, { k: 0, r: 0, duration: 0.9, onUpdate: drawCard }, 0)
       .to('[data-about-word]', { scale: 1.5, yPercent: -40, opacity: 0, duration: 0.8 }, 0)
       .to('[data-student]', { yPercent: 8, scale: 1.18, duration: 1 }, 0)
       .to('[data-student]', { opacity: 0, duration: 0.35 }, 0.6)
       .to('[data-hero-left]', { xPercent: -40, opacity: 0, duration: 0.6 }, 0)
       .to('[data-hero-stats]', { xPercent: 40, opacity: 0, duration: 0.6 }, 0)
       .to('[data-hero-scroll]', { opacity: 0, duration: 0.2 }, 0);
-    return () => gsap.set(card, { clearProps: 'all' });
+    return () => {
+      gsap.set(card, { clearProps: 'left,top,width,height' });
+      Object.assign(shape, { k: 1, r: 26 });
+      drawCard();
+    };
   });
 }
 
@@ -102,13 +136,12 @@ function intro() {
     },
   });
   gsap.from('[data-fact]', {
-    y: 60,
+    y: 50,
     opacity: 0,
-    rotateX: -25,
-    transformPerspective: 800,
-    stagger: { each: 0.08, from: 'start' },
-    duration: 1,
+    stagger: 0.08,
+    duration: 0.9,
     ease: 'expo.out',
+    clearProps: 'transform,opacity',
     scrollTrigger: { trigger: '.ab-facts', start: 'top 85%' },
   });
 }
@@ -303,13 +336,18 @@ function objectives() {
 /* =========================================================
    CORE VALUES — the path draws itself through nine values
    ========================================================= */
-function smoothPath(pts) {
-  // Catmull-Rom → cubic Bézier
+function wavePath(pts, vertical = false) {
+  // every point is a crest or a trough: flat tangent there, so the line never kinks
   let d = `M${pts[0][0]},${pts[0][1]}`;
   for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-    const t = 0.22;
-    d += ` C${p1[0] + (p2[0] - p0[0]) * t},${p1[1] + (p2[1] - p0[1]) * t} ${p2[0] - (p3[0] - p1[0]) * t},${p2[1] - (p3[1] - p1[1]) * t} ${p2[0]},${p2[1]}`;
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+    if (vertical) {
+      const m = (y2 - y1) / 2;
+      d += ` C${x1},${y1 + m} ${x2},${y2 - m} ${x2},${y2}`;
+    } else {
+      const m = (x2 - x1) / 2;
+      d += ` C${x1 + m},${y1} ${x2 - m},${y2} ${x2},${y2}`;
+    }
   }
   return d;
 }
@@ -325,13 +363,13 @@ function values() {
     horizontal = !isMobile();
     if (horizontal) {
       const h = track.offsetHeight;
-      const step = Math.max(320, innerWidth * 0.27);
-      const pad = Math.max(260, innerWidth * 0.2);
+      const step = Math.max(460, innerWidth * 0.4);
+      const pad = Math.max(300, innerWidth * 0.26);
       const w = pad * 2 + step * (items.length - 1);
       track.style.width = `${w}px`;
       items.forEach((el, i) => {
         el.style.setProperty('--x', `${pad + i * step}px`);
-        el.style.setProperty('--y', `${(i % 2 ? 0.74 : 0.3) * h}px`);
+        el.style.setProperty('--y', `${(i % 2 ? 0.8 : 0.2) * h}px`);
       });
     } else {
       track.style.width = '';
@@ -346,17 +384,11 @@ function values() {
       return [r.left - tr.left + r.width / 2, r.top - tr.top + r.height / 2];
     });
     if (horizontal) {
-      pts.unshift([0, pts[0][1] + 120], [pts[0][0] * 0.55, pts[0][1] + 40]);
-      const last = pts[pts.length - 1];
-      pts.push([last[0] + 160, last[1] - 70], [tr.width, last[1] - 20]);
+      const mid = tr.height * 0.62;
+      pts.unshift([0, mid]);
+      pts.push([tr.width, tr.height * 0.5]);
     } else {
-      // a gentle S down the icon column
-      const out = [];
-      pts.forEach((p, i) => {
-        out.push(p);
-        if (pts[i + 1]) out.push([p[0] + (i % 2 ? -14 : 14), (p[1] + pts[i + 1][1]) / 2]);
-      });
-      pts.splice(0, pts.length, ...out);
+      pts.unshift([pts[0][0], 0]);
     }
     svg.setAttribute('viewBox', `0 0 ${tr.width} ${tr.height}`);
     if (!horizontal) {
@@ -365,7 +397,7 @@ function values() {
       svg.style.top = '0';
       svg.style.height = '100%';
     } else svg.removeAttribute('style');
-    const d = smoothPath(pts);
+    const d = wavePath(pts, !horizontal);
     path.setAttribute('d', d);
     bg.setAttribute('d', d);
     L = path.getTotalLength();
@@ -404,6 +436,10 @@ function values() {
     const tween = gsap.to(track, {
       x: () => -dist(),
       ease: 'none',
+      // drawn from the tween itself, so the line keeps pace with the (smoothed) scrub
+      onUpdate() {
+        draw(-gsap.getProperty(track, 'x') + innerWidth * (0.5 + 0.5 * this.progress()));
+      },
       scrollTrigger: {
         trigger: '[data-values-viewport]',
         start: 'center center',
@@ -412,10 +448,9 @@ function values() {
         scrub: 0.6,
         invalidateOnRefresh: true,
         onRefreshInit: layout,
-        onUpdate: (st) => draw(-gsap.getProperty(track, 'x') + innerWidth * (0.45 + 0.55 * st.progress)),
       },
     });
-    draw(innerWidth * 0.45);
+    draw(innerWidth * 0.5);
     return () => gsap.set(track, { clearProps: 'x' });
   });
   mm.add('(max-width: 760px)', () => {

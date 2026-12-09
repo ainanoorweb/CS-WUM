@@ -76,14 +76,14 @@ export default {
   ],
 
   values: [
-    { icon: 'shield', title: 'Faith & Integrity', text: 'Honest in what we teach, learn and build.' },
-    { icon: 'flame', title: 'Hard Work', text: 'Effort every day, in every lab and lecture.' },
-    { icon: 'heart', title: 'Mutual Respect', text: 'Every voice in the room matters.' },
-    { icon: 'scale', title: 'Justice & Fair Play', text: 'Equal chances and fair judgement for all.' },
-    { icon: 'people', title: 'Common Good', text: 'Service to the community beyond campus.' },
-    { icon: 'spectrum', title: 'Diversity', text: 'Different minds make better solutions.' },
-    { icon: 'link', title: 'Collaboration', text: 'Ideas grow when we build them together.' },
-    { icon: 'briefcase', title: 'Professionalism', text: 'Dedication to doing the work right.' },
-    { icon: 'star', title: 'Leadership & Excellence', text: 'Leading by example, aiming higher.' },
+    { icon: 'shield', title: 'Faith & Integrity', text: 'Honest in what we teach, learn and build, and true to our word in every task.' },
+    { icon: 'flame', title: 'Hard Work', text: 'Steady effort every day, in every lab, lecture and late-night project.' },
+    { icon: 'heart', title: 'Mutual Respect', text: 'Every voice in the room matters, whoever it belongs to.' },
+    { icon: 'scale', title: 'Justice & Fair Play', text: 'Equal chances, clear rules and fair judgement for every student.' },
+    { icon: 'people', title: 'Common Good', text: 'Using what we learn to serve our community, on campus and beyond.' },
+    { icon: 'spectrum', title: 'Diversity', text: 'Different backgrounds and different minds make better solutions.' },
+    { icon: 'link', title: 'Collaboration', text: 'Ideas grow faster when we build them together, as one team.' },
+    { icon: 'briefcase', title: 'Professionalism', text: 'Dedication, discipline and care in doing the work right.' },
+    { icon: 'star', title: 'Leadership & Excellence', text: 'Leading by example and always aiming one step higher.' },
   ],
 };

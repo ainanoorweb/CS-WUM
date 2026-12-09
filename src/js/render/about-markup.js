@@ -100,7 +100,7 @@ export function aboutParts(base) {
 
   parts.values = about.values
     .map(
-      (v, i) => `<li class="ab-value${i % 2 ? ' ab-value--low' : ''}" data-value style="--i:${i}"><span class="ab-value__num" aria-hidden="true">${i + 1}</span><span class="ab-value__icon">${icon(v.icon)}</span><div class="ab-value__body"><h3 class="ab-value__title">${esc(v.title)}</h3><p class="ab-value__text">${esc(v.text)}</p></div></li>`,
+      (v, i) => `<li class="ab-value${i % 2 ? ' ab-value--low' : ''}" data-value style="--i:${i}"><span class="ab-value__icon">${icon(v.icon)}</span><div class="ab-value__body"><div class="ab-value__head"><h3 class="ab-value__title">${esc(v.title)}</h3><span class="ab-value__num" aria-hidden="true">${i + 1}</span></div><p class="ab-value__text">${esc(v.text)}</p></div></li>`,
     )
     .join('');
   parts.valuesCount = String(about.values.length);
