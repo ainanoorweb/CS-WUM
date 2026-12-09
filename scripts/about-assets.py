@@ -50,7 +50,35 @@ logo = logo.crop(logo.getchannel("A").getbbox())
 logo.save(OUT / "wum-logo.png", optimize=True)
 print("  wum-logo.png", logo.size)
 
-# 3 · Matital campus building cut out of its sky (made by scripts/home-cutout.py)
+# 3 · Katchery campus: lift the blue sky out (flood fill from the top edge), soft edge
+kat = SRC / "katchery-campus.webp"
+if kat.exists():
+    from PIL import ImageFilter
+    im = Image.open(kat).convert("RGB")
+    w, h = im.size
+    src = im.load()
+    def sky(c):
+        r, g, b = c
+        return b > 170 and b - r > 70 and b >= g
+    mask = Image.new("L", (w, h), 255)
+    m = mask.load()
+    seen = set()
+    q = deque([(x, 0) for x in range(w)] + [(0, y) for y in range(h // 2)] + [(w - 1, y) for y in range(h // 2)])
+    while q:
+        x, y = q.popleft()
+        if (x, y) in seen or not (0 <= x < w and 0 <= y < h):
+            continue
+        seen.add((x, y))
+        if not sky(src[x, y]):
+            continue
+        m[x, y] = 0
+        q.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+    mask = mask.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
+    out = im.convert("RGBA")
+    out.putalpha(mask)
+    save_set(out, "katchery", [1200], q=80)
+
+# 3b · Matital campus building cut out of its sky (made by scripts/home-cutout.py)
 cut = ROOT / "source/Home/generated/building-cutout.png"
 if cut.exists():
     save_set(Image.open(cut).convert("RGBA"), "matital", [1280, 1920], q=80)

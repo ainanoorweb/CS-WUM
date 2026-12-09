@@ -44,6 +44,7 @@ export default {
       note: 'The newer campus',
       text: 'Home of the domed academic blocks.',
       img: 'matital', // public/img/about/matital-{1280,1920}.{avif,webp}, sky already removed
+      widths: [1280, 1920],
       sky: 'day',
     },
     {
@@ -52,7 +53,8 @@ export default {
       short: 'Katchery',
       note: 'Where it all began',
       text: 'On LMQ Road, the university’s first home.',
-      img: '',
+      img: 'katchery', // public/img/about/katchery-1200.{avif,webp}, sky removed by npm run about-assets
+      widths: [1200],
       sky: 'gold',
     },
   ],

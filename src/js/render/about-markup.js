@@ -74,7 +74,7 @@ export function aboutParts(base) {
   parts.campusScenes = about.campuses
     .map((c, i) => {
       const img = c.img
-        ? picture(base, c.img, [1280, 1920], '100vw', `${c.name}, The Women University Multan`, 'ab-campus__building-pic', 'lazy')
+        ? picture(base, c.img, c.widths || [1280, 1920], '100vw', `${c.name}, The Women University Multan`, 'ab-campus__building-pic', 'lazy')
         : `<div class="ab-campus__soon"><img src="${base}img/about/wum-logo.png" alt="" width="120" height="120" loading="lazy"><p>${esc(c.name)} photo coming soon</p></div>`;
       return `<div class="ab-campus__scene ab-campus__scene--${c.sky}${i === 0 ? ' is-active' : ''}" data-campus-scene="${c.id}" data-name="${esc(c.name)}" data-text="${esc(c.text)}"${i ? ' aria-hidden="true"' : ''}><div class="ab-campus__sky"></div><div class="ab-campus__building">${img}</div></div>`;
     })

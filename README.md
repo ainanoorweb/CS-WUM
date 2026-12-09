@@ -164,9 +164,8 @@ opens), Mission, Objectives and the Core values path.
   the HTML at build time by `src/js/render/about-markup.js` (`<!-- @about-... -->` markers).
 - Images: `npm run about-assets` makes `public/img/about/` from `source/About/` (student cut-out, WUM logo)
   and the Matital building cut-out from the Home page.
-- Katchery Campus has no building photo yet. Add one: put the file in `source/About/`, make
-  `public/img/about/katchery-1280/1920.(avif|webp)` the same way, and set `img: 'katchery'` for it in
-  `src/data/about.js`.
+- Campus photos: `source/About/katchery-campus.webp` (sky removed by the same script) and the Matital
+  cut-out. Each campus in `src/data/about.js` names its image and widths.
 
 ## Contact (`/contact/`) and FAQ (`/faq/`)
 
