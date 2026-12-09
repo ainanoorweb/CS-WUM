@@ -70,9 +70,8 @@ export function cvControl(m, { base = '/', className = '' } = {}) {
 export function folderCard(m, { base = '/' } = {}) {
   const featured = m.isHod;
   const href = `#/faculty/${m.slug}`;
-  const stars = featured
-    ? `<span class="folder__badge">Head of Department</span>`
-    : `<span class="folder__stars" aria-hidden="true">${ICON.star.repeat(5)}</span>`;
+  // the stars are part of the folder artwork (folder-back.webp); the Director card uses the plain back + a label
+  const stars = featured ? `<span class="folder__badge">Director</span>` : '';
   return `
 <li class="folder-grid__item">
   <article class="folder${featured ? ' folder--featured' : ''}" data-slug="${m.slug}" aria-labelledby="fn-${m.slug}">

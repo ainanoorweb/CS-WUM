@@ -143,7 +143,9 @@ function motionMode() {
       people.style.transform = people.style.clipPath = people.style.opacity = '';
       return;
     }
-    if (progress < 0.5) {
+    // only once the laptop has turned square to the camera: before that the flat section
+    // would show around the tilted device
+    if (progress < 0.99) {
       people.style.opacity = '0';
       return;
     }
@@ -206,8 +208,8 @@ function motionMode() {
       const p = tl.time() / 2;
       syncPortal(tl.time());
       const dark = tl.time() < 0.55;
-      if (dark !== dive.hasAttribute('data-header-dark')) {
-        dive.toggleAttribute('data-header-dark', dark);
+      if (dark !== dive.hasAttribute('data-header-blend')) {
+        dive.toggleAttribute('data-header-blend', dark);
         header.refreshTheme?.();
       }
       if (!tagSwung && tl.time() > 1.3) {

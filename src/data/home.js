@@ -43,7 +43,7 @@ export const MESSAGES = [
     id: 'hod',
     kicker: 'Message from the Director',
     name: 'Dr. Khadija Kanwal',
-    role: 'Director, Institute of Computer Science & IT',
+    role: 'Director, Institute of CS & IT',
     photo: {
       avif: `${BASE}img/hero/hod-cutout@640.avif 640w, ${BASE}img/hero/hod-cutout@1024.avif 1024w`,
       webp: `${BASE}img/hero/hod-cutout@640.webp 640w, ${BASE}img/hero/hod-cutout@1024.webp 1024w`,

@@ -7,8 +7,12 @@ import { esc } from '../render/markup.js';
 import { whileVisible } from '../core/utils.js';
 import { prefersReducedMotion, isMobile } from '../core/motion.js';
 
-/** "Director/HOD/Assistant Professor" → back "HOD", front "Assistant" + "Professor". */
+/**
+ * "Director, Institute of CS & IT" → back "HOD", front "Director".
+ * (older "Director/HOD/Assistant Professor" style → back "HOD", front "Assistant" + "Professor")
+ */
 export function hodWords(post) {
+  if (!post.includes('/')) return { back: 'HOD', small: '', big: post.split(',')[0].trim() };
   const segs = post.split('/').map((s) => s.trim()).filter(Boolean);
   const back = segs.find((s) => /^hod$/i.test(s)) ? 'HOD' : segs[0] || 'HOD';
   const rank = segs.filter((s) => !/^hod$/i.test(s)).pop() || '';

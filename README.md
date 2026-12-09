@@ -87,6 +87,10 @@ docs/                       ANALYSIS, MOTION-MAP, DESIGN-TOKENS, ADDING-A-PAGE
 
    The data step prints one line per member (publications, honours, photo, CV). Check it.
 4. If a PDF export glued words together, fix the text in `scripts/faculty.overrides.json`, never in `faculty.json`.
+   Details taken from a member's CV (full education with notes, experience with key work, roles, courses,
+   research interests, theses, projects, events, certifications, skills, languages, citation metrics and
+   profile links) go in `scripts/faculty.cv.json`, keyed by slug. `npm run data` merges it last.
+   Members with a photo are listed first, then those without one.
 5. Rebuild:
 
    ```bash

@@ -8,6 +8,7 @@
     "preview": "vite preview",
     "assets": "node scripts/prepare-assets.mjs",
     "data": "python3 scripts/build-faculty-data.py",
+    "folder-slices": "python3 scripts/folder-slices.py",
     "setup": "npm run assets && npm run data && npm run events && npm run achievements && npm run home",
     "events": "node scripts/prepare-events.mjs",
     "achievements": "node scripts/prepare-achievements.mjs",

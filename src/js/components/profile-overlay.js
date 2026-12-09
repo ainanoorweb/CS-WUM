@@ -31,8 +31,10 @@ function linkify(text) {
   return s;
 }
 
-function section(id, title, body) {
-  return body ? `<section class="psec reveal" id="p-${id}" aria-labelledby="p-${id}-h" data-psec><h3 class="psec__title" id="p-${id}-h">${title}</h3>${body}</section>` : '';
+function section(id, title, body, count) {
+  return body
+    ? `<section class="psec reveal" id="p-${id}" aria-labelledby="p-${id}-h" data-psec><h3 class="psec__title" id="p-${id}-h">${title}${count > 1 ? `<sup class="psec__count">${count}</sup>` : ''}</h3>${body}</section>`
+    : '';
 }
 
 function render(m) {
@@ -42,37 +44,60 @@ function render(m) {
     : `<span class="monogram" aria-hidden="true"><span class="monogram__letters">${esc(initials(m.name))}</span></span>`;
   const lowResBg = lowRes ? ` style="--lowres-bg:url('${withBase(BASE, m.photo.full)}${m.photo.fullWidths.length > 1 ? '@' + m.photo.fullWidths[0] : ''}.jpg')"` : '';
 
+  const list = (k) => m[k] || [];
   const academic = m.academic.length
     ? `<ol class="timeline" role="list">${m.academic
         .map(
           (a) => `<li class="timeline__item">${a.year ? `<span class="timeline__year">${esc(a.year)}</span>` : ''}
-            <p class="timeline__title">${esc(a.degree)}${a.level ? ` <span class="timeline__meta">· ${esc(a.level)}</span>` : ''}</p>
-            ${a.institution ? `<p class="timeline__meta">${esc(a.institution)}</p>` : ''}</li>`,
+            <p class="timeline__title">${esc(a.degree)}${a.level ? ` <span class="timeline__level">${esc(a.level)}</span>` : ''}</p>
+            ${a.institution ? `<p class="timeline__meta">${esc(a.institution)}</p>` : ''}
+            ${a.note ? `<p class="timeline__note">${esc(a.note)}</p>` : ''}</li>`,
         )
         .join('')}</ol>`
     : '';
   const experience = m.experience.length
     ? `<ul class="xp-grid" role="list">${m.experience
-        .map(
-          (x) => `<li class="xp">${x.role ? `<p class="xp__role">${esc(x.role)}</p>` : ''}<p class="${x.role ? 'xp__org' : 'xp__role'}">${esc(x.org)}</p>${x.duration ? `<span class="xp__dur">${esc(x.duration)}</span>` : ''}</li>`,
-        )
+        .map((x) => {
+          const head = `${x.role ? `<p class="xp__role">${esc(x.role)}</p>` : ''}<p class="${x.role ? 'xp__org' : 'xp__role'}">${esc(x.org)}</p>${x.duration ? `<span class="xp__dur">${esc(x.duration)}</span>` : ''}`;
+          const notes = x.notes?.length
+            ? `<details class="xp__more"><summary>Key work <span aria-hidden="true">+</span></summary><ul role="list">${x.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>`
+            : '';
+          return `<li class="xp${notes ? ' xp--notes' : ''}">${head}${notes}</li>`;
+        })
         .join('')}</ul>`
     : '';
-  const research = m.research.length
-    ? `<ul class="research" role="list">${m.research.map((r) => `<li>${esc(r.text)}${r.duration ? ` <span class="xp__dur">${esc(r.duration)}</span>` : ''}</li>`).join('')}</ul>`
+  const dated = (items, cls = 'rows') =>
+    items.length
+      ? `<ul class="${cls}" role="list">${items.map((r) => `<li>${linkify(r.text)}${r.dates || r.duration ? ` <span class="xp__dur">${esc(r.dates || r.duration)}</span>` : ''}</li>`).join('')}</ul>`
+      : '';
+  const chips = (items, mod = '') => (items.length ? `<ul class="tags${mod}" role="list">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
+  const sub = (title, body) => (body ? `<div class="psub"><h4 class="psub__title">${title}</h4>${body}</div>` : '');
+
+  const theses = list('theses').length
+    ? `<ul class="theses" role="list">${list('theses')
+        .map((t) => `<li class="thesis"><span class="thesis__level">${esc(t.level)}</span><p class="thesis__title">${esc(t.title)}</p>${t.note ? `<p class="thesis__note">${esc(t.note)}</p>` : ''}</li>`)
+        .join('')}</ul>`
     : '';
-  const collapsible = m.publications.length > 6;
-  const pubs = m.publications.length
-    ? `<ol class="pubs${collapsible ? ' pubs--collapsed' : ''}" data-pubs>${m.publications
-        .map((p) => {
-          const extra = [p.url && !p.text.includes(p.url) ? p.url : '', p.doi && !p.text.includes(p.doi) && !(p.url || '').includes(p.doi) ? p.doi : '']
-            .filter(Boolean)
-            .map((l) => ` ${linkify(l)}`)
-            .join('');
-          const more = (p.links || []).slice(1).map((l) => ` · ${linkify(l)}`).join('');
-          return `<li class="pub">${p.group ? `<span class="pub__group">${esc(p.group)}</span><br>` : ''}${linkify(p.text)}${extra}${more}</li>`;
+
+  const pubCount = m.publications.length;
+  const pubItem = (p) => {
+    const extra = [p.url && !p.text.includes(p.url) ? p.url : '', p.doi && !p.text.includes(p.doi) && !(p.url || '').includes(p.doi) ? p.doi : '']
+      .filter(Boolean)
+      .map((l) => ` ${linkify(l)}`)
+      .join('');
+    const more = (p.links || []).slice(1).map((l) => ` · ${linkify(l)}`).join('');
+    return `<li class="pub">${linkify(p.text)}${extra}${more}</li>`;
+  };
+  const groups = [...new Set(m.publications.map((p) => p.group || ''))];
+  const collapsible = pubCount > 6;
+  const pubs = pubCount
+    ? `${pubCount > 4 ? `<label class="pubs__search"><span class="sr-only">Search publications</span><input type="search" placeholder="Search ${pubCount} publications by title, venue or year" data-pubs-search autocomplete="off"></label><p class="pubs__empty" data-pubs-empty hidden>No publication matches that search.</p>` : ''}
+      <div class="pubs-wrap${collapsible ? ' pubs--collapsed' : ''}" data-pubs>${groups
+        .map((g) => {
+          const items = m.publications.filter((p) => (p.group || '') === g);
+          return `${g ? `<h4 class="psub__title pubs__group">${esc(g)} <span class="count">${items.length}</span></h4>` : ''}<ol class="pubs" role="list">${items.map(pubItem).join('')}</ol>`;
         })
-        .join('')}</ol>${collapsible ? `<button class="pill pill--ink pubs__more" type="button" aria-expanded="false" data-pubs-toggle>Show all ${m.publications.length}</button>` : ''}${
+        .join('')}</div>${collapsible ? `<button class="pill pill--ink pubs__more" type="button" aria-expanded="false" data-pubs-toggle>Show all ${pubCount}</button>` : ''}${
         m.publicationsNote ? `<p class="pubs__note">${esc(m.publicationsNote)}</p>` : ''
       }`
     : '';
@@ -81,16 +106,36 @@ function render(m) {
         .map((h) => `<li class="badge"><span class="badge__icon">${SVG.award}</span><p>${esc(h.text)}${h.dates ? `<span class="badge__date">${esc(h.dates)}</span>` : ''}</p></li>`)
         .join('')}</ul>`
     : '';
+  const certs = list('certifications').length
+    ? `${m.certificationsNote ? `<p class="psub__note">${esc(m.certificationsNote)}</p>` : ''}${
+        list('certifications').length > 8
+          ? `${chips(list('certifications').slice(0, 8), ' tags--cert')}<details class="more-chips"><summary>Show ${list('certifications').length - 8} more</summary>${chips(list('certifications').slice(8), ' tags--cert')}</details>`
+          : chips(list('certifications'), ' tags--cert')
+      }`
+    : '';
 
+  const n = (k) => list(k).length;
   const blocks = [
-    ['summary', 'Summary', m.summary ? `<p class="psec__lead">${esc(m.summary)}</p>` : ''],
-    ['academic', 'Academic Background', academic],
-    ['experience', 'Experience', experience],
-    ['research', 'Research', research],
-    ['publications', 'Publications', pubs],
-    ['honours', 'Honours &amp; Awards', honours],
+    ['summary', 'Summary', m.summary ? `<p class="psec__lead">${esc(m.summary)}</p>` : '', 0],
+    ['academic', 'Education', academic, m.academic.length],
+    ['experience', 'Experience', experience, m.experience.length],
+    ['roles', 'Roles', dated(list('roles')), n('roles')],
+    ['research', 'Research', sub('Research interests', chips(list('interests'), ' tags--blue')) + sub('Theses', theses) + sub('Research work', dated(m.research.map((r) => ({ text: r.text, dates: r.duration })))), n('interests') + n('theses') + m.research.length],
+    ['teaching', 'Teaching', chips(list('courses')), n('courses')],
+    ['projects', 'Projects', dated(list('projects')), n('projects')],
+    ['publications', 'Publications', pubs, pubCount],
+    ['events', 'Events', dated(list('events'), 'rows rows--events'), n('events')],
+    ['honours', 'Honours', honours, m.honours.length],
+    ['certifications', 'Certifications', certs, n('certifications')],
+    ['skills', 'Skills', sub('Technical skills', chips(list('skills'))) + sub('Languages', chips(list('languages'), ' tags--lang')), n('skills')],
   ].filter(([, , b]) => b);
 
+  const metrics = list('metrics').length
+    ? `<dl class="profile__metrics">${list('metrics').map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('')}</dl>`
+    : '';
+  const links = list('links').length
+    ? `<div class="profile__links">${list('links').map((l) => `<a class="chip chip--link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<span aria-hidden="true">↗</span></a>`).join('')}</div>`
+    : '';
   const phone = site.SHOW_PHONE && m.phone;
   return `
   <div class="profile__progress" data-progress></div>
@@ -109,6 +154,7 @@ function render(m) {
         ${m.email ? `<a class="chip" href="mailto:${esc(m.email)}">${SVG.mail}<span>${esc(m.email)}</span></a>` : ''}
         ${phone ? `<a class="chip" href="tel:${esc(m.phone.replace(/[^\d+]/g, ''))}">${SVG.phone}<span>${esc(m.phone)}</span></a>` : ''}
       </div>
+      ${metrics}${links}
       <div class="profile__actions">
         ${
           m.cv
@@ -119,10 +165,10 @@ function render(m) {
       </div>
     </aside>
     <div class="profile__main">
-      <p class="profile__kicker">${m.isHod ? 'Head of Department' : 'Faculty profile'} · ${esc(site.shortName)}</p>
+      <p class="profile__kicker">${m.isHod ? 'Director' : 'Faculty profile'} · ${esc(site.shortName)}</p>
       <p class="profile__headline" aria-hidden="true">${esc(m.name)}</p>
-      ${blocks.length > 1 ? `<nav class="profile__nav" aria-label="Profile sections">${blocks.map(([id, t]) => `<a href="#p-${id}" data-spy="${id}">${t}</a>`).join('')}</nav>` : ''}
-      ${blocks.map(([id, t, b]) => section(id, t, b)).join('')}
+      ${blocks.length > 1 ? `<nav class="profile__nav" aria-label="Profile sections">${blocks.map(([id, t, , c]) => `<a href="#p-${id}" data-spy="${id}">${t}${c ? ` <span class="count">${c}</span>` : ''}</a>`).join('')}</nav>` : ''}
+      ${blocks.map(([id, t, b, c]) => section(id, t, b, c)).join('')}
     </div>
   </div>`;
 }
@@ -217,8 +263,29 @@ export function initProfileOverlay(faculty) {
     toggle?.addEventListener('click', () => {
       const list = sheet.querySelector('[data-pubs]');
       const collapsed = list.classList.toggle('pubs--collapsed');
+      if (collapsed) sheet.querySelector('#p-publications')?.scrollIntoView({ block: 'start' });
       toggle.setAttribute('aria-expanded', String(!collapsed));
       toggle.textContent = collapsed ? `Show all ${m.publications.length}` : 'Show fewer';
+    });
+    const search = sheet.querySelector('[data-pubs-search]');
+    search?.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      const wrap = sheet.querySelector('[data-pubs]');
+      wrap.classList.toggle('is-searching', !!q);
+      let hits = 0;
+      wrap.querySelectorAll('.pub').forEach((li) => {
+        const ok = !q || li.textContent.toLowerCase().includes(q);
+        li.hidden = !ok;
+        hits += ok;
+      });
+      wrap.querySelectorAll('.pubs').forEach((ol) => {
+        const h = ol.previousElementSibling;
+        const any = [...ol.children].some((li) => !li.hidden);
+        ol.hidden = !any;
+        if (h?.matches('.pubs__group')) h.hidden = !any;
+      });
+      sheet.querySelector('[data-pubs-empty]').hidden = hits > 0;
+      if (toggle) toggle.hidden = !!q;
     });
     sheet.querySelector('[data-share]')?.addEventListener('click', async () => {
       const url = `${location.origin}${location.pathname}#/faculty/${m.slug}`;
@@ -237,7 +304,8 @@ export function initProfileOverlay(faculty) {
       a.addEventListener('click', (e) => {
         e.preventDefault();
         const t = sheet.querySelector(a.getAttribute('href'));
-        sheet.scrollTo({ top: t.offsetTop - 10, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        const nav = sheet.querySelector('.profile__nav');
+        sheet.scrollTo({ top: t.offsetTop - (nav?.offsetHeight || 0) - 6, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       }),
     );
     // reveal + scroll-spy + progress
@@ -249,6 +317,8 @@ export function initProfileOverlay(faculty) {
             e.target.classList.add('is-in');
             const id = e.target.id.replace('p-', '');
             chips.forEach((a, k) => a.classList.toggle('is-active', k === id));
+            const act = chips.get(id), nav = act?.parentElement;
+            if (act && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: act.offsetLeft - 16, behavior: 'smooth' });
           }
         }),
       { root: sheet, rootMargin: '-20% 0px -55% 0px' },

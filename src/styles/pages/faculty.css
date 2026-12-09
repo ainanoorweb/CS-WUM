@@ -114,9 +114,12 @@
 }
 
 .hero__desk {
-  left: calc(-1 * var(--su));
+  /* on wide screens the stage is narrower than the viewport: the desk still starts at the
+     viewport's left edge (as in the draft) and grows to meet her, so no empty band opens up */
+  --edge: max(0px, (100vw - 100 * var(--su)) / 2);
+  left: calc(-1 * var(--su) - var(--edge));
   bottom: calc(-1.4 * var(--su));
-  width: calc(38 * var(--su));
+  width: calc(38 * var(--su) + var(--edge));
 }
 .hero__desk img {
   width: 100%;
@@ -563,9 +566,10 @@
   font-variant-numeric: tabular-nums;
 }
 .hod__count-label {
-  font-family: var(--f-display);
-  font-size: clamp(1rem, 1.2vw, 1.25rem);
-  letter-spacing: 0.02em;
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -744,3 +748,10 @@
 }
 
 } /* @layer pages */
+
+/* the header band is see-through over the hero: the lanyard starts below it, as if hung
+   from the band, so it never runs behind the white nav labels */
+.motion .hero,
+.reduced .hero {
+  clip-path: inset(var(--header-h) -100vw -100vh -100vw);
+}

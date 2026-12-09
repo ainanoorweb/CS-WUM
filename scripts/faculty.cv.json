@@ -1,0 +1,512 @@
+{
+  "_readme": "Details taken from each member's own CV (source/Faculty/<Member>/*.pdf), merged over the Data PDF by build-faculty-data.py. Keys: 'academic' / 'experience' / 'publications' replace the Data PDF list (the CV list is the complete one); 'publicationsAppend' / 'honoursAdd' add to it; 'set' overwrites single fields. New lists: roles, courses, interests, theses, projects, events, certifications, skills, languages, metrics, links. Personal data (addresses, CNIC, dates of birth, phone numbers, referees) is deliberately left out.",
+
+  "khadija-kanwal": {
+    "set": { "post": "Director, Institute of CS & IT", "qualification": "Ph.D. Computer Science" },
+    "academic": [
+      { "degree": "Ph.D. Computer Science", "level": "Doctorate", "institution": "University of Science and Technology of China, Hefei, China", "year": "2022", "note": "CGPA 3.56 / 4.0 · Overall 2nd position" },
+      { "degree": "MS Computer Science", "level": "Masters", "institution": "Bahauddin Zakariya University, Multan", "year": "2012", "note": "CGPA 3.60 / 4.0 · Overall 3rd position" },
+      { "degree": "MCS", "level": "Masters", "institution": "Bahauddin Zakariya University, Multan", "year": "2005", "note": "CGPA 3.48 / 4.0" },
+      { "degree": "B.Sc. (Math A, Math B, Statistics)", "level": "Graduation", "institution": "Govt. Degree College, Kutchery Road, Multan", "year": "2002", "note": "629 / 800 · 1st Division" },
+      { "degree": "F.Sc. (Maths, Statistics, Economics)", "level": "Intermediate", "institution": "Govt. Inter College Chungi #14, Multan", "year": "2000", "note": "Overall 2nd position" },
+      { "degree": "Matric (Arts)", "level": "Secondary", "institution": "Govt. Girls High School, Haram Gate, Multan", "year": "1998", "note": "1st Division" }
+    ],
+    "experience": [
+      { "org": "Institute of Computer Science & IT, The Women University Multan", "role": "Director", "duration": "June 2015 – Present", "notes": ["BSCS and BSIT secured NCEAC (HEC) accreditation twice, in 2015 and 2023, under her leadership."] },
+      { "org": "Institute of Computer Science & IT, The Women University Multan", "role": "Assistant Professor, Computer Science (Permanent)", "duration": "June 2015 – Present", "notes": ["Teaching undergraduate, graduate and M.Phil. courses."] },
+      { "org": "Institute of Computer Science & IT, The Women University Multan", "role": "Lecturer, Computer Science (Contract)", "duration": "Nov 2013 – June 2015" },
+      { "org": "Institute of Computing, Computer Science Department, Bahauddin Zakariya University, Multan", "role": "Visiting Lecturer, Computer Science", "duration": "June 2006 – Dec 2013" },
+      { "org": "Institute of Computing, Information Technology Department, Bahauddin Zakariya University, Multan", "role": "Visiting Lecturer, Computer Science", "duration": "June 2006 – Dec 2013" },
+      { "org": "Institute of Computing, Telecommunication System Department, Bahauddin Zakariya University, Multan", "role": "Visiting Lecturer, Computer Science", "duration": "Jan 2007 – Dec 2013" },
+      { "org": "Center for Advanced Studies in Pure and Applied Mathematics, Bahauddin Zakariya University, Multan", "role": "Visiting Lecturer, Computer Science", "duration": "June 2007 – Dec 2012" }
+    ],
+    "roles": [
+      { "text": "Approved PhD Supervisor", "dates": "since July 2025" },
+      { "text": "Member, Board of Advanced Studies and Research (BASR), The Women University Multan", "dates": "since Sep 2024" },
+      { "text": "Chairperson, Daycare Centers, The Women University Multan", "dates": "since Aug 2024" },
+      { "text": "Focal Person, Google Certification, The Women University Multan", "dates": "since 2024" },
+      { "text": "Focal Person, Multi Purpose Center (MPC), The Women University Multan", "dates": "since Apr 2026" },
+      { "text": "Focal Person, Roshan Punjab Dashboard, The Women University Multan", "dates": "since May 2026" },
+      { "text": "Focal Person, HEC live sessions, The Women University Multan", "dates": "since June 2026" },
+      { "text": "Focal Person, Microsoft Office online certification examinations", "dates": "" }
+    ],
+    "theses": [
+      { "level": "Ph.D.", "title": "Research on Large-scale Complex Image Retrieval Algorithms Based on CNNs" },
+      { "level": "MS (CS)", "title": "A Systematic Review of Automated Software Fault Tolerance Techniques" }
+    ],
+    "honoursAdd": [
+      { "text": "First Position, South Punjab Artificial Intelligence Advancement Exhibition and Seminar (HED), project \"Soil Fertility Monitor & Crops Care Guide\"", "dates": "7 Nov 2024" },
+      { "text": "First Position, TechXpo 2026 (The Women University Multan), project \"PixelGuard: Forensic Analysis of Image Tampering and DeepFake Content\"", "dates": "2026" },
+      { "text": "Third Position, TechXpo 2026 (MUST), project \"A Multi Lingual Multimodal Cardiac Diagnostic System\"", "dates": "2026" },
+      { "text": "Supervised student projects that won prizes at PHEC National Project Expo competitions", "dates": "" },
+      { "text": "Overall 2nd position in Ph.D. (CS)", "dates": "" },
+      { "text": "Overall 3rd position in MS (CS)", "dates": "" },
+      { "text": "Overall 2nd position, Govt. Inter College Chungi #14, Multan", "dates": "" }
+    ],
+    "interests": ["Computer Vision", "Object Recognition", "Text Recognition", "Feature Extraction", "Machine Learning", "Deep Learning", "Medical Image Processing", "Image Processing & Pattern Recognition", "CBIR"],
+    "courses": ["HCI", "Artificial Intelligence", "Machine Learning", "Discrete Mathematics", "Data Structures & Algorithms", "Compilers", "Database Systems", "Distributed Database Systems", "MATLAB", "Python", "Multimedia Systems & Design", "Numerical Computing", "Computer Organization & Assembly", "Computer Architecture", "Mathematica", "Maple", "Software Engineering", "Operating Systems", "Web Programming", "C++", "Java", "Visual Basic", "Visual C++", "Computer Networks", "Network Security"],
+    "events": [
+      { "text": "Participated, Gender-Responsive AI Training by UN Women, Nishat Hotel, Lahore", "dates": "16 July 2026" },
+      { "text": "Focal Person and organizer, TechXPO-2026: projects/products of universities from South Punjab", "dates": "9 June 2026" },
+      { "text": "Organized workshop \"Dive Deep into the Odoo Source Code and Use Python, XML, and PostgreSQL to Create Your Own Odoo Apps\" with a UAE Odoo software house", "dates": "4 June 2026" },
+      { "text": "Attended webinar \"IEEE Learning & Research for Pakistan Students and Researchers: An Overview of the IEEE Xplore Digital Library\"", "dates": "15 Apr 2026" },
+      { "text": "Patron and Focal Person, 2nd International Conference on Artificial Intelligence, Computing and Data Science (AICDS), The Women University Multan", "dates": "25–26 Nov 2025" },
+      { "text": "Organized seminar \"Digital Literacy for Women Empowerment\" with Circle Women Association", "dates": "18 Nov 2025" },
+      { "text": "Focal Person and organizer, TechXPO-2025", "dates": "1 July 2025" },
+      { "text": "Organized International Sci-Arts Conference with Evolution (Pvt.) Ltd., The Women University Multan", "dates": "17–18 Feb 2025" },
+      { "text": "Co-chaired a technical session, ICFSVC International Conference, Institute of Computing, MNS University, Multan", "dates": "10 Dec 2024" },
+      { "text": "Organized TechXPO-2024", "dates": "11 July 2024" },
+      { "text": "Patron and Focal Person, 1st International Conference on Emerging Trends and Challenges in Artificial Intelligence, The Women University Multan", "dates": "9–10 Jan 2024" },
+      { "text": "Attended International Conference on Linguistics and Multidisciplinary Research, Department of English, The Women University Multan", "dates": "4–5 Dec 2023" },
+      { "text": "Attended International Conference on Artificial Intelligence: Emerging Trends and Technologies, MNS University of Agriculture, Multan", "dates": "29–30 Nov 2023" },
+      { "text": "Attended Venture Spark, MNS University of Agriculture, Multan", "dates": "29–30 Nov 2023" },
+      { "text": "Attended 3rd International Seerah Conference, \"Importance of Decent Work and Economic Growth in Sustainable Development of the Country in the Light of Seerat-un-Nabi\"", "dates": "14–15 Nov 2023" },
+      { "text": "Attended training workshop \"Intellectual Property Rights and Patent Writing\"", "dates": "2 Oct 2023" },
+      { "text": "Attended 2nd International Conferences, Departments of Physics and MMG, The Women University Multan", "dates": "2023" },
+      { "text": "Abstract and Paper Review Committee, International Conference, Department of Applied Psychology, The Women University Multan", "dates": "11–13 Oct 2022" },
+      { "text": "Keynote Address, International Conference on Information and Communication Research", "dates": "28 Nov 2021" },
+      { "text": "Focal Person, International Seminar on Image Processing, The Women University Multan", "dates": "28 Apr 2018" },
+      { "text": "Resource Person and Focal Person, 1st Indigenous Faculty Professional Development Program (IFPDP), The Women University Multan", "dates": "28 Dec 2015 – 12 Jan 2016" },
+      { "text": "Organized workshops and trainings on Artificial Intelligence, Computer Vision, Ethical Hacking & Cybersecurity, Amazon Technologies, Computer Graphics and Freelancing", "dates": "" }
+    ],
+    "certifications": ["Accelerate Your Job Search with AI", "AI for App Building", "AI for Content Creation", "AI for Data Analysis", "AI for Research and Insights", "Coursera Certified Admin", "AI for Writing and Communicating", "Google Agile Essentials", "Foundations of Agile Project Management", "Organize Projects and Measure Productivity with Scrum", "Implement the Scrum Framework", "Artificial Intelligence", "Analyze Data to Answer Questions", "Ask Questions to Make Data-Driven Decisions", "Connect and Protect: Networks and Network Devices", "Data Analysis with R Programming", "Discover the Art of Prompting", "Foundations of Cybersecurity", "Foundations: Data, Data, Everywhere", "Foundations of Digital Marketing", "Google AI Essentials", "Google Data Analytics Capstone", "Manage Security Risks", "Maximize Productivity with AI Tools", "Prepare Data for Exploration", "Process Data from Dirty to Clean", "Share Data through the Art of Visualization", "Stay Ahead of the AI Curve", "Use AI Responsibly"],
+    "certificationsNote": "Google-certified courses",
+    "skills": ["MATLAB", "Python", "C++", "RapidMiner", "VC++", "VB", "Weka", "Java", "Networking", "Computer Graphics", "Windows", "Linux", "Solaris", "UNIX", "MS Office", "DOS"],
+    "languages": ["English", "Chinese", "Urdu", "Punjabi"],
+    "publications": [
+      { "text": "Khadija Kanwal, Muhammad Mujahid, Julio Cesar Espinosa, Imran Ashraf, \"LwHM: lightweight hybrid classifier for SDN-attack detection using recursive feature elimination\", Scientific Reports, 2026." },
+      { "text": "Khadija Kanwal, Syeda Noor-Ul-Ain Bukhari, Ayousha Tahreem, Fariha Zulfiqar, Aiza Shabbir, \"An ANOVA-SMOTE-Based Framework for Multi-Class Autoimmune Disease Classification\", Computing & Biomedical Informatics, 2026." },
+      { "text": "Khadija Kanwal, Aiza Shabir, Tahir Abbas Khan, Muhammad Adnan Khan, \"Enhanced visual content retrieval via hierarchical deep fusion of multi-level CNN features\", The Visual Computer, 2026." },
+      { "text": "Muhammad Mujahid, Khadija Kanwal, Muhammad Abubakar, Shaha Al-Otaibi, Alex Elyassih & Amjad Rehman, \"Smart Diagnosis of Cholangiocarcinoma from Microscopic Images Using a Modified Visual Geometry Group Network with Adaptive Augmentation\", International Journal of Computational Intelligence Systems, 2025." },
+      { "text": "Aiza Shabir, Khawaja Tehseen Ahmed, Khadija Kanwal, Arif Mehmood, Nagwan Abdel Samee, Muhammad Tahir Naseem & Imran Ashraf, \"Advanced multilevel feature fusion framework for enhanced image retrieval using convolutional neural network and benchmark datasets\", Journal of Big Data, 2025." },
+      { "text": "Fatima Bukhari, Khadija Kanwal et al., \"Automated Detection of Gallstone Disease Using Machine Learning Techniques: A Data-Driven Approach\", Spectrum of Engineering Sciences, 2025." },
+      { "text": "Rahman Shafique, Khadija Kanwal, Furqan Rustam, Gyu Sang Choi, \"Fusing MFCC and CQT Features for Railway Track Faults Detection\", Scientific Reports, 2025." },
+      { "text": "Khadija Kanwal, Fatima Bukhari et al., \"The Improving Classification Accuracy On Breast Histopathology Images Dataset Using Transfer Learning\", Journal of Computer Science and Information Technology, 2025." },
+      { "text": "Khadija Kanwal, Khawaja Tehseen Ahmad, Naeem Ali, Rashid Khan, Muzz-din, Aliya Abbasi, Aeza Shabir, Li Jing, \"Deep Image Sensing & Architectural Bonding, Signature Influencing, Datasets Harmonizing and Algorithmic Channelizing Impact on Complex CNN Structures\", Scientific Reports, 2025." },
+      { "text": "Fatima Bukhari, Hafiza Iqra Younas, Aiza Shabir, Muzaffar Hameed, Meherwar Fatima, Sehrish Raza, Khadija Kanwal, \"Automated Detection of Celiac Disease Using Machine Learning Algorithms\", Spectrum of Engineering Sciences, 2025." },
+      { "text": "Khadija Kanwal, Iqra Batool et al., \"Automated Detection of Gallstone Disease Using Machine Learning Techniques: A Data-Driven Approach\", Journal of Statistics, Computing and Interdisciplinary Research, 2025." },
+      { "text": "Rabia Javed, Tahir Abbas, Tariq Shahzad, Khadija Kanwal, Sadaqat Ali Ramay, Muhammad Adnan Khan, Khmaies Ouahada, \"Enhancing Chronic Disease Prediction in IoMT-Enabled Healthcare 5.0 Using Deep Machine Learning: Alzheimer's Disease as a Case Study\", IEEE Access, Jan 2025." },
+      { "text": "Fatima Bukhari, Khadija Kanwal et al., \"The improving classification accuracy on breast histopathology images dataset using transfer learning\", Journal of Computer Science and Information Technology, 2025." },
+      { "text": "Aiza Shabir, Khawaja Tehseen Ahmed, Muhammad Mujahid, Khadija Kanwal, \"LWFDTL: lightweight fusion deep transfer learning for oral squamous cell carcinoma diagnosis using histopathological oral mucosa\", Multimedia Tools and Applications, 2024." },
+      { "text": "Aiza Shabir, Khawaja Tehseen Ahmad, Khadija Kanwal, Tahir Abbas, \"A Systematic Review of Attention Models in Natural Language Processing\", Statistics, Computing and Interdisciplinary Research, 2024." },
+      { "text": "Muhammad Mujahid, Abubakar, Khadija Kanwal, Sajid Iqbal, Nabeel Asghar, Abdullah Alaulamie, \"StutterNet: Stuttering Disfluencies Detection in Synthetic Speech Signals via Mel Frequency Cepstral Coefficients Features using Deep Learning\", IEEE Access, 2024." },
+      { "text": "Punit Gupta, Furqan Rustam, Khadija Kanwal, Wajdi Aljedaani, Sultan Alfarhood, Mejdl Safran, Imran Ashraf, \"Detecting Thyroid Disease Using Optimized Machine Learning Model Based on Differential Evolution\", International Journal of Computational Intelligence Systems (IF 2.9), 2024." },
+      { "text": "Khadija Kanwal, Furqan Rustam, Rajeskhar Chaganti, Isabel De La Torre Diez, Juan Luis Vidal Mazon, Carmen Lili Rodriguez, Imran Ashraf, \"Smartphone Inertial Measurement Unit Data Features for Analyzing Driver Driving Behavior\", IEEE Sensors, 2023." },
+      { "text": "Muhammad Mujahid, Khadija Kanwal, Furqan Rustam, Imran Ashraf, \"Arabic ChatGPT Tweets Classification using RoBERTa and BERT Ensemble Model\", ACM Transactions on Asian and Low-Resource Language Information Processing, 2023." },
+      { "text": "Khadija Kanwal, Muhammad Abubakar et al., \"Effective Deep Ensemble Methods for the Detection of Lung Cancer with SMOTE\", Research Journal, 2024." },
+      { "text": "Khadija Kanwal, Muhammad Mujahid, Aiza Shabir, Sehrish Raza, Meherwar Fatima, Fatima Bukhari, \"A Novel Ensemble Framework for Breast Cancer Detection using Ultrasound Imaging and Advance Augmentation Techniques\", 2024." },
+      { "text": "Aiza Shabir, Khadija Kanwal, Hareem Ayesha, Afshan Almas, Sehrish Raza, Saroosh Jaffar, \"A Hybrid Cognitive Radio Reporting Scheme for Wireless Regional Area Network\", Journal of Computing and Biomedical Informatics, 2024." },
+      { "text": "Sadia Saleem, Muhammad Sarfraz, Khadija Kanwal, Afshan Almas, \"Artificial Intelligence-based Energy Management System for Energy-Efficient Buildings\", Conference paper, 2024." },
+      { "text": "Sadaqat Ali, Khadija Kanwal, Hasnain, M. Irfan, Tahir Abbas, \"Enhancing Fruit Quality Detection With Deep Learning Models\", Journal of Computing and Biomedical Informatics, 2024." },
+      { "text": "Khadija Kanwal, Khawaja Tehseen Ahmad, Rashid Khan, Aliya Abbasi, Li Jing, \"Deep Learning Using Symmetry, FAST Scores, Shape-Based Filtering and Spatial Mapping Integrated with CNN for Large Scale Image Retrieval\", Symmetry, 2020, 12(4): 612." },
+      { "text": "Khadija Kanwal, Khawaja Tehseen Ahmad, Rashid Khan, Naji Alhussaini, Li Jing, \"Deep Learning Using Isotroping, Laplacing, Eigenvalues Interpolative Binding, and Convolved Determinants with Normed Mapping for Large-Scale Image Retrieval\", Sensors (IF 3.84), 2021, 21(4): 1139." },
+      { "text": "Fatima Bukhari, Shaista Ilyas, Laiba, Khadija Kanwal, Nadeem Kajla, \"Blockchain and Big data to Revolutionize Archaeological Photogrammetry (AP): A safe and Effective method\", Journal of Computing and Biomedical Informatics, 2023." },
+      { "text": "Rashid Khan, M. S. Islam, Khadija Kanwal, M. Iqbal, M. I. Hossain, Z. Ye, \"Attention-based Sequence-to-Sequence Framework for Auto Image Caption Generation\", Journal of Intelligent and Fuzzy Systems, 2022." },
+      { "text": "Fatima Bukhari, Shaista Ilyas, Laiba Rehman, Humera Batool, Khadija Kanwal, Nadeem Iqbal Kajla, \"Blockchain and Big Data to Revolutionize Archaeological Photogrammetry (AP): A Safe and Effective Method\", Computing & Biomedical Informatics, 2023." },
+      { "text": "Rashid Khan, Furqan Rustam, Khadija Kanwal, Arif Mehmood, Gyu Sang Choi, \"US Based COVID-19 Tweets Sentiment Analysis Using TextBlob and Supervised Machine Learning Algorithms\", 2021 International Conference on Artificial Intelligence (ICAI), IEEE, pp. 1–8." },
+      { "text": "M. Mathan Islam, Shamsa Kanwal, Khush Bakht, Khadija Kanwal, Rashid Khan, \"Data-Driven Decision Support System: A Business Intelligence Approach\", 2020." },
+      { "text": "Saida Harguem, Sunita Marwaha, Samar Noaman, Naeem Ali, Nasir Ali, Khadija Kanwal, \"Influencing Factors of E-Learning Towards E-Learner's Satisfaction\", IEEE Conference, 2022." }
+    ]
+  },
+
+  "aiza-shabir": {
+    "set": { "qualification": "Ph.D. Computer Science" },
+    "academic": [
+      { "degree": "Ph.D. Computer Science", "level": "Doctorate", "institution": "B.Z.U Multan", "year": "2020 – 2026", "note": "Machine Learning, Image Processing, Wireless Networks, Advanced Software Engineering, Information Security" },
+      { "degree": "MS Computer Science", "level": "Masters", "institution": "B.Z.U Multan", "year": "2012", "note": "CGPA 3.40 / 4.0 · Wireless Networks, Advanced OS, Advanced Architecture, Advanced Analysis of Algorithms" },
+      { "degree": "BS Computer Science", "level": "Graduation", "institution": "B.Z.U Multan", "year": "2007", "note": "CGPA 3.76 / 4.0" },
+      { "degree": "ICS", "level": "Intermediate", "institution": "B.I.S.E, D.G. Khan", "year": "2003", "note": "66% · Computer Sciences, Mathematics, Economics" },
+      { "degree": "Matriculation", "level": "Secondary", "institution": "B.I.S.E, D.G. Khan", "year": "2001", "note": "78% · Physics, Chemistry, Biology" }
+    ],
+    "experience": [
+      { "org": "Institute of CS & IT, The Women University Multan", "role": "Lecturer (BS & Master level, CS/IT)", "duration": "Jan 2017 – Present", "notes": ["Taught: Artificial Intelligence, Object Oriented Programming, Web Programming, Operating Systems, Computer Networks, Compiler Construction."] },
+      { "org": "Govt. College for Elementary Teachers, Muzaffar Garh", "role": "Subject Specialist (IT)", "duration": "Apr 2014 – Jan 2017", "notes": ["Taught Use of Computer in Education and ICT & its Applications; ran computer short courses and PD Days; Master Trainer in Induction Training."] },
+      { "org": "Govt. Girls High School Basira, M. Garh", "role": "SST (IT) — SSC Level Classes", "duration": "Aug 2009 – Apr 2014", "notes": ["Taught Computer Education, Programming Logic & Applications and MS Office; installed and maintained the client/server network (N-Computing), lab maintenance, school administration, online admissions and training."] }
+    ],
+    "roles": [
+      { "text": "Functions and Seminar In-charge", "dates": "" },
+      { "text": "Examination In-charge", "dates": "" },
+      { "text": "Final Year Project Supervisor", "dates": "" },
+      { "text": "Admission In-charge", "dates": "" },
+      { "text": "Class Coordinator", "dates": "" },
+      { "text": "Lab In-charge", "dates": "" }
+    ],
+    "theses": [
+      { "level": "MS (CS)", "title": "Detection of Malicious Traffic in MANETs", "note": "A hybrid technique for detecting and identifying gray-hole attacks in MANETs using the AODV routing protocol (OMNeT++, VC++)." }
+    ],
+    "interests": ["Content-Based Image Retrieval (CBIR)", "Computer Vision", "Deep Learning", "Convolutional Neural Networks", "Machine Learning", "Image Processing", "Natural Language Processing"],
+    "courses": ["Artificial Intelligence", "Object Oriented Programming", "Web Programming", "Operating Systems", "Computer Networks", "Compiler Construction"],
+    "skills": ["Python", "C++", "Java", "TensorFlow / Keras", "PyTorch", "OpenCV", "MATLAB", "OMNeT++", "SQL", "Feature Fusion Frameworks", "Research Supervision", "Curriculum Design"]
+  },
+
+  "aqsa-jameel": {
+    "academic": [
+      { "degree": "Ph.D. Computer Science", "level": "Doctorate", "institution": "Islamia University, Bahawalpur", "year": "2022 – present", "note": "In progress · thesis submitted · CGPA 3.90 · 1st position in coursework" },
+      { "degree": "MS Computer Science", "level": "Masters of Philosophy", "institution": "National College of Business Administration & Economics, Lahore", "year": "2015 – 2017", "note": "CGPA 3.7 · 1st Division" },
+      { "degree": "MSc Telecommunication System", "level": "Masters", "institution": "Bahauddin Zakariya University, Multan", "year": "2010 – 2012", "note": "CGPA 3.7 · 1st Division · Overall 3rd position" },
+      { "degree": "BSc (ACS)", "level": "Graduation", "institution": "Bahauddin Zakariya University, Multan", "year": "2008 – 2009", "note": "1st Division" },
+      { "degree": "FSc (ICS)", "level": "Intermediate", "institution": "Govt. Post Graduate College for Women, Multan", "year": "2006 – 2007", "note": "2nd Division" },
+      { "degree": "Matric (Arts)", "level": "Secondary", "institution": "Govt. Muslim Girls High School, Multan", "year": "2005", "note": "1st Division" }
+    ],
+    "experience": [
+      { "org": "Institute of Computer Science & IT, The Women University Multan", "role": "Lecturer, Computer Science", "duration": "Dec 2013 – Present" },
+      { "org": "Institute of Computer Science & IT, The Women University Multan", "role": "Lecturer, Computer Science (Part time)", "duration": "June 2013 – Nov 2013" },
+      { "org": "Govt. Post Graduate College for Women, Multan", "role": "Computer Science Internee", "duration": "Oct 2012 – May 2013" },
+      { "org": "Ufone (PTML), Pakistan", "role": "Trainee Engineer", "duration": "May 2012 – Aug 2012", "notes": ["Stats analysis and initial optimization; benchmarking reports before and after SWAP; DT log-file analysis; network monitoring through iManager M2000, PRS and TEMS; KPI analysis (CSSR, HSR, DCR)."] }
+    ],
+    "roles": [
+      { "text": "Focal Person for Affiliated Colleges", "dates": "" },
+      { "text": "Examination In-charge", "dates": "" },
+      { "text": "Member, Semester Implementation Committee", "dates": "" },
+      { "text": "Scholarship In-charge", "dates": "" },
+      { "text": "Admission In-charge (CS Program)", "dates": "" }
+    ],
+    "theses": [
+      { "level": "Ph.D. (submitted)", "title": "A Novel AI Approach for Anthropometric Data Extraction from 3D Meshes Enabling Scalable Apparel Prediction" },
+      { "level": "MS (CS)", "title": "Diagnosis of Hepatitis Disease Classification using Non Linear Compound Algorithms" }
+    ],
+    "honoursAdd": [
+      { "text": "Overall 1st position in Ph.D. (CS) coursework", "dates": "" },
+      { "text": "Overall 3rd position in MSc (Telecommunication System)", "dates": "" }
+    ],
+    "interests": ["Image Processing & Pattern Recognition", "Deep Learning", "Computer Vision", "Machine Learning", "Artificial Intelligence", "Object Recognition", "Feature Extraction", "Disease Diagnostics", "Ergonomics", "Knowledge Representation"],
+    "courses": ["Theory of Automata", "Information Security", "System & Network Administration", "Object Oriented Programming", "Programming Fundamentals", "HCI", "Artificial Intelligence", "Machine Learning", "Python", "Multimedia Systems & Design", "Software Engineering", "Operating Systems", "Computer Networks", "Network Security", "Data Communication & Networks", "Digital Switching & Telephony", "Wireless, Cellular & Personal Communication"],
+    "certifications": ["Cisco Certified Networking Associate (CCNA) hands-on coaching, June – July 2010"],
+    "skills": ["GSM architecture & radio channels", "MATLAB", "Microsoft Office", "Adobe CS", "Packet Tracer", "MapInfo Professional 8.5", "TEMS Investigation 8.0.3", "iManager PRS", "iManager M2000", "Networking", "Google Earth"],
+    "languages": ["English", "Urdu"],
+    "publications": [
+      { "text": "Early Detection of Low Back Pain: A Machine Learning Approach with Enhanced Data Techniques. Indus Journal of Bioscience Research, 2024 (IF 1.2, Y category)." },
+      { "text": "AutoGluon-Based Sales Forecasting: A Real-Time Predictive Analytics Solution for Business Intelligence. Journal of Data Analysis and Information Processing, 2024 (IF 3, X category)." },
+      { "text": "Deep Learning Framework for Optimizing Early Detection of Measles Using Transfer Learning. Indus Journal of Bioscience Research, 2024 (IF 1.2, Y category)." },
+      { "text": "Diagnosis of Hepatitis Disease Classification Using Non-Linear Compound Algorithms. Journal of Computing & Biomedical Informatics, 2024 (Y category)." },
+      { "text": "Revolutionizing Dental Diagnosis: A Cutting-Edge Deep Learning Approach for Disease Classification. Journal of Population Therapeutics and Clinical Pharmacology, 2023 (IF 3.5, X category)." },
+      { "text": "Systematic Review of AI-Based Approaches for Anthropometric and Fashion Landmark Detection in Body Measurement Estimation. Journal of Computing & Biomedical Informatics, 2025 (Y category)." },
+      { "text": "A Hybrid Advanced Narrow AI Framework for Scalable Apparel Fit Prediction Using Modular DNN and Interpretable Attention-Driven TabNet. International Journal of Computational Intelligence Systems, 2026 (IF 3.3, W category)." },
+      { "text": "Digital Technological Advancement in Online Fashion Tailoring: A Comparative Analysis of Pakistan and China Fashion Metaverse. Journal of Statistics, Computing and Interdisciplinary Research, 2025 (Y category)." }
+    ]
+  },
+
+  "fariha-zulfiqar": {
+    "academic": [
+      { "degree": "Ph.D. Computer Science", "level": "Doctorate", "institution": "University of Malaya, Malaysia", "year": "2017 – continuing", "note": "In progress" },
+      { "degree": "MS Engineering Management (Quality / Project Management)", "level": "Masters", "institution": "University of Engineering and Technology, Taxila, Pakistan", "year": "2006 – 2008" },
+      { "degree": "BSc Computer Science", "level": "Graduation", "institution": "Allama Iqbal Open University, Islamabad, Pakistan", "year": "2000 – 2005" }
+    ],
+    "experience": [
+      { "org": "The Women University Multan", "role": "Lecturer (Computer Science & Information Technology)", "duration": "Oct 2025 – Present", "notes": ["Teaching CS and IT to diploma, bachelors and masters classes; head of the students' final year project committee; member, Convocation and Conference Management Committee; student records, parent-faculty meetings, scholarships evaluation and career counselling."] },
+      { "org": "The Women University Multan", "role": "Lecturer (Computer Science & Information Technology)", "duration": "Sep 2015 – Feb 2017", "notes": ["Computer lab and network administrator (server–client environment); institute timetable design; examination committee member; member, University Convocation Management Committee."] },
+      { "org": "Huawei Technologies, Pakistan", "role": "Coordinator P&C, Ufone Project (South region)", "duration": "Sep 2008 – Sep 2009", "notes": ["Planned all project departments including BSS, MW and civil works; monthly plans, weekly progress meetings with team and customer, and progress reporting to senior management."] },
+      { "org": "Centre for Advanced Studies in Engineering (C@SE), Islamabad", "role": "Research Assistant to the Chairman, Department of Engineering Management", "duration": "Feb 2007 – May 2008", "notes": ["Designed project-management course material and lectures for Virtual University Pakistan; quality-improvement work for Pakistani industry; strategic planning for the governance sector."] },
+      { "org": "NESCOM, Islamabad", "role": "Project Management Trainee", "duration": "Apr 2007", "notes": ["Resource management (time, quality and finance), process management and business management."] }
+    ],
+    "projects": [
+      { "text": "Low-cost smart electric wheelchair — accepted under National Incubation Centre, Cohort 9, as a low-cost, smart, inclusive and light-weight wheelchair for differently-abled persons." },
+      { "text": "Microsoft Office Specialist (Word, PowerPoint, Excel 2016) Expert training and examination for the Multan region under HEC." },
+      { "text": "Sunflower solar panel system — efficient green-energy acquisition for remote areas." },
+      { "text": "\"Ummul Qura\" junior school — curriculum design with experience-based learning, assessment and parental engagement." },
+      { "text": "Performance improvement plan through business process re-engineering (case study at Shah Sons Pvt Ltd, Industrial Estate, Multan)." },
+      { "text": "Quality analysis and improvement: SPC tools impact study and Quality Improvement Plan at Silver Lake Foods (Pvt.) Ltd., Hattar Industrial Estate, Haripur; cost-of-quality case study (PTCL and CyberNet, 2007); Special Topics in Quality Management at C@SE." },
+      { "text": "Online billboard (web system) for the Department of Languages (English), Bahauddin Zakariya University, Multan." }
+    ],
+    "certifications": ["IELTS — Band 7.5, British Council (2011)", "Microsoft Office Specialist (MOS) and trainer for the Multan region under HEC"],
+    "skills": ["Primavera", "Microsoft Project 2003/2016", "Visio 2016", "C/C++", "Java", "Python", "MATLAB", "JavaScript", "ASP", "SQL", "Oracle", "MS Access", "Windows & Linux", "Adobe Photoshop", "Flash", "CorelDRAW"],
+    "languages": ["Urdu", "English", "Punjabi", "Siraiki"]
+  },
+
+  "hareem-ayesha": {
+    "academic": [
+      { "degree": "MSCS", "level": "Masters", "institution": "Bahauddin Zakariya University, Multan", "year": "2018 – 2020", "note": "CGPA 3.79 · 3rd position" },
+      { "degree": "MCS", "level": "Masters", "institution": "Bahauddin Zakariya University, Multan", "year": "2016 – 2018", "note": "CGPA 3.78" },
+      { "degree": "ADP-IT", "level": "Associate Degree", "institution": "University of Central Punjab, Lahore", "year": "2014 – 2016", "note": "CGPA 3.95" },
+      { "degree": "HSSC (ICS)", "level": "Intermediate", "institution": "BISE Multan", "year": "2012 – 2014", "note": "937 / 1100" },
+      { "degree": "SSC (Matric)", "level": "Secondary", "institution": "BISE Faisalabad", "year": "2010 – 2012", "note": "972 / 1050" }
+    ],
+    "experience": [
+      { "org": "The Women University Multan", "role": "Lecturer (BPS-18), Permanent", "duration": "Aug 2022 – Present", "notes": ["Teaching undergraduate and graduate CS and IT courses; supervised 36 final-year-project students to date."] },
+      { "org": "University of Southern Punjab, Multan", "role": "Visiting Lecturer", "duration": "May 2022 – Aug 2022", "notes": ["Taught Software Engineering, Compiler Construction, Software Project Management and IT Project Management; supervised FYPs."] },
+      { "org": "University of Education, Multan", "role": "Visiting Lecturer", "duration": "Nov 2021 – May 2022", "notes": ["Taught Database Administration and Management and Data Mining."] },
+      { "org": "The Women University Multan", "role": "Visiting Lecturer", "duration": "Aug 2021 – May 2022", "notes": ["Taught Introduction to Information and Communication Technology."] },
+      { "org": "Bahauddin Zakariya University, Multan", "role": "Visiting Lecturer", "duration": "Feb 2021 – June 2021", "notes": ["Taught Object Oriented Programming."] }
+    ],
+    "research": [
+      { "text": "COVID-19 detection and prediction using patient clinical data", "duration": "" },
+      { "text": "Breast cancer detection via mammographic image analysis using CNN and ensemble models", "duration": "" },
+      { "text": "Brain tumor identification using deep learning on MRI images", "duration": "" },
+      { "text": "Melanoma detection from dermoscopic images using pigment network feature extraction", "duration": "" },
+      { "text": "PCOS identification from clinical data using ensemble machine learning", "duration": "" }
+    ],
+    "theses": [{ "level": "MS (CS)", "title": "Deep Image Caption Generation using Neural Networks for Medical Images" }],
+    "roles": [
+      { "text": "Examination In-charge – BSIT Program", "dates": "Aug 2025 – Present" },
+      { "text": "Focal Person – PM Laptop Scheme Phase-IV", "dates": "As assigned" },
+      { "text": "BS Information Technology Program Coordinator", "dates": "July 2024 – July 2025" },
+      { "text": "Member, Admission Committee – BSIT", "dates": "Oct 2022 – July 2025" },
+      { "text": "Focal Person – E-Bikes Scheme", "dates": "July 2024 – Dec 2024" },
+      { "text": "Computer Lab In-charge", "dates": "Oct 2022 – July 2024" },
+      { "text": "Focal Person – Scholarship", "dates": "Oct 2022 – July 2024" }
+    ],
+    "events": [
+      { "text": "Organizer & Participant, 1st International Conference on Emerging Trends and Challenges in Artificial Intelligence (3 days), Institute of CS & IT", "dates": "" },
+      { "text": "Speaker, seminar \"Machine Learning Applied to Medical Imaging\", Department of Computer Science, BZU Multan", "dates": "" },
+      { "text": "Organizer, TechXpo-2024 — Final Year Project Exhibition and Poster Competition, Institute of CS & IT", "dates": "" },
+      { "text": "Participant, 2nd International Conference on Food & Applied Sciences (ICFAS 2024), Nathia Gali (3 days)", "dates": "" },
+      { "text": "Participant, 2-Day International SCI-ARTS Conference ISAC-25, Multan (Evolution Pakistan & The Women University Multan)", "dates": "" },
+      { "text": "Participant, seminar \"Smart Business Intelligence\", Institute of CS & IT", "dates": "" },
+      { "text": "Participant, seminar \"React Native – A Future Driven Technology\", Institute of CS & IT", "dates": "" }
+    ],
+    "certifications": ["Data Mining with Python – Pirple (Certificate ID: bjyatx7pft)"],
+    "courses": ["Data Structures", "Computer Vision", "Data Mining", "Database Systems", "Web Technologies", "Compiler Construction", "Theory of Automata", "IT Project Management", "Natural Language Processing", "Operating Systems", "Object Oriented Programming", "Programming Fundamentals", "Introduction to ICT"],
+    "interests": ["Medical Image Analysis", "Deep Learning", "Machine Learning", "Explainable AI (XAI)", "CNN", "Transfer Learning", "CBIR", "Feature Fusion"],
+    "skills": ["Python", "C++", "C#", "SQL", "PHP", "JavaScript", "HTML", "CSS", "ASP.NET", "TensorFlow", "Keras", "PyCharm", "Jupyter Notebook", "Google Colab", "Visual Studio"],
+    "metrics": [
+      { "label": "Google Scholar citations", "value": "260" },
+      { "label": "h-index", "value": "4" },
+      { "label": "Journal articles", "value": "11" },
+      { "label": "Book chapters", "value": "3" }
+    ],
+    "links": [
+      { "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=GaJgE1oAAAAJ&hl=en" },
+      { "label": "ORCID", "url": "https://orcid.org/0000-0002-5000-5008" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/hareem-ayesha-19385a14b" }
+    ],
+    "publications": [
+      { "group": "Journal articles", "text": "Ayesha, H., Iqbal, S., Tariq, M., et al. (2021). Automatic medical image interpretation: State of the art and future directions. Pattern Recognition, 114, 107856. [Impact Factor 8.518]", "url": "https://doi.org/10.1016/j.patcog.2021.107856" },
+      { "group": "Journal articles", "text": "Tariq, M., Iqbal, S., Ayesha, H., et al. (2021). Medical image based breast cancer diagnosis: State of the art and future directions. Expert Systems with Applications, 167, 114095. [Impact Factor 8.66]", "url": "https://doi.org/10.1016/j.eswa.2020.114095" },
+      { "group": "Journal articles", "text": "Ayesha, H., Kousar, T., & Tariq, M. (2022). Effects of Text Messaging in our Society. Machines and Algorithms, 1(2), 35–42." },
+      { "group": "Journal articles", "text": "Tariq, M. & Ayesha, H. (2023). Computer Aided Diagnosis System for Breast Cancer Detection. Machines and Algorithms, 2(1), 18." },
+      { "group": "Journal articles", "text": "Ayesha, H., Tariq, M., & Israr, S. (2023). Computer Aided Deep Image Captioning for Medical Images. Machines and Algorithms, 2(1), 24–39." },
+      { "group": "Journal articles", "text": "Shabir, A., Kanwal, K., Ayesha, H., et al. (2024). A hybrid cognitive radio reporting scheme for wireless regional area networks. Journal of Computing & Biomedical Informatics." },
+      { "group": "Journal articles", "text": "Kanwal, K., Abubakar, M., Shabbir, A., Rehman, L., Ayesha, H., et al. Effective Deep Ensemble Methods for the Detection of Lung Cancer with SMOTE." },
+      { "group": "Journal articles", "text": "Ayesha, H., & Rehman, L. (2024). Performance Evaluation of Machine Learning Models for Breast Cancer Prediction. Machines and Algorithms, 3(1), 61–73." },
+      { "group": "Journal articles", "text": "Ayesha, H., Meeran, M. T., & Ullah, S. (2025). Optimized cross-domain medical image retrieval via multimodal feature fusion and deep learning-driven computational intelligence. Kashf Journal of Multidisciplinary Research, 2(05), 117–143." },
+      { "group": "Journal articles", "text": "Ayesha, H., Javed, M. U., & Ashraf, M. B. (2025). Integrating Machine Vision Techniques for Accurate Brain Tumor Identification in Magnetic Resonance Images (MRI). Spectrum of Engineering Sciences, 368–385." },
+      { "group": "Journal articles", "text": "Arshad, H. A., Ayesha, H., & Latif, A. (2025). A Novel Intelligent Approach for Melanoma Identification Based on Pigment Network Features. Spectrum of Engineering Sciences, 3(12), 680–696." },
+      { "group": "Book chapters", "text": "Iqbal, S., Tariq, M., Ayesha, H., & Ayesha, N. (2021). AI Technologies in Healthcare Applications. In Artificial Intelligence and Internet of Things (pp. 3–44). CRC Press." },
+      { "group": "Book chapters", "text": "Iqbal, S., Ayesha, H., et al. (2022). COVID-19 Prediction, Diagnosis and Prevention Through Computer Vision. In Prognostic Models in Healthcare: AI and Statistical Approaches (pp. 79–113). Springer, Singapore." },
+      { "group": "Book chapters", "text": "Ayesha, H., Iqbal, S., Tariq, M., et al. (2025). Explainable Artificial Intelligence Techniques in Healthcare Applications. In Explainable Artificial Intelligence in Medical Imaging: Fundamentals and Applications, p. 58." },
+      { "group": "Conference abstracts", "text": "Cross-Dataset Evaluation of Machine Learning Models for Breast Cancer Prediction. 2nd International Conference on Food & Applied Sciences (ICFAS 2024), Nathia Gali." },
+      { "group": "Conference abstracts", "text": "Assessing the Expandability of Deep CNNs in Breast Cancer Detection via Mammograms. 1st International Conference on Emerging Trends & Challenges in AI (ICETCAI 2024)." },
+      { "group": "Conference abstracts", "text": "Image-Based Dietary Assessment: Tackling Health Challenges through CBIR and Feature Extraction. ICFAS 2024, Nathia Gali." },
+      { "group": "Conference abstracts", "text": "AI-Driven Sustainable Healthcare: A Review of Innovations, Challenges, and Future Directions. 2-Day International SCI-ARTS Conference ISAC-25, Multan." }
+    ]
+  },
+
+  "humera-batool-gill": {
+    "set": { "qualification": "Ph.D." },
+    "academicPrepend": [{ "degree": "Ph.D.", "level": "Doctorate", "institution": "", "year": "" }]
+  },
+
+  "laiba-rehman": {
+    "set": { "qualification": "Ph.D." },
+    "academicPrepend": [{ "degree": "Ph.D.", "level": "Doctorate", "institution": "", "year": "" }]
+  },
+
+  "meherwar-fatima": {
+    "academic": [
+      { "degree": "Ph.D. Information Technology", "level": "Doctorate", "institution": "Islamia University, Bahawalpur", "year": "2022 – present", "note": "In progress · Machine Learning, Image Processing, Deep Learning" },
+      { "degree": "MS Information Technology", "level": "Masters", "institution": "B.Z.U Multan", "year": "2015", "note": "CGPA 3.82 / 4.0" },
+      { "degree": "BS Information Technology", "level": "Graduation", "institution": "Islamia University, Bahawalpur", "year": "2013", "note": "CGPA 3.73 / 4.0" },
+      { "degree": "FSc (Physics, Chemistry, Biology)", "level": "Intermediate", "institution": "B.I.S.E, Multan", "year": "2009", "note": "763 / 1100" },
+      { "degree": "Matriculation (Physics, Chemistry, Biology)", "level": "Secondary", "institution": "B.I.S.E, Multan", "year": "2007", "note": "709 / 850" }
+    ],
+    "experience": [
+      { "org": "The Women University Multan", "role": "Lecturer (BS and Master level, CS & IT)", "duration": "Nov 2015 – Present" }
+    ],
+    "roles": [
+      { "text": "Member, Board of Studies (BOS)", "dates": "" },
+      { "text": "Functions and Seminar In-charge", "dates": "" },
+      { "text": "Hardware Lab In-charge", "dates": "" },
+      { "text": "Secretary, Semester Implementation Committee", "dates": "" },
+      { "text": "Admission In-charge", "dates": "" },
+      { "text": "Class Coordinator", "dates": "" }
+    ],
+    "courses": ["Database Systems", "Software Engineering", "Web Programming", "Information Security", "Artificial Intelligence"],
+    "interests": ["Machine Learning", "Image Processing", "Deep Learning", "Web Development", "Software Development", "Database Development"]
+  },
+
+  "saroosh-jaffar": {
+    "academic": [
+      { "degree": "M.Phil. IT", "level": "MS", "institution": "Bahauddin Zakariya University, Multan", "year": "2020", "note": "CGPA 3.40 · Data Mining, Distributed Systems, Computer Vision" },
+      { "degree": "M.Ed (Educational Guidance and Counseling)", "level": "Masters", "institution": "GCF", "year": "2018", "note": "817 marks · B grade" },
+      { "degree": "B.Ed (Math, General Science)", "level": "Graduation", "institution": "Allama Iqbal Open University", "year": "2016", "note": "645 marks · A grade" },
+      { "degree": "BS (TS) Hons, 4 years", "level": "Graduation", "institution": "Bahauddin Zakariya University, Multan", "year": "2014", "note": "CGPA 3.79 · Wireless, Networking" },
+      { "degree": "Intermediate (Pre-Engineering)", "level": "Intermediate", "institution": "Punjab College for Women, Multan", "year": "2009", "note": "895 marks · 81%" },
+      { "degree": "Matric (Science)", "level": "Secondary", "institution": "Multan Board", "year": "2007", "note": "747 marks · 88%" }
+    ],
+    "experience": [
+      { "org": "Institute of CS & IT, The Women University Multan", "role": "IT Lecturer", "duration": "Aug 2022 – Present" },
+      { "org": "Admire Group of Colleges", "role": "IT Lecturer", "duration": "Aug 2021 – Aug 2022" },
+      { "org": "Institute of CS & IT, The Women University Multan", "role": "Visiting Lecturer", "duration": "Aug 2021 – May 2022" },
+      { "org": "Emerson University Multan", "role": "CTI", "duration": "Feb 2021 – May 2021" },
+      { "org": "Cantt Public High School and Girls College, Multan", "role": "Lecturer (Contract)", "duration": "Nov 2018 – May 2019" },
+      { "org": "Govt. Home Economics College, Multan", "role": "CTI", "duration": "Sep 2016 – May 2017" },
+      { "org": "Govt. Home Economics College, Multan", "role": "CTI", "duration": "Oct 2015 – May 2016" },
+      { "org": "Govt. Emerson College, Multan", "role": "CTI", "duration": "Oct 2014 – Aug 2015" },
+      { "org": "PTCL Multan", "role": "Internee", "duration": "June 2012 – Aug 2012" }
+    ],
+    "certifications": ["E-Rozgar Graphic Designing (Adobe Photoshop, Illustrator, InDesign), BZU Multan, 2020", "Reviewer, IEEE Access (computer vision articles)"],
+    "skills": ["MATLAB", "Adobe Photoshop", "Illustrator", "InDesign", "MS Office", "Networking software", "Teaching"],
+    "languages": ["English", "Urdu", "Punjabi", "Seraiki"],
+    "interests": ["Computer Vision", "Deep Learning", "Pattern Recognition", "Image Enhancement", "Machine Learning"],
+    "publicationsAppend": [
+      { "group": "Conference abstracts", "text": "Saroosh Jaffar, Aleema Sadia, Hareem Ayesha. Image-Based Dietary Assessment: Tackling Health Challenges through CBIR and Feature Extraction. International Conference on Food & Applied Sciences, Nathia Gali, 19–21 Aug 2024." },
+      { "group": "Conference abstracts", "text": "Hareem Ayesha, Saroosh Jaffar. Cross-Dataset Evaluation of Machine Learning Models for Breast Cancer Prediction. International Conference on Food & Applied Sciences, Nathia Gali, 19–21 Aug 2024." },
+      { "group": "Conference abstracts", "text": "Aleema Sadia, Saroosh Jaffar, Jasra Asma. A Hybrid Approach to Fruit Ripeness Classification Using Convolutional Neural Networks and Advanced Image Processing. International Conference on Food & Applied Sciences, Nathia Gali, 19–21 Aug 2024." },
+      { "group": "Conference abstracts", "text": "Information Aggregation coupled with Image Visual Attributes by utilizing Spatial Pyramid Pooling within VGG-19. 1st International Conference on Emerging Trends & Challenges in Artificial Intelligence (ICETCAI 2024), The Women University Multan, 9–10 Jan 2024." },
+      { "group": "Conference abstracts", "text": "Generative AI as an Analytical Partner: Enhancing Data Analysis beyond Classical Methods. 2nd International Conference on Artificial Intelligence, Computing & Data Sciences (AICD-25), The Women University Multan." }
+    ]
+  },
+
+  "sehrish-raza": {
+    "academic": [
+      { "degree": "Ph.D. Information Technology", "level": "Doctorate", "institution": "Islamia University, Bahawalpur", "year": "2024 – 2028", "note": "In progress · CGPA 3.5" },
+      { "degree": "MS Computer Science", "level": "Masters", "institution": "Institute of Southern Punjab, Multan", "year": "2015 – 2017", "note": "CGPA 3.5" },
+      { "degree": "B.Sc. Computer System Engineering", "level": "Graduation", "institution": "NFC Institute of Engineering & Technology, Multan", "year": "2007 – 2011", "note": "CGPA 3.48" },
+      { "degree": "F.Sc. Pre-Engineering", "level": "Intermediate", "institution": "Govt. Degree College for Women, Multan", "year": "2007", "note": "1st Division · Mathematics, Physics, Chemistry" },
+      { "degree": "Secondary School Certificate (Science)", "level": "Secondary", "institution": "Federal Govt. Girls High School, Multan", "year": "2004", "note": "1st Division" }
+    ],
+    "experience": [
+      { "org": "Institute of CS & IT, The Women University Multan", "role": "Lecturer", "duration": "3 Dec 2013 – Present" },
+      { "org": "Govt. Post Graduate College for Women, Multan", "role": "Computer Lecturer (CTI)", "duration": "10 Oct 2012 – 31 May 2013" },
+      { "org": "F.G Degree College for Women, Multan", "role": "Computer Lecturer (Hon.)", "duration": "3 Oct 2011 – 9 Oct 2012" },
+      { "org": "NFC Institute of Engineering & Technology, Multan", "role": "Visiting Lecturer", "duration": "from 18 June 2012" },
+      { "org": "Bahauddin Zakariya University, Computer Science Department", "role": "Visiting Lecturer", "duration": "" },
+      { "org": "Institute of Southern Punjab", "role": "Visiting Lecturer", "duration": "" },
+      { "org": "PTCL", "role": "Internship", "duration": "6 weeks" }
+    ],
+    "roles": [
+      { "text": "Examination In-charge", "dates": "" },
+      { "text": "Secretary, Admission Committee", "dates": "" },
+      { "text": "DSA", "dates": "" },
+      { "text": "Event In-charge", "dates": "" },
+      { "text": "QEC Member", "dates": "" },
+      { "text": "Program Coordinator", "dates": "" }
+    ],
+    "theses": [
+      { "level": "MS (CS)", "title": "A Conceptual Model for Domain Ontology Construction", "note": "A framework and working prototype in Java, using Jena and Protégé to map rules and build ontologies in OWL." },
+      { "level": "BS final-year project", "title": "Online Purchase and Sale of Medicine", "note": "Database system in HTML, PHP, MySQL, JavaScript and AJAX." }
+    ],
+    "interests": ["Semantic Web", "Networking", "Data Structures", "Databases", "Digital Logic Design", "Digital Image Processing", "Artificial Intelligence"],
+    "publications": [
+      { "text": "Automated Detection of Celiac Disease Using Machine Learning Algorithms. Spectrum of Engineering Sciences, ISSN (e) 3007-3138 (p) 3007-312X, vol. 3, issue 6, 2025." },
+      { "text": "A Hybrid Cognitive Radio Reporting Scheme for Wireless Regional Area Networks. Journal of Computing & Biomedical Informatics (ICASET), ISSN 2710-1606, 1 April 2024." },
+      { "text": "A Systematic Review on Socio-Technical Congruence. Kashf Journal of Multidisciplinary Research, vol. 1, no. 12, Dec 2024." },
+      { "text": "A Novel Ensemble Framework for Breast Cancer Detection using Ultrasound Imaging and Advance Augmentation Techniques. Journal of Statistics, Computing and Interdisciplinary Research, ISSN (P) 2707-7101." },
+      { "text": "A Methodology for Engineering Domain Ontology using Entity Relationship Model. International Journal of Advanced Computer Science and Applications (IJACSA), vol. 10, no. 8, 2019.", "url": "https://thesai.org/Downloads/Volume10No8/Paper_42-A_Methodology_for_Engineering_Domain_Ontology.pdf" },
+      { "text": "Using Combined List Hierarchy and Headings of HTML Documents for Learning Domain-Specific Ontology. International Journal of Advanced Computer Science and Applications (IJACSA), vol. 11, no. 4, 2020.", "doi": "10.14569/IJACSA.2020.0110431" },
+      { "text": "A Novel Approach to Explore Edhi Foundation Knowledge for Ontology Construction. International Journal of Advanced Computer Science and Applications (IJACSA).", "url": "http://paper.ijcsns.org/07_book/202003/20200306.pdf" }
+    ]
+  },
+
+  "tanzeela-kousar": {
+    "set": { "qualification": "Ph.D. Computer Science" },
+    "academic": [
+      { "degree": "Ph.D. Computer Science", "level": "Doctorate", "institution": "University of Technology Malaysia (UTM), Malaysia", "year": "2021 – 2026" },
+      { "degree": "MS Computer Science", "level": "Masters", "institution": "National University of Computer and Emerging Sciences (FAST), Karachi", "year": "2011", "note": "CGPA 3.10 / 4.00 · Supervisor: Dr. Zubair Sheikh" },
+      { "degree": "BS Computer Science", "level": "Graduation", "institution": "Bahauddin Zakariya University, Multan", "year": "2004 – 2008", "note": "CGPA 3.12 / 4.00" }
+    ],
+    "experience": [
+      { "org": "Institute of CS & IT, The Women University Multan", "role": "Lecturer", "duration": "Nov 2015 – Present", "notes": ["Teaching and supervising undergraduate and graduate students; QEC/HEC quality-enhancement work; internship coordination and graduate placement; Girls Hostel Warden, Internship Committee Convener and Departmental Games Convener."] },
+      { "org": "COMSATS Institute of Information Technology, Vehari Campus", "role": "Lecturer", "duration": "Aug 2011 – Nov 2015", "notes": ["Taught undergraduate and postgraduate CS courses; managed student and faculty hostels; arranged internships; Girls Hostel Warden, Internship Committee Convener and Departmental Games Convener."] },
+      { "org": "National University of Computer and Emerging Sciences, Karachi", "role": "Research Assistant / Lab Engineer", "duration": "Apr 2010 – May 2011", "notes": ["Supported university web development and ran undergraduate lab sessions."] }
+    ],
+    "theses": [
+      { "level": "MS (CS)", "title": "Comparative analysis of workflow languages emphasizing the need of context awareness" },
+      { "level": "BS final-year project", "title": "Online Sale System" }
+    ],
+    "courses": ["Network Security", "Programming Fundamentals", "Computer Communication and Networks", "Software Quality Assurance", "Internet Architecture and Protocols", "Compiler Construction", "Software Engineering", "Computer Architecture", "Object Oriented Programming"],
+    "interests": ["Image Processing", "Biomedical Imaging", "Computer Vision", "Cloud Computing", "Context Awareness", "Networking", "IoT Security"],
+    "metrics": [
+      { "label": "Citations", "value": "330" },
+      { "label": "h-index", "value": "4" },
+      { "label": "i10-index", "value": "4" },
+      { "label": "Teaching", "value": "15 years" }
+    ],
+    "events": [
+      { "text": "Organizer, TechXpo-2026 Final Year Project Exhibition and Poster Competition, Institute of CS & IT", "dates": "9 June 2026" },
+      { "text": "Organizer, TechXpo-2025, Institute of CS & IT", "dates": "1 July 2025" },
+      { "text": "Organizer, TechXpo-2024, Institute of CS & IT", "dates": "11 July 2024" },
+      { "text": "2nd International Conference on Artificial Intelligence, Computing & Data Sciences (AICD-25), Institute of CS & IT, The Women University Multan", "dates": "2025" },
+      { "text": "1st International Conference on Emerging Trends & Challenges in Artificial Intelligence (ICETCAI 2024), Institute of CS & IT, The Women University Multan", "dates": "9–10 Jan 2024" },
+      { "text": "2nd National Conference on Advancements in Sciences & Research, COMSATS, Vehari", "dates": "Mar 2014" },
+      { "text": "11th International Conference on Frontiers of Information Technology, COMSATS, Abbottabad", "dates": "" },
+      { "text": "10th International Conference on Frontiers of Information Technology, COMSATS, Abbottabad", "dates": "" }
+    ],
+    "publicationsAppend": [
+      { "text": "Awais, M., Iqbal, S., Rasool, Q., & Kousar, T. (2022). Optical character recognition of Urdu text using histogram of oriented gradient features [Preprint]. Research Square.", "doi": "10.21203/rs.3.rs-2117151/v1" },
+      { "text": "Jameel, A., Bajwa, I. S., Ponum, M., Kousar, T., Afzaal, R., Ali, S., Jameel, R., & Jameel, S. (2022). Prognosis of hepatitis disease classification using non-linear compound algorithms [Preprint]." }
+    ]
+  },
+
+  "wajeeha-yaseen": {
+    "academic": [
+      { "degree": "MS Computer Science", "level": "Masters", "institution": "Air University, Multan Campus", "year": "2019 – 2021", "note": "CGPA 3.3" },
+      { "degree": "BS Computer Science", "level": "Bachelors", "institution": "MNS University of Agriculture, Multan", "year": "2014 – 2018", "note": "CGPA 3.91 · 84% · 1st position" },
+      { "degree": "FSc Pre-Engineering", "level": "Intermediate", "institution": "F.G. Degree College for Women, Multan (FBISE)", "year": "2012 – 2014", "note": "70% · 1st Division" },
+      { "degree": "Matriculation", "level": "Secondary", "institution": "F.G. Girls Public School, Multan (FBISE)", "year": "2010 – 2012", "note": "82% · 1st Division" }
+    ],
+    "experience": [
+      { "org": "The Women University Multan", "role": "Lecturer, Computer Science (BPS-18)", "duration": "31 Aug 2022 – Present", "notes": ["Teaching Programming Fundamentals, OOP, COAL, Data Structures & Algorithms, Artificial Intelligence, Computer Architecture and Computer Vision; supervised 46+ BSCS and BSIT final-year projects (2022–2026)."] },
+      { "org": "MNS University of Agriculture, Multan", "role": "Visiting Lecturer, Computer Science", "duration": "1 Apr 2021 – 1 Apr 2022", "notes": ["Introduction to Computing, Programming Fundamentals, Discrete Structures, Introduction to HTML."] },
+      { "org": "The Women University Multan", "role": "Visiting Lecturer, Computer Science", "duration": "5 May 2021 – 1 Apr 2022", "notes": ["Introduction to Computing, Introduction to E-Commerce, Database Administration."] },
+      { "org": "Govt. Degree College (W), Mumtazabad, Multan", "role": "College Teaching Intern (CTI), Computer Science", "duration": "1 Sep 2019 – 31 May 2021" },
+      { "org": "Galaxy Group of Colleges, Multan", "role": "Lecturer, Computer Science", "duration": "2 July 2018 – 20 Dec 2018" },
+      { "org": "GEMS School", "role": "Lecturer, Computer / Physics / Mathematics", "duration": "20 Feb 2018 – 2 June 2018" },
+      { "org": "Pakistan Telecommunication Company Limited (PTCL)", "role": "Intern — Transmission, Switching and Wireless departments", "duration": "25 July 2017 – 6 Oct 2018" },
+      { "org": "Multan Electric Power Company (MEPCO)", "role": "Intern — \"Customer Bill Information via SMS\" project", "duration": "17 Aug 2017 – 29 Sep 2017" }
+    ],
+    "research": [
+      { "text": "Brain Tumor Segmentation Using Deep Learning (MS thesis, Air University, Multan Campus)", "duration": "1 year" },
+      { "text": "Current: deep learning for medical image segmentation and classification", "duration": "" },
+      { "text": "Future: explainable AI for medical diagnostics; deep learning for agricultural and industrial image classification", "duration": "" }
+    ],
+    "roles": [
+      { "text": "Focal Person – Scholarship", "dates": "July 2024 – Apr 2026" },
+      { "text": "CM Laptop Scheme 2025", "dates": "Mar 2025 – Apr 2026" },
+      { "text": "Member – Departmental QEC", "dates": "Sep 2023 – Mar 2026" },
+      { "text": "Time Table In-charge", "dates": "Jan 2023 – Oct 2024" },
+      { "text": "CS Program Coordinator", "dates": "Jan 2023 – July 2024" },
+      { "text": "Lab-3 and Room In-charge", "dates": "Jan 2023 – July 2024" },
+      { "text": "Member – Admission Committee for Computer Science", "dates": "Jan 2022 – July 2024" },
+      { "text": "Student Project Schedule and Topics Approvals", "dates": "Mar 2023 – July 2024" },
+      { "text": "Visiting Committee", "dates": "Aug 2023 – July 2024" },
+      { "text": "Students Registration", "dates": "Sep 2023 – July 2024" },
+      { "text": "Member – Admission Committee for Information Technology (Evening)", "dates": "July 2024" }
+    ],
+    "events": [
+      { "text": "Host, TechXpo-2026: Final Year Project Exhibition and Poster Competition, Institute of CS & IT", "dates": "9 June 2026" },
+      { "text": "Chief Organizer, 2nd International Conference on Artificial Intelligence, Computing & Data Sciences (AICD-2025)", "dates": "25–26 Nov 2025" },
+      { "text": "Chief Organizer, TechXpo-2025: Final Year Project Exhibition and Poster Competition", "dates": "1 July 2025" },
+      { "text": "Organizer, 1st International Conference on Emerging Trends & Challenges in Artificial Intelligence (ICETCAI 2024)", "dates": "9–10 Jan 2024" },
+      { "text": "Co-Organizer & Speaker, International Sci-Arts Conference (Award Shield)", "dates": "" },
+      { "text": "Organizer, Pink Ribbon Day Awareness Event, The Women University Multan", "dates": "Oct 2022" },
+      { "text": "Organizer, Eid Milad-un-Nabi ﷺ celebration, Department of Computer Science", "dates": "2022" },
+      { "text": "Participant, Training Workshop on Intellectual Property Rights and Patent Writing, ORIC", "dates": "2 Oct 2023" },
+      { "text": "Participant, 2nd International Conference on Food & Applied Sciences (ICFAS-2024), Nathia Gali", "dates": "2024" },
+      { "text": "Participant, TechXpo-2024, Institute of CS & IT", "dates": "2024" },
+      { "text": "Participant, International Conference on Artificial Intelligence and Emerging Technologies (ICAIET-2023), MNS University of Agriculture, Multan", "dates": "2023" },
+      { "text": "Participant, seminars on Smart Business Intelligence and React Native, Institute of CS & IT", "dates": "" },
+      { "text": "Participant, Freelancing & Digital Marketing Conference, CCRI, Multan", "dates": "" },
+      { "text": "Participant, Cyber Security Conference, BZU Multan", "dates": "" },
+      { "text": "Participant, Red Hat Linux Workshop, MNS University of Agriculture, Multan", "dates": "" }
+    ],
+    "certifications": ["NAHE Faculty Training Program (30-Day), National Academy of Higher Education, HEC — 2025", "IEEE Learning & Research for Pakistan Students & Researchers: An Overview of IEEE Xplore Digital Library — IEEE, 2026", "From Research to Publication: An Overview on IEEE Publication Process — IEEE, 2025", "Programming for Everybody (Getting Started with Python) — University of Michigan (Coursera), 2020", "Neural Network from Scratch in TensorFlow — Rhyme (Coursera), 2020"],
+    "interests": ["Artificial Intelligence", "Machine Learning", "Deep Learning", "Medical Imaging", "Computer Vision", "Explainable AI", "Data Mining"],
+    "skills": ["C", "C++", "C#", "Java", "Python", "SQL", "Assembly Language", "HTML", "CSS", "JavaScript", "TensorFlow", "Keras", "Microsoft SQL Server", "MS Access", "Jupyter Notebook", "Google Colab", "VS Code", "Visual Studio", "Eclipse", "Emu8086", "Adobe Photoshop", "Canva"],
+    "links": [
+      { "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=mk20T8AAAAAJ&hl=en" },
+      { "label": "ORCID", "url": "https://orcid.org/0009-0000-6002-511X" },
+      { "label": "ResearchGate", "url": "https://www.researchgate.net/profile/Wajeeha-Yaseen-2" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/wajeeha-yaseen-748687130" }
+    ],
+    "publicationsAppend": [
+      { "group": "Conference abstracts", "text": "Comparative Study of Brain Tumor Segmentation Using Different Segmentation Techniques. ICETCAI 2024, The Women University Multan, 9–10 Jan 2024." },
+      { "group": "Conference abstracts", "text": "IoT Security in Real-Time Healthcare: A Comparative Framework Analysis. ICFAS-24, Nathia Gali, 19–21 Aug 2024." },
+      { "group": "Conference abstracts", "text": "Real-Time Face Mask Detection and Crowd Sensing. ICFAS-24, Nathia Gali, 19–21 Aug 2024." },
+      { "group": "Conference abstracts", "text": "Exploring the Power of Generative AI: Enhancing Capabilities and Eradicating Limitations. ICFAS-23, Dir-Kumrat, 3–5 Aug 2023." },
+      { "group": "Conference abstracts", "text": "Adapting Food Routines in the Post COVID-19 Era. ICFAS-23, Dir-Kumrat, 3–5 Aug 2023." },
+      { "group": "Conference abstracts", "text": "Machine Learning Techniques on Celiac Disease. ICFAS-23, Dir-Kumrat, 3–5 Aug 2023." },
+      { "group": "Conference abstracts", "text": "Using Large Language Models for Understanding Journalistic Polarization on Social Media. ICFAS-23, Dir-Kumrat, 3–5 Aug 2023." }
+    ]
+  }
+}

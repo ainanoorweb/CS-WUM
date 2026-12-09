@@ -21,6 +21,9 @@ DATA = ROOT / "src" / "data"
 MEDIA = json.loads((DATA / "media.json").read_text())
 OVERRIDES_FILE = ROOT / "scripts" / "faculty.overrides.json"
 OVERRIDES = json.loads(OVERRIDES_FILE.read_text()) if OVERRIDES_FILE.exists() else {}
+CV_FILE = ROOT / "scripts" / "faculty.cv.json"
+CV = json.loads(CV_FILE.read_text()) if CV_FILE.exists() else {}
+LIST_FIELDS = ("roles", "courses", "interests", "theses", "projects", "events", "certifications", "skills", "languages", "metrics", "links")
 
 # member config lives in a JS module; read the few fields we need with a regex
 CFG_SRC = (ROOT / "scripts" / "members.config.mjs").read_text()
@@ -347,6 +350,29 @@ def apply_overrides(rec):
     return rec
 
 
+def apply_cv(rec):
+    """Merge the details from the member's own CV (scripts/faculty.cv.json)."""
+    c = CV.get(rec["slug"], {})
+    for k in ("academic", "experience", "publications", "research"):
+        if k in c:
+            rec[k] = c[k]
+    if "academicPrepend" in c:
+        rec["academic"] = c["academicPrepend"] + rec["academic"]
+    if "publicationsAppend" in c:
+        extra = c["publicationsAppend"]
+        if any(p.get("group") for p in extra):
+            for p in rec["publications"]:
+                p.setdefault("group", "Journal articles")
+        rec["publications"] = rec["publications"] + extra
+    rec["honours"] = rec["honours"] + c.get("honoursAdd", [])
+    for k in LIST_FIELDS:
+        rec[k] = c.get(k, [])
+    rec["certificationsNote"] = c.get("certificationsNote", "")
+    for k, v in c.get("set", {}).items():
+        rec[k] = v
+    return rec
+
+
 def build():
     records = []
     for slug, media in MEDIA["members"].items():
@@ -387,8 +413,9 @@ def build():
                 "aspect": p["aspect"],
                 "cutout": media.get("cutout"),
             }
-        records.append(apply_overrides(rec))
-    records.sort(key=lambda r: (r["order"], r["name"].split(". ", 1)[-1]))
+        records.append(apply_cv(apply_overrides(rec)))
+    # HOD first, then members with a photo, then the rest (alphabetical inside each group)
+    records.sort(key=lambda r: (r["order"], 0 if r["photo"] else 1, r["name"].split(". ", 1)[-1]))
     for i, r in enumerate(records, 1):
         r["order"] = i
     (DATA / "faculty.json").write_text(json.dumps(records, indent=2, ensure_ascii=False) + "\n")
