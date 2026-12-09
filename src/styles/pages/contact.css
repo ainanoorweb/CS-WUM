@@ -790,8 +790,14 @@
   }
   .ct-map__map .leaflet-container,
   .ct-map__map.leaflet-container {
-    font-family: var(--f-ui);
     background: #dfe5f4;
+  }
+  /* Leaflet's own stylesheet is unlayered; !important inside a layer is what outranks it */
+  .ct-map__map.leaflet-container,
+  .ct-map__map .leaflet-container,
+  .ct-map__map .leaflet-control-attribution,
+  .ct-map__map .leaflet-control-zoom a {
+    font-family: var(--f-ui) !important;
   }
   .ct-map__distance {
     position: absolute;

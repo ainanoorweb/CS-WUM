@@ -6,7 +6,7 @@
     --sa-navy: #070c26;
     --sa-navy-2: #0d1640;
     --sa-line-d: rgb(255 255 255 / 0.1);
-    --sa-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+    --sa-mono: var(--f-ui); /* technical labels stay in the site's own UI face */
     --sa-paper: #f4f2ec;
     background: var(--c-surface);
   }
@@ -20,8 +20,12 @@
   }
   .sa-mono {
     font-family: var(--sa-mono);
-    font-size: 0.86em;
-    letter-spacing: 0;
+    font-size: 0.9em;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .page-student {
+    font-variant-numeric: tabular-nums;
   }
   .sa-label,
   .sa-kicker {
@@ -181,7 +185,7 @@
     }
   }
   .sa-hero__title {
-    font: 400 clamp(4.5rem, 11vw, 11rem) / 0.86 var(--f-display);
+    font: 400 clamp(4.5rem, 11vw, 11rem) / 0.94 var(--f-display);
     text-transform: uppercase;
     margin: 0 0 1.6rem;
     display: flex;
@@ -191,7 +195,8 @@
   .sa-hero__title span {
     display: inline-block;
     overflow: hidden;
-    padding-bottom: 0.04em;
+    padding: 0.14em 0.02em 0.1em; /* Anton runs above its line box: keep the tops clear of the clip */
+    margin: -0.14em -0.02em -0.1em;
   }
   .sa-hero__title span:last-child {
     color: transparent;

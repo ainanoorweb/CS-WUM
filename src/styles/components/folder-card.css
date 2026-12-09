@@ -235,7 +235,8 @@
   font-weight: 700;
   font-size: max(24px, 6.6cqw);
   line-height: 1.02;
-  padding-top: 0.06em;
+  padding: 0.06em 0 0.22em; /* room for descenders (j, y, q) inside the ellipsis clip */
+  margin-bottom: -0.22em;
   letter-spacing: 0.005em;
   white-space: nowrap;
   overflow: hidden;

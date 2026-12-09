@@ -1307,7 +1307,7 @@
     background: #fff;
   }
   .hm-fbapp__bar b {
-    font: 800 1.3rem/1 system-ui, sans-serif;
+    font: 700 1.3rem/1 var(--f-ui);
     color: #1877f2;
     letter-spacing: -0.04em;
   }

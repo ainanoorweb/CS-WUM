@@ -20,7 +20,7 @@
   left: var(--x);
   bottom: -40px;
   font-size: var(--size);
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-family: var(--f-ui);
   font-weight: 700;
   opacity: 0.16;
   animation: glyph-rise var(--glyph-dur, 18s) linear infinite;
@@ -164,18 +164,21 @@ a.social__link:hover {
 .site-footer__giant {
   position: relative;
   margin-top: clamp(30px, 4vw, 60px);
-  height: clamp(170px, 28vw, 440px);
+  height: clamp(130px, 27vw, 440px);
 }
 .site-footer__giant-text {
   position: absolute;
   inset: auto 0 0;
   display: flex;
   justify-content: center;
-  font-family: var(--f-serif);
-  font-size: clamp(9rem, 33vw, 34rem);
-  line-height: 0.78;
+  /* same face as the CS & IT wordmark in the header */
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: clamp(5.5rem, 25vw, 26rem);
+  letter-spacing: -0.045em;
+  line-height: 0.8;
   color: var(--c-blue);
-  transform: translateY(2%);
+  transform: translateY(-0.04em); /* whole letters sit on the bar, nothing sliced off */
   z-index: 1;
 }
 .site-footer__giant-text [data-mag] {
@@ -183,7 +186,7 @@ a.social__link:hover {
   will-change: transform;
 }
 .site-footer__giant-text .amp {
-  font-style: italic;
+  font-style: normal;
 }
 .site-footer__giant-text .sp {
   width: 0.18em;
