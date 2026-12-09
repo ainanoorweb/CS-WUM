@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import site from './src/site.config.js';
 import { folderCard, esc } from './src/js/render/markup.js';
+import { aboutParts } from './src/js/render/about-markup.js';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -75,6 +76,10 @@ function sitePartials() {
               ? `<img class="site-footer__crest" src="${base}img/brand/university-crest@192.webp" width="96" height="96" alt="${esc(site.universityName)} crest" loading="lazy" />`
               : `<span class="site-footer__crest site-footer__crest--slot" role="img" aria-label="${esc(site.universityName)} crest (image pending)"><span aria-hidden="true">University<br>crest</span></span>`,
           )
+          .replace(/<!-- @about-(\w+) -->/g, (m, k) => {
+            const parts = aboutParts(base);
+            return k in parts ? parts[k] : m;
+          })
           .replace('<!-- @faculty-grid -->', faculty.map((m) => folderCard(m, { base })).join(''))
           .replace('<!-- @faq-jsonld -->', () => {
             // FAQPage structured data from the same knowledge file (unverified answers are left out)

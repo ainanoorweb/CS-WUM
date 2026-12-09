@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-page="about">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>About Us — {{instituteName}}, {{universityName}}</title>
+    <meta name="description" content="The {{instituteName}} at {{universityName}}, since 2013: our story, two campuses, vision, mission, objectives and core values." />
+    <meta name="theme-color" content="#356bff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="About Us — {{instituteName}}" />
+    <meta property="og:description" content="Since 2013 at {{universityName}}: our story, campuses, vision, mission and core values." />
+    <meta property="og:image" content="{{base}}og-faculty.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="{{base}}favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="{{base}}apple-touch-icon.png" />
+    <!-- @preload-fonts -->
+    <script>
+      (function (d) {
+        var c = d.documentElement.classList;
+        c.add('js');
+        c.add(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'motion');
+      })(document);
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/pages/about.css" />
+  </head>
+  <body class="page-about">
+    <!-- @include header -->
+    <div class="ab-grid-bg" aria-hidden="true"><span class="ab-grid-bg__glow ab-grid-bg__glow--a"></span><span class="ab-grid-bg__glow ab-grid-bg__glow--b"></span></div>
+
+    <main id="main">
+      <!-- ================= HERO (draft design) ================= -->
+      <section class="ab-hero" data-ab-hero aria-labelledby="ab-title">
+        <div class="ab-hero__card" data-hero-card>
+          <span class="ab-hero__card-glow" aria-hidden="true"></span>
+          <p class="ab-hero__about" aria-hidden="true" data-about-word><span>A</span><span>B</span><span>O</span><span>U</span><span>T</span><span class="ab-hero__gap"> </span><span>U</span><span>S</span></p>
+          <div class="ab-hero__student" data-student style="--mask: url('{{base}}img/about/student-560.webp')">
+            <div class="ab-hero__student-move" data-student-move>
+              <!-- @about-student -->
+              <span class="ab-hero__sheen" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ab-hero__left" data-hero-left>
+          <a class="ab-hero__crest" href="{{universityUrl}}" target="_blank" rel="noopener">
+            <img src="{{base}}img/about/wum-logo.png" width="225" height="225" alt="" />
+            <span>The Women<br />University Multan</span>
+          </a>
+          <p class="ab-hero__since"><span class="ab-hero__since-word">Since</span><span class="ab-hero__since-year" data-count-to="2013" data-count-from="1990">2013</span></p>
+          <h1 class="ab-hero__title" id="ab-title"><span class="visually-hidden">About Us — </span><span class="ab-hero__line" data-hero-line>Institute <span class="ab-hero__of">Of</span></span><span class="ab-hero__line" data-hero-line>CS &amp; IT</span></h1>
+          <div class="ab-hero__bottom">
+            <p class="ab-hero__tag" data-hero-line>We build the future</p>
+            <p class="ab-hero__text" data-hero-line>We turn curiosity into innovation through technology, creativity, and knowledge. We empower the next generation to explore possibilities, solve real-world challenges, and shape a smarter digital future.</p>
+          </div>
+        </div>
+
+        <ul class="ab-hero__stats" role="list" data-hero-stats>
+          <!-- @about-stats -->
+        </ul>
+
+        <a class="ab-hero__scroll" href="#intro" data-hero-scroll><span>Scroll</span><i aria-hidden="true"></i></a>
+      </section>
+
+      <!-- ================= INTRODUCTION ================= -->
+      <section class="ab-intro" id="intro" data-intro data-header-blend aria-labelledby="ab-intro-h">
+        <div class="ab-wrap">
+          <p class="ab-kicker ab-kicker--light" id="ab-intro-h"><span>01</span> Introduction</p>
+          <p class="ab-intro__text" data-fill><!-- @about-intro --></p>
+          <ul class="ab-facts" role="list"><!-- @about-facts --></ul>
+        </div>
+      </section>
+
+      <!-- ================= OUR STORY / HISTORY ================= -->
+      <section class="ab-story" data-story aria-labelledby="ab-story-h">
+        <div class="ab-story__head ab-wrap">
+          <p class="ab-kicker"><span>02</span> Our story</p>
+          <h2 class="ab-h2" id="ab-story-h">History in <em>five</em> chapters</h2>
+        </div>
+        <div class="ab-story__viewport" data-story-viewport>
+          <div class="ab-story__track" data-story-track>
+            <div class="ab-story__rail" aria-hidden="true"><span class="ab-story__rail-fill" data-rail-fill></span></div>
+            <ol class="ab-story__list" role="list"><!-- @about-story --></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TWO CAMPUSES (morning / night style switch) ================= -->
+      <section class="ab-campus" data-campus aria-labelledby="ab-campus-h">
+        <div class="ab-campus__scenes" id="campus-panel" role="tabpanel" aria-labelledby="tab-matital" data-campus-panel>
+          <!-- @about-campusScenes -->
+        </div>
+        <div class="ab-campus__fog" aria-hidden="true" data-campus-fog>
+          <span class="ab-campus__fog-layer ab-campus__fog-layer--back"></span>
+          <span class="ab-campus__fog-layer ab-campus__fog-layer--mid"></span>
+          <span class="ab-campus__fog-layer ab-campus__fog-layer--front"></span>
+          <span class="ab-campus__mist" data-campus-mist></span>
+        </div>
+        <div class="ab-campus__ui">
+          <div class="ab-campus__head">
+            <p class="ab-kicker"><span>03</span> Our campuses</p>
+            <h2 class="ab-campus__title" id="ab-campus-h"><span class="ab-campus__pre">Two campuses, one institute</span><span class="ab-campus__name" data-campus-name aria-live="polite"><!-- @about-campusFirstName --></span></h2>
+          </div>
+          <div class="ab-campus__controls">
+            <div class="ab-campus__tabs" role="tablist" aria-label="Choose a campus" data-campus-tabs>
+              <span class="ab-campus__thumb" aria-hidden="true" data-campus-thumb></span>
+              <!-- @about-campusTabs -->
+            </div>
+            <p class="ab-campus__text" data-campus-text><!-- @about-campusFirstText --></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VISION ================= -->
+      <section class="ab-vision" data-vision data-header-blend aria-labelledby="ab-vision-h">
+        <div class="ab-vision__stage" data-vision-stage>
+          <div class="ab-vision__lens" data-vision-lens>
+            <svg class="ab-vision__rings" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" /><circle cx="200" cy="200" r="150" /><circle cx="200" cy="200" r="110" /><circle cx="200" cy="390" r="5" /><circle cx="60" cy="96" r="4" /></svg>
+            <div class="ab-vision__inner ab-wrap">
+              <p class="ab-kicker ab-kicker--light"><span>04</span> Vision</p>
+              <h2 class="ab-vision__word" id="ab-vision-h" data-vision-word>Vision</h2>
+              <p class="ab-vision__text" data-vision-text><!-- @about-vision --></p>
+              <div class="ab-vision__horizon" data-vision-horizon>
+                <p>On the horizon</p>
+                <ul role="list"><!-- @about-horizon --></ul>
+              </div>
+            </div>
+          </div>
+          <p class="ab-vision__hint" aria-hidden="true" data-vision-hint>Look ahead</p>
+        </div>
+      </section>
+
+      <!-- ================= MISSION ================= -->
+      <section class="ab-mission" data-mission data-header-blend aria-labelledby="ab-mission-h">
+        <div class="ab-wrap">
+          <p class="ab-kicker ab-kicker--light"><span>05</span> Mission</p>
+          <h2 class="ab-h2 ab-h2--light" id="ab-mission-h">Learn it. Solve with it. <em>Discover</em> more.</h2>
+          <ol class="ab-mission__cards" role="list" data-mcards><!-- @about-mission --></ol>
+          <ul class="ab-mission__how" role="list" data-mhow><!-- @about-missionHow --></ul>
+        </div>
+      </section>
+
+      <!-- ================= OBJECTIVES ================= -->
+      <section class="ab-objectives" data-objectives aria-labelledby="ab-obj-h">
+        <div class="ab-wrap ab-objectives__grid">
+          <div class="ab-objectives__head">
+            <p class="ab-kicker"><span>06</span> Objectives</p>
+            <h2 class="ab-h2" id="ab-obj-h">What our graduates <em>go on</em> to do</h2>
+            <div class="ab-objectives__meter" aria-hidden="true"><span data-obj-meter></span></div>
+          </div>
+          <ol class="ab-objectives__list" role="list"><!-- @about-objectives --></ol>
+        </div>
+      </section>
+
+      <!-- ================= CORE VALUES (path) ================= -->
+      <section class="ab-values" data-values aria-labelledby="ab-values-h">
+        <div class="ab-values__head ab-wrap">
+          <p class="ab-kicker"><span>07</span> Core values</p>
+          <h2 class="ab-h2" id="ab-values-h"><span data-values-total><!-- @about-valuesCount --></span> values on <em>one path</em></h2>
+        </div>
+        <div class="ab-values__viewport" data-values-viewport>
+          <div class="ab-values__track" data-values-track>
+            <svg class="ab-values__svg" aria-hidden="true" data-values-svg><path class="ab-values__path-bg" data-values-path-bg /><path class="ab-values__path" data-values-path /></svg>
+            <ol class="ab-values__list" role="list"><!-- @about-values --></ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+    <script type="module" src="/src/js/pages/about.js"></script>
+  </body>
+</html>

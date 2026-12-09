@@ -153,6 +153,21 @@ Source photos are never modified, and no event photo or link is ever invented.
   - With reduced motion, everything is shown statically.
   - Deep links work with `#ach-<id>`; the hero tags jump to the first card of their category.
 
+## About Us (`/about/`)
+
+Hero from the draft (`source/About/Draft Design.webp`): the blue card, the Student Council cut-out and
+counters. Scrolling grows the card into the blue Introduction, where the words fill with colour. Then come
+Our Story (five chapters), Two campuses (a fog switch between Matital and Katchery), Vision (a lens
+opens), Mission, Objectives and the Core values path.
+
+- All text is in `src/data/about.js`, shortened from `source/About/About content.docx`. It is rendered into
+  the HTML at build time by `src/js/render/about-markup.js` (`<!-- @about-... -->` markers).
+- Images: `npm run about-assets` makes `public/img/about/` from `source/About/` (student cut-out, WUM logo)
+  and the Matital building cut-out from the Home page.
+- Katchery Campus has no building photo yet. Add one: put the file in `source/About/`, make
+  `public/img/about/katchery-1280/1920.(avif|webp)` the same way, and set `img: 'katchery'` for it in
+  `src/data/about.js`.
+
 ## Contact (`/contact/`) and FAQ (`/faq/`)
 
 - **All facts** come from `public/data/wum-knowledge.json` (contact channels, campuses, motto, FAQ). Edit that file; both pages and the chat assistant update together. Items with `"verify": true` show "Please confirm with the department" and are left out of the FAQ structured data.
