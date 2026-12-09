@@ -15,10 +15,10 @@ const img = (name, widths) => ({
 export const HERO = {
   wordmark: 'CS & IT',
   eyebrow: 'The Women University Multan',
-  lineA: 'Where technology',
-  lineB: 'meets',
-  accent: 'tomorrow',
-  sub: 'Institute of Computer Science & Information Technology',
+  lineA: 'Women who',
+  lineB: 'code the',
+  accent: 'future',
+  sub: 'Institute of Computer Science & Information Technology · Since 2013',
 };
 
 /* ---------------------------------------------------------------- messages */
@@ -135,10 +135,12 @@ export const SOCIETIES = [
 ];
 
 /* ---------------------------------------------------------------- student area (content to follow) */
+// the four tabs of the Student Area page (/student-area/), Fall 2026
 export const STUDENT_AREA = [
-  { id: 'date-sheet', label: 'Date Sheet', icon: 'calendar' },
-  { id: 'time-table', label: 'Time Table', icon: 'clock' },
-  { id: 'books', label: 'Books', icon: 'book' },
+  { id: 'time-table', label: 'Time Table', note: 'Official, per section', icon: 'clock' },
+  { id: 'date-sheet', label: 'Date Sheet', note: 'Official, per section', icon: 'calendar' },
+  { id: 'outlines', label: 'Course Outlines', note: 'HEC curriculum', icon: 'file' },
+  { id: 'books', label: 'Free Books', note: 'Free & legal to read', icon: 'book' },
 ];
 
 export const FEEDBACK_URL = 'http://121.52.158.205:8091/';

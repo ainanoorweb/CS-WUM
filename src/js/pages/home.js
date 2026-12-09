@@ -36,6 +36,7 @@ const ICON = {
   calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
   arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
@@ -66,7 +67,11 @@ function render() {
       </figure>
       <div class="hm-msg__text">
         <p class="hm-eyebrow" id="msg-${m.id}">${esc(m.kicker)}</p>
-        <p class="hm-msg__lead" data-msg-lead>${words(m.lead)}</p>
+        <figure class="hm-msg__quote" data-msg-quote>
+          <span class="hm-msg__mark" aria-hidden="true">“</span>
+          <blockquote class="hm-msg__lead" data-msg-lead><p>${words(m.lead)}</p></blockquote>
+          <figcaption class="hm-msg__by"><span class="hm-msg__dash" aria-hidden="true"></span><b>${esc(m.name)}</b><small>${esc(m.role)}</small></figcaption>
+        </figure>
         <div class="hm-msg__body" data-msg-body>
           ${m.body.map((p, k) => `<p${k > 0 ? ' data-more' : ''}>${esc(p)}</p>`).join('')}
           ${m.quote ? `<blockquote data-more>${esc(m.quote)}</blockquote>` : ''}
@@ -123,7 +128,7 @@ function render() {
 
   // student area + feedback
   $('[data-student-tiles]').innerHTML = STUDENT_AREA.map((t, i) => `
-    <li class="hm-tile" data-tile><span class="hm-tile__icon">${svg(t.icon)}</span><b>${esc(t.label)}</b><small>Coming soon</small><span class="hm-tile__no">0${i + 1}</span></li>`).join('');
+    <li class="hm-tile" data-tile><a href="${BASE}student-area/"><span class="hm-tile__icon">${svg(t.icon)}</span><b>${esc(t.label)}</b><small>${esc(t.note)}</small><span class="hm-tile__no">0${i + 1}</span></a></li>`).join('');
   $('[data-feedback]').href = FEEDBACK_URL;
 
   // social
@@ -154,9 +159,25 @@ function render() {
 }
 
 /* =============================================================== hero */
+// Keep the whole CS & IT wordmark below the header: on wide, short screens the CSS size would run under it.
+function fitWord() {
+  const word = $('[data-word]');
+  const scene = word.parentElement;
+  const header = $('.site-header');
+  word.style.removeProperty('font-size');
+  const fs = parseFloat(getComputedStyle(word).fontSize);
+  const top = scene.getBoundingClientRect().top + word.offsetTop; // the stage is pinned, so this holds while scrolling too
+  const limit = (header ? header.getBoundingClientRect().bottom : 80) + Math.max(18, innerHeight * 0.035);
+  // the word grows upward from its bottom edge; its box is ~0.86em tall (0.8 line + 0.06 padding)
+  if (top < limit) word.style.fontSize = `${Math.max(fs * 0.45, fs - (limit - top) / 0.86)}px`;
+}
+
 function hero() {
   const stage = $('[data-hero-stage]');
   const chars = $$('.hm-ch');
+  fitWord();
+  document.fonts?.ready.then(fitWord);
+  addEventListener('resize', fitWord);
   if (reduced) {
     gsap.set('[data-hero-line] > *, .hm-line > span', { autoAlpha: 1, yPercent: 0 });
     return;
@@ -225,6 +246,8 @@ function messages() {
       autoAlpha: 0, y: 24, stagger: 0.1, duration: 0.9,
       scrollTrigger: { trigger: $('[data-msg-body]', m), start: 'top 85%', once: true },
     });
+    gsap.from($('.hm-msg__mark', m), { scale: 0.4, rotate: -12, autoAlpha: 0, duration: 1, ease: 'back.out(1.6)', scrollTrigger: { trigger: $('[data-msg-quote]', m), start: 'top 82%', once: true } });
+    gsap.from($('.hm-msg__by', m), { x: -24, autoAlpha: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: $('.hm-msg__by', m), start: 'top 92%', once: true } });
     gsap.from($('.hm-msg__index', m), { yPercent: 60, autoAlpha: 0, scrollTrigger: { trigger: m, start: 'top 70%', end: 'center center', scrub: true } });
   });
 }
@@ -246,7 +269,6 @@ function programmes() {
         rotate: 0, y: 0, autoAlpha: 1, ease: 'power2.out',
         scrollTrigger: { trigger: c, containerAnimation: tween, start: 'left 100%', end: 'left 60%', scrub: 0.6 },
       });
-      gsap.to($('.hm-pcard__code', c), { xPercent: -18, ease: 'none', scrollTrigger: { trigger: c, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
     });
     return () => st.kill();
   });
@@ -301,28 +323,54 @@ function journey() {
       const n = $('[data-node]', s).getBoundingClientRect(), r = sec.getBoundingClientRect();
       return [n.left - r.left + n.width / 2, n.top - r.top + n.height / 2];
     });
-    const pts = [mob ? [22, 0] : [-W * 0.05, nodes[0][1] - H * 0.06]];
-    nodes.forEach(([x, y], i) => {
-      pts.push([x, y]);
-      const nxt = nodes[i + 1];
-      if (!nxt) return;
-      const my = (y + nxt[1]) / 2;
-      if (mob) pts.push([i % 2 ? 10 : 34, my]);
-      else if (i === 1 || i === 3) {
-        // loop: dip toward the far edge, curl back over itself, then continue
-        const side = x < W / 2 ? 1 : -1;
-        pts.push([x + side * W * 0.3, my - (nxt[1] - y) * 0.15], [x + side * W * 0.16, my + (nxt[1] - y) * 0.12], [x + side * W * 0.05, my - (nxt[1] - y) * 0.02]);
-      } else pts.push([x < W / 2 ? W * 0.94 : W * 0.06, my]);
-    });
-    pts.push(mob ? [22, H + 40] : [nodes.at(-1)[0] + (nodes.at(-1)[0] < W / 2 ? W * 0.4 : -W * 0.4), H + 40]);
-    // Catmull–Rom → cubic Bézier
-    let d = `M${pts[0][0]},${pts[0][1]}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-      const t = 0.5 / 3 * 2;
-      d += ` C${p1[0] + (p2[0] - p0[0]) * t},${p1[1] + (p2[1] - p0[1]) * t} ${p2[0] - (p3[0] - p1[0]) * t},${p2[1] - (p3[1] - p1[1]) * t} ${p2[0]},${p2[1]}`;
-    }
     const sw = mob ? 10 : Math.min(46, W * 0.03);
+    let d;
+    if (mob) {
+      const pts = [[22, 0]];
+      nodes.forEach(([x, y], i) => {
+        pts.push([x, y]);
+        const nxt = nodes[i + 1];
+        if (nxt) pts.push([i % 2 ? 10 : 34, (y + nxt[1]) / 2]);
+      });
+      pts.push([22, H + 40]);
+      // Catmull–Rom → cubic Bézier
+      d = `M${pts[0][0]},${pts[0][1]}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        const t = 1 / 3;
+        d += ` C${p1[0] + (p2[0] - p0[0]) * t},${p1[1] + (p2[1] - p0[1]) * t} ${p2[0] - (p3[0] - p1[0]) * t},${p2[1] - (p3[1] - p1[1]) * t} ${p2[0]},${p2[1]}`;
+      }
+    } else {
+      // desktop: the path runs straight down through each node (in a lane clear of the stop's text
+      // and photo), crosses over in the empty gap between stops with rounded corners, and rolls
+      // through one open loop in the gaps after stops 2 and 4
+      const r = Math.min(120, W * 0.08); // corner radius
+      const R = Math.max(sw * 1.9, 76); // loop radius: leaves clear space inside the roll
+      const f = (n) => Math.round(n * 10) / 10;
+      const y0 = nodes[0][1] - H * 0.045;
+      d = `M${f(-sw * 2)},${f(y0 - r)} L${f(nodes[0][0] - r)},${f(y0 - r)} Q${f(nodes[0][0])},${f(y0 - r)} ${f(nodes[0][0])},${f(y0)}`;
+      nodes.forEach(([x, y], i) => {
+        const nxt = nodes[i + 1];
+        if (!nxt) return;
+        const my = (y + nxt[1]) / 2, dir = nxt[0] > x ? 1 : -1, x2 = nxt[0];
+        const roll = i === 1 || i === 3, a = R * 0.36, span = 2 * Math.PI * a;
+        // keep straight runs either side of the roll so the corners never crowd it
+        const rc = roll ? Math.max(sw, Math.min(r, (Math.abs(x2 - x) - span) / 2 - sw)) : r;
+        d += ` L${f(x)},${f(my - rc)} Q${f(x)},${f(my)} ${f(x + dir * rc)},${f(my)}`;
+        if (roll) {
+          // prolate trochoid: one round roll above the line, entering and leaving horizontally
+          const xm = (x + x2) / 2;
+          d += ` L${f(xm - dir * span / 2)},${f(my)}`;
+          for (let k = 1; k <= 72; k++) {
+            const t = (k / 72) * 2 * Math.PI;
+            d += ` L${f(xm - dir * span / 2 + dir * (a * t + R * Math.sin(t)))},${f(my - R * (1 - Math.cos(t)))}`;
+          }
+        }
+        d += ` L${f(x2 - dir * rc)},${f(my)} Q${f(x2)},${f(my)} ${f(x2)},${f(my + rc)}`;
+      });
+      const [lx, ly] = nodes.at(-1);
+      d += ` L${f(lx)},${f(H + 40)}`;
+    }
     // decorative blue tape, drifting at the sides
     const tapeA = `M${W * 1.02},${H * 0.08} C${W * 0.86},${H * 0.1} ${W * 0.84},${H * 0.16} ${W * 0.9},${H * 0.19} S${W * 1.05},${H * 0.14} ${W * 0.92},${H * 0.24} S${W * 0.84},${H * 0.3} ${W * 1.03},${H * 0.31}`;
     const tapeB = `M${-W * 0.03},${H * 0.55} C${W * 0.1},${H * 0.56} ${W * 0.13},${H * 0.6} ${W * 0.06},${H * 0.63} S${-W * 0.04},${H * 0.66} ${W * 0.08},${H * 0.69} S${W * 0.14},${H * 0.74} ${-W * 0.03},${H * 0.76}`;

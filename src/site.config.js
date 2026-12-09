@@ -59,7 +59,7 @@ export default {
 
   // Social links — an empty href renders a muted, non-clickable icon ("coming soon").
   social: [
-    { id: 'facebook', label: 'Facebook', href: '' },
+    { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/wumofficial' },
     { id: 'instagram', label: 'Instagram', href: '' },
     { id: 'linkedin', label: 'LinkedIn', href: '' },
     { id: 'youtube', label: 'YouTube', href: '' },
