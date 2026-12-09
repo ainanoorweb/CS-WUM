@@ -101,6 +101,7 @@ function sitePartials() {
           ctaId: site.nav.cta.id,
           ctaLabel: site.nav.cta.label,
           shortName: site.shortName,
+          brandName: site.brandName,
           footerLine2: copy.footerLine2,
           peopleTitleTop: copy.peopleTitleTop,
           hodCopy: copy.hodCopy,

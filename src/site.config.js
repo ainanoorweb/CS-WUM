@@ -4,6 +4,7 @@ export default {
   instituteName: 'Institute of Computer Science & IT',
   universityName: 'The Women University Multan',
   shortName: 'CS & IT',
+  brandName: 'Institute of CS & IT', // the name beside the crest in the menu
   universityUrl: 'https://wum.edu.pk',
 
   // Privacy: phone numbers appear only in the expanded profile, and only when true.

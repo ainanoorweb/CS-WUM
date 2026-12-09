@@ -103,28 +103,47 @@
     translate: -50% 0;
     container-type: inline-size;
   }
-  .hm-hero__word {
+  /* "Institute of CS & IT" in the sky; --f is set by fitTitle() so it never reaches the dome */
+  .hm-hero__title {
+    --f: min(16vw, 22vh);
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 75%; /* sits on the roofline, above the dome: every letter stays fully visible */
-    z-index: -2;
+    left: 50%;
+    top: calc(var(--header-h) + clamp(10px, 2.4vh, 28px));
+    translate: -50% 0;
+    display: grid;
+    justify-items: center;
     margin: 0;
     text-align: center;
-    font: 700 min(23cqw, 30vw, 60vh) / 0.8 var(--f-display);
-    font-synthesis: none;
-    letter-spacing: 0.01em;
-    color: #fff;
-    filter: drop-shadow(0 18px 40px rgb(30 80 160 / 0.16));
+    text-transform: uppercase;
     white-space: nowrap;
+    font-synthesis: none;
+    perspective: 900px;
   }
-  .hm-hero__word > span[aria-hidden] {
-    display: inline-flex;
-    overflow: hidden;
-    padding-top: 0.06em;
+  .hm-hero__t1 {
+    font: 700 calc(var(--f) * 0.34) / 1 var(--f-display);
+    letter-spacing: 0.08em;
+    color: #0b1f6e;
   }
-  .hm-ch {
+  .hm-hero__t2 {
+    margin-top: calc(var(--f) * 0.02);
+    padding: 0.04em 0.04em 0.06em;
+    font: 700 var(--f) / 0.92 var(--f-display);
+    letter-spacing: 0.01em;
+    color: #0d2a9e;
+  }
+  .hm-hero__t2 .hm-tc {
+    padding-bottom: 0.02em;
+    background: linear-gradient(180deg, #2f5cff 0%, #1236c9 55%, #0a1f6e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hm-hero__title {
+    filter: drop-shadow(0 2px 0 rgb(255 255 255 / 0.55)) drop-shadow(0 14px 28px rgb(10 30 110 / 0.22));
+  }
+  .hm-tc {
     display: inline-block;
+    transform-origin: 50% 100%;
   }
   .hm-hero__building {
     position: absolute;
@@ -1591,10 +1610,6 @@
     .hm-hero__scene {
       width: 260vw;
       bottom: 0;
-    }
-    .hm-hero__word {
-      bottom: 77%;
-      font-size: 31vw;
     }
     .hm-msg,
     .hm-msg--hod {

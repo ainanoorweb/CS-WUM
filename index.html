@@ -35,13 +35,16 @@
         <div class="hm-hero__stage" data-hero-stage>
           <div class="hm-hero__sky" aria-hidden="true"><span class="hm-hero__sun" data-sun></span></div>
           <div class="hm-hero__scene">
-            <h1 class="visually-hidden" id="hm-title">{{instituteName}}, {{universityName}}</h1>
             <picture class="hm-hero__building" data-building>
               <source type="image/avif" srcset="{{base}}img/home/building-1280.avif 1280w, {{base}}img/home/building-1920.avif 1920w" sizes="max(118vw, 172vh)" />
               <source type="image/webp" srcset="{{base}}img/home/building-1280.webp 1280w, {{base}}img/home/building-1920.webp 1920w" sizes="max(118vw, 172vh)" />
               <img src="{{base}}img/home/building-1920.webp" width="1920" height="836" alt="The main building of The Women University Multan at Matital campus, with its glass dome" fetchpriority="high" decoding="async" />
             </picture>
           </div>
+          <h1 class="hm-hero__title" id="hm-title" aria-label="{{brandName}}, {{universityName}}" data-hero-title>
+            <span class="hm-hero__t1" aria-hidden="true" data-title-line>Institute of</span>
+            <span class="hm-hero__t2" aria-hidden="true" data-title-line>CS &amp; IT</span>
+          </h1>
           <div class="hm-fog" aria-hidden="true">
             <span class="hm-fog__layer hm-fog__layer--back" data-fog="back"></span>
             <span class="hm-fog__layer hm-fog__layer--mid" data-fog="mid"></span>

@@ -158,8 +158,32 @@ function render() {
 }
 
 /* =============================================================== hero */
+// The big "Institute of CS & IT" title lives in the sky: sized so its whole box always sits between
+// the menu and the top of the dome (never over the building, never cut by the screen edge).
+const DOME_TOP = 0.235; // the dome's top, as a share of the building photo's height
+function fitTitle() {
+  const title = $('[data-hero-title]');
+  const scene = $('.hm-hero__scene');
+  if (!title || !scene) return;
+  const sr = scene.getBoundingClientRect();
+  const top = title.offsetTop;
+  const domeTop = sr.top + sr.height * DOME_TOP;
+  const avail = domeTop - top - Math.max(14, innerHeight * 0.025);
+  title.style.setProperty('--f', '100px');
+  const h = title.offsetHeight, w = title.scrollWidth;
+  const f = Math.max(28, Math.min((avail / h) * 100, ((innerWidth * 0.92) / w) * 100, 260));
+  title.style.setProperty('--f', `${f.toFixed(1)}px`);
+}
+
 function hero() {
   const stage = $('[data-hero-stage]');
+  // letters for the title animation (the h1 keeps its full name in aria-label)
+  $$('[data-title-line]').forEach((l) => {
+    l.innerHTML = [...l.textContent].map((c) => (c === ' ' ? ' ' : `<span class="hm-tc">${esc(c)}</span>`)).join('');
+  });
+  fitTitle();
+  document.fonts?.ready.then(fitTitle);
+  addEventListener('resize', fitTitle);
   if (reduced) {
     gsap.set('[data-hero-line] > *, .hm-line > span', { autoAlpha: 1, yPercent: 0 });
     return;
@@ -169,11 +193,14 @@ function hero() {
     .from('[data-building]', { yPercent: 6, scale: 1.06, duration: 2, ease: 'power3.out' }, 0)
     .from('[data-sun]', { autoAlpha: 0, scale: 0.6, duration: 2 }, 0.2)
     .from('[data-fog]', { yPercent: 14, autoAlpha: 0, duration: 1.8, stagger: 0.12 }, 0.2)
-    .from('[data-hero-hint]', { autoAlpha: 0, y: 12, duration: 0.8 }, 1.2);
+    .fromTo('.hm-hero__t1 .hm-tc', { yPercent: 80, rotationX: -70, autoAlpha: 0 }, { yPercent: 0, rotationX: 0, autoAlpha: 1, duration: 1, stagger: 0.035, ease: 'power4.out' }, 0.35)
+    .fromTo('.hm-hero__t2 .hm-tc', { yPercent: 60, rotationX: -80, scale: 0.9, autoAlpha: 0 }, { yPercent: 0, rotationX: 0, scale: 1, autoAlpha: 1, duration: 1.2, stagger: 0.06, ease: 'power4.out' }, 0.6)
+    .from('[data-hero-hint]', { autoAlpha: 0, y: 12, duration: 0.8 }, 1.4);
 
   // scroll: fog rises, the building sinks into it, the statement appears in the white
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
-  tl.to('[data-building]', { yPercent: 4, scale: 1.1, duration: 1 }, 0)
+  tl.to('[data-hero-title]', { yPercent: -35, autoAlpha: 0, duration: 0.42, ease: 'power1.in' }, 0)
+    .to('[data-building]', { yPercent: 4, scale: 1.1, duration: 1 }, 0)
     .to('[data-sun]', { yPercent: 40, autoAlpha: 0.3, duration: 1 }, 0)
     .to('[data-fog="back"]', { yPercent: -58, duration: 0.8 }, 0)
     .to('[data-fog="mid"]', { yPercent: -82, duration: 0.85 }, 0)
@@ -191,9 +218,11 @@ function hero() {
   // the building drifts subtly with the pointer
   if (!matchMedia('(pointer: coarse)').matches) {
     const qb = gsap.quickTo('[data-building]', 'x', { duration: 1.4 });
+    const qt = gsap.quickTo('[data-hero-title]', 'x', { duration: 1.2 });
     stage.addEventListener('pointermove', (e) => {
       const nx = e.clientX / innerWidth - 0.5;
       qb(nx * 10);
+      qt(nx * -16);
     });
   }
 }
