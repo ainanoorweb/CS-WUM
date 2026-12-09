@@ -2,30 +2,23 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <nav class="site-header__bar" aria-label="Main">
-    <div class="site-header__side site-header__side--left">
-      <a class="site-header__logo" href="{{base}}" aria-label="{{instituteName}} — home">
-        <img src="{{base}}img/brand/crest@96.png" srcset="{{base}}img/brand/crest@96.webp 1x, {{base}}img/brand/crest@192.webp 2x" width="48" height="48" alt="" />
-      </a>
+    <a class="site-header__brand" href="{{base}}" aria-label="{{instituteName}}, {{universityName}}: home">
+      <img class="site-header__crest" src="{{base}}img/brand/crest@96.png" srcset="{{base}}img/brand/crest@96.webp 1x, {{base}}img/brand/crest@192.webp 2x" width="44" height="44" alt="" />
+      <span class="site-header__name" aria-hidden="true"><b>{{shortName}}</b><small>{{universityName}}</small></span>
+    </a>
+    <div class="site-header__nav" data-nav>
+      <span class="site-header__hover" aria-hidden="true" data-nav-hover></span>
       <ul class="site-header__links" role="list">
-        <!-- @nav-left -->
+        <!-- @nav-links -->
       </ul>
     </div>
-    <div class="site-header__notch">
-      <!-- the white "canvas" tab cut into the blue band (joins the white strip above it) -->
-      <svg class="site-header__notch-shape" viewBox="0 0 380 66" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H380V12C368 12 360 16 352 26L330 54C324 62 316 66 304 66H76C64 66 56 62 50 54L28 26C20 16 12 12 0 12Z" />
-      </svg>
-      <a class="site-header__wordmark" href="{{base}}" tabindex="-1" aria-hidden="true">{{shortName}}</a>
-    </div>
-    <div class="site-header__side site-header__side--right">
-      <ul class="site-header__links" role="list">
-        <!-- @nav-right -->
-      </ul>
-      <a class="site-header__cta" href="{{ctaHref}}">{{ctaLabel}}</a>
-      <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-        <span class="visually-hidden">Menu</span><span class="site-header__burger-lines" aria-hidden="true"></span>
-      </button>
-    </div>
+    <a class="site-header__cta" href="{{ctaHref}}" data-cta-id="{{ctaId}}">
+      <span>{{ctaLabel}}</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+    </a>
+    <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="visually-hidden">Menu</span><span class="site-header__burger-lines" aria-hidden="true"></span>
+    </button>
   </nav>
 </header>
 <div class="mobile-menu" id="mobile-menu" hidden data-menu>
@@ -34,5 +27,5 @@
       <!-- @nav-mobile -->
     </ul>
   </nav>
-  <p class="mobile-menu__foot">{{instituteName}} · {{universityName}}</p>
+  <p class="mobile-menu__foot"><img src="{{base}}img/brand/crest@96.webp" width="36" height="36" alt="" />{{instituteName}} · {{universityName}}</p>
 </div>

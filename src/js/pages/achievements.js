@@ -164,18 +164,23 @@ function intro(onDone) {
   const heroBust = $('.ac-circle__slot .ac-bust');
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: onDone });
+  // the circle (disk, ring, bust, bubbles) only appears once the wordmark has reached the top,
+  // so the two never overlap while the word is centred
+  const disk = $('.ac-circle__slot .ac-disk');
   tl.set(word, { y: toCentre, scale: 1.08 })
+    .set([disk, '.ac-ring__track', '[data-orbit]'], { autoAlpha: 0 }, 0)
     .add(revealLetters(word, { duration: 0.9, stagger: 0.045 }), 0.1)
-    .to(word, { y: 0, scale: 1, duration: 1.1, ease: 'power3.inOut' }, 1.05)
-    .fromTo('[data-ring]', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 1.35)
-    .fromTo('.ac-ring__track', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 1.35)
-    .fromTo(heroBust, { yPercent: 40, rotation: -24, autoAlpha: 0 }, { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 1.3, ease: 'back.out(1.3)' }, 1.5)
-    .fromTo(arms, { rotation: (i) => BUBBLE_ANGLES[i] + 70 }, { rotation: (i) => BUBBLE_ANGLES[i], duration: 1.3, stagger: 0.12, ease: 'power3.out' }, 1.9)
-    .fromTo(arms.map((a) => a.firstElementChild), { rotation: (i) => -(BUBBLE_ANGLES[i] + 70), scale: 0.3, autoAlpha: 0 }, { rotation: (i) => -BUBBLE_ANGLES[i], scale: 1, autoAlpha: 1, duration: 1.3, stagger: 0.12, ease: 'power3.out' }, 1.9)
-    .fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1 }, 1.7)
-    .fromTo('.ac-hero .ac-heading__line', { x: (i) => i * 46 }, { x: 0, duration: 1.1, ease: 'power3.inOut' }, 2.4)
-    .fromTo(['[data-hero-copy]', '[data-cta]'], { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.1 }, 2.3)
-    .fromTo(['[data-hero-note]', '[data-bar]'], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1 }, 2.6);
+    .to(word, { y: 0, scale: 1, duration: 0.95, ease: 'power3.inOut' }, 0.95)
+    .fromTo(disk, { scale: 0.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1, ease: 'back.out(1.4)' }, 1.8)
+    .fromTo('[data-ring]', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 1.85)
+    .to(['.ac-ring__track', '[data-orbit]'], { autoAlpha: 1, duration: 0.8 }, 1.85)
+    .fromTo(heroBust, { yPercent: 40, rotation: -24, autoAlpha: 0 }, { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 1.2, ease: 'back.out(1.3)' }, 2)
+    .fromTo(arms, { rotation: (i) => BUBBLE_ANGLES[i] + 70 }, { rotation: (i) => BUBBLE_ANGLES[i], duration: 1.2, stagger: 0.12, ease: 'power3.out' }, 2.3)
+    .fromTo(arms.map((a) => a.firstElementChild), { rotation: (i) => -(BUBBLE_ANGLES[i] + 70), scale: 0.3, autoAlpha: 0 }, { rotation: (i) => -BUBBLE_ANGLES[i], scale: 1, autoAlpha: 1, duration: 1.2, stagger: 0.12, ease: 'power3.out' }, 2.3)
+    .fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1 }, 1.9)
+    .fromTo('.ac-hero .ac-heading__line', { x: (i) => i * 46 }, { x: 0, duration: 1.1, ease: 'power3.inOut' }, 2.5)
+    .fromTo(['[data-hero-copy]', '[data-cta]'], { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.1 }, 2.4)
+    .fromTo(['[data-hero-note]', '[data-bar]'], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1 }, 2.8);
 }
 
 function heroAmbient() {

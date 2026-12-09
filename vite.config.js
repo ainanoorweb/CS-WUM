@@ -44,20 +44,19 @@ function sitePartials() {
         const href = (h) => (h.startsWith('/') ? base + h.slice(1) : h);
         const link = (l, cls = '') =>
           `<li><a class="${cls}" href="${href(l.href)}"${l.id === page ? ' aria-current="page"' : ''}>${esc(l.label)}</a></li>`;
-        const all = [...site.nav.left, ...site.nav.right];
+        const all = [...site.nav.links, site.nav.cta];
+        const half = Math.ceil(all.length / 2);
 
         let out = html
           .replace('<!-- @include header -->', read('src/partials/header.html'))
           .replace('<!-- @include footer -->', read('src/partials/footer.html'))
-          .replace('<!-- @nav-left -->', site.nav.left.map((l) => link(l)).join(''))
-          .replace('<!-- @nav-right -->', site.nav.right.map((l) => link(l)).join(''))
+          .replace('<!-- @nav-links -->', site.nav.links.map((l) => link(l, 'site-header__link')).join(''))
           .replace(
             '<!-- @nav-mobile -->',
-            all.map((l) => link(l, 'mobile-menu__link')).join('') +
-              `<li><a class="mobile-menu__link mobile-menu__link--portal" href="${href(site.nav.cta.href)}"${site.nav.cta.id === page ? ' aria-current="page"' : ''}>${esc(site.nav.cta.label)}</a></li>`,
+            all.map((l, i) => `<li><a class="mobile-menu__link${l === site.nav.cta ? ' mobile-menu__link--cta' : ''}" href="${href(l.href)}"${l.id === page ? ' aria-current="page"' : ''}><span class="mobile-menu__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${esc(l.label)}</a></li>`).join(''),
           )
-          .replace('<!-- @footer-col-1 -->', site.nav.left.map((l) => link(l)).join(''))
-          .replace('<!-- @footer-col-2 -->', site.nav.right.map((l) => link(l)).join(''))
+          .replace('<!-- @footer-col-1 -->', all.slice(0, half).map((l) => link(l)).join(''))
+          .replace('<!-- @footer-col-2 -->', all.slice(half).map((l) => link(l)).join(''))
           .replace(
             '<!-- @social -->',
             site.social
@@ -99,6 +98,7 @@ function sitePartials() {
           universityName: site.universityName,
           universityUrl: site.universityUrl,
           ctaHref: href(site.nav.cta.href),
+          ctaId: site.nav.cta.id,
           ctaLabel: site.nav.cta.label,
           shortName: site.shortName,
           footerLine2: copy.footerLine2,

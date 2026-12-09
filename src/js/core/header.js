@@ -1,9 +1,9 @@
 /**
  * MASTER HEADER behaviour (every page):
- *  - .is-over-hero while a [data-header-blend] surface (a blue hero) sits under the band: the band turns
- *    see-through so that hero's own blue joins the header seamlessly
+ *  - .is-over-hero while a [data-header-blend] surface (a blue hero) sits under the bar
  *  - hides on scroll-down, returns on scroll-up
- *  - mobile: full-screen blue menu with staggered Thunder-size links
+ *  - a soft pill follows the pointer across the links and rests on the current page
+ *  - compact (logo + menu button) whenever the links would not fit; full-screen menu with numbered links
  */
 import { gsap } from './gsap.js';
 import { getLenis, stopScroll, startScroll } from './lenis.js';
@@ -42,18 +42,36 @@ export function initHeader() {
   // expose so pages can re-evaluate after changing [data-header-blend] mid-scroll
   header.refreshTheme = () => header.classList.toggle('is-over-hero', darkUnderBar());
 
-  // — compact fallback: switch to the burger whenever the links would not fit —
-  const sides = header.querySelectorAll('.site-header__side');
-  const need = (side) => {
-    const kids = [...side.children].filter((k) => getComputedStyle(k).display !== 'none');
-    const cs = getComputedStyle(side);
-    const sum = kids.reduce((a, k) => a + k.getBoundingClientRect().width + parseFloat(getComputedStyle(k).marginLeft || 0), 0);
-    return sum + parseFloat(cs.columnGap || 0) * Math.max(0, kids.length - 1) + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-  };
+  // the Contact button marks its own page
+  const cta = header.querySelector('[data-cta-id]');
+  if (cta && cta.dataset.ctaId === document.documentElement.dataset.page) cta.setAttribute('aria-current', 'page');
+
+  // — compact fallback: switch to the menu button whenever the bar would overflow —
+  const bar = header.querySelector('.site-header__bar');
   const fit = () => {
     header.classList.remove('is-compact');
-    if ([...sides].some((s) => need(s) > s.clientWidth + 0.5)) header.classList.add('is-compact');
+    if (bar.scrollWidth > bar.clientWidth + 1 || (nav && nav.scrollWidth > nav.clientWidth + 1)) header.classList.add('is-compact');
+    placeHover(current);
   };
+
+  // — the hover pill —
+  const pill = header.querySelector('[data-nav-hover]');
+  const nav = header.querySelector('[data-nav]');
+  const current = header.querySelector('.site-header__link[aria-current="page"]');
+  function placeHover(link) {
+    if (!pill || !nav) return;
+    if (!link || !link.offsetWidth) return (pill.style.opacity = '0');
+    const n = nav.getBoundingClientRect(), r = link.getBoundingClientRect();
+    pill.style.width = `${r.width}px`;
+    pill.style.transform = `translateX(${r.left - n.left}px)`;
+    pill.style.opacity = '1';
+  }
+  header.querySelectorAll('.site-header__link').forEach((a) => {
+    a.addEventListener('pointerenter', () => placeHover(a));
+    a.addEventListener('focus', () => placeHover(a));
+  });
+  nav?.addEventListener('pointerleave', () => placeHover(current));
+  nav?.addEventListener('focusout', (e) => !nav.contains(e.relatedTarget) && placeHover(current));
   fit();
   addEventListener('resize', fit);
   document.fonts?.ready.then(fit);

@@ -28,22 +28,18 @@ export default {
     },
   },
 
-  // Main navigation — order matters: crest + left group | "CS & IT" wordmark | right group + portal button
+  // Main navigation (header, mobile menu and footer): logo + these pages, then the Contact button
   nav: {
-    left: [
+    links: [
       { id: 'home', label: 'Home', href: '/' },
+      { id: 'about', label: 'About', href: '/about/' },
       { id: 'faculty', label: 'Faculty', href: '/faculty/' },
       { id: 'events', label: 'Events', href: '/events/' },
       { id: 'achievements', label: 'Achievements', href: '/achievements/' },
+      { id: 'student-area', label: 'Student Area', href: '/student-area/' },
       { id: 'faq', label: 'FAQ', href: '/faq/' },
     ],
-    right: [
-      { id: 'about', label: 'About Us', href: '/about/' },
-      { id: 'campus-life', label: 'Campus Life', href: '/campus-life/' },
-      { id: 'contact', label: 'Contact Us', href: '/contact/' },
-    ],
-    // Button on the right of the header: the Student Area (timetables, date sheets, outlines, books)
-    cta: { id: 'student-area', label: 'Student Area', href: '/student-area/' },
+    cta: { id: 'contact', label: 'Contact Us', href: '/contact/' },
   },
 
   // Contact + FAQ pages (data itself lives in public/data/wum-knowledge.json)
