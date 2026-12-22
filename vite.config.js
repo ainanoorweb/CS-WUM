@@ -53,10 +53,19 @@ function sitePartials() {
           .replace('<!-- @nav-links -->', site.nav.links.map((l) => link(l, 'site-header__link')).join(''))
           .replace(
             '<!-- @nav-mobile -->',
-            all.map((l, i) => `<li><a class="mobile-menu__link${l === site.nav.cta ? ' mobile-menu__link--cta' : ''}" href="${href(l.href)}"${l.id === page ? ' aria-current="page"' : ''}><span class="mobile-menu__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${esc(l.label)}</a></li>`).join(''),
+            all.map((l, i) => `<li><a class="mobile-menu__link${l === site.nav.cta ? ' mobile-menu__link--cta' : ''}" href="${href(l.href)}"${l.id === page ? ' aria-current="page"' : ''}><span class="mobile-menu__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${esc(l.label)}</a></li>`).join('') +
+              (site.nav.portal?.href
+                ? `<li><a class="mobile-menu__link mobile-menu__link--portal" href="${esc(site.nav.portal.href)}" rel="noopener">${esc(site.nav.portal.label)}</a></li>`
+                : ''),
+          )
+          .replace(
+            '<!-- @portal-button -->',
+            site.nav.portal?.href
+              ? `<a class="site-header__portal" href="${esc(site.nav.portal.href)}" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg><span>${esc(site.nav.portal.label)}</span></a>`
+              : '',
           )
           .replace('<!-- @footer-col-1 -->', all.slice(0, half).map((l) => link(l)).join(''))
-          .replace('<!-- @footer-col-2 -->', all.slice(half).map((l) => link(l)).join(''))
+          .replace('<!-- @footer-col-2 -->', all.slice(half).map((l) => link(l)).join('') + (site.nav.portal?.href ? link({ id: 'portal', ...site.nav.portal }) : ''))
           .replace(
             '<!-- @social -->',
             site.social

@@ -145,6 +145,34 @@
   box-shadow: 0 0 0 1.5px var(--c-ink);
 }
 
+/* Portal Login: quieter outline pill beside Contact Us */
+.site-header__portal {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  height: 46px;
+  margin-right: 8px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid var(--c-ink);
+  color: var(--c-ink);
+  font: 700 0.93rem / 1 var(--f-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.site-header__portal svg {
+  width: 18px;
+  height: 18px;
+}
+.site-header__portal:hover,
+.site-header__portal:focus-visible {
+  background: var(--c-ink);
+  color: #fff;
+}
+
 /* Contact Us */
 .site-header__cta {
   display: inline-flex;
@@ -288,6 +316,17 @@
 .mobile-menu__link--cta .mobile-menu__n {
   display: none;
 }
+.mobile-menu__link--portal {
+  margin-top: 12px;
+  align-items: center;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid var(--c-ink);
+  color: var(--c-ink);
+  font: 700 1.05rem / 1 var(--f-ui);
+  letter-spacing: 0.04em;
+}
 .mobile-menu__foot {
   display: flex;
   align-items: center;
@@ -304,6 +343,7 @@
 
 /* compact: brand | menu button */
 .site-header.is-compact .site-header__nav,
+.site-header.is-compact .site-header__portal,
 .site-header.is-compact .site-header__cta {
   display: none;
 }
@@ -321,6 +361,7 @@
 }
 @media (max-width: 1080px) {
   .site-header__nav,
+  .site-header__portal,
   .site-header__cta {
     display: none;
   }

@@ -41,6 +41,8 @@ export default {
       { id: 'faq', label: 'FAQ', href: '/faq/' },
     ],
     cta: { id: 'contact', label: 'Contact Us', href: '/contact/' },
+    // Student / teacher / HOD portal (separate app). Empty href hides the button everywhere.
+    portal: { label: 'Portal Login', href: 'https://csit-wum-portal.vercel.app/login' },
   },
 
   // Contact + FAQ pages (data itself lives in public/data/wum-knowledge.json)
