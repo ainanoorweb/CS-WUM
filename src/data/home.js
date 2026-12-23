@@ -68,6 +68,7 @@ export const PROGRAMS = [
   { code: 'BSCS', name: 'BS Computer Science', shift: 'Evening', level: 'Undergraduate', status: 'open' },
   { code: 'BSIT', name: 'BS Information Technology', shift: 'Morning', level: 'Undergraduate', status: 'open' },
   { code: 'BSIT', name: 'BS Information Technology', shift: 'Evening', level: 'Undergraduate', status: 'open' },
+  { code: 'MS', name: 'Master of Science', shift: '', level: 'Postgraduate', status: 'soon' },
   { code: 'PhD', name: 'Doctor of Philosophy', shift: '', level: 'Postgraduate', status: 'soon' },
 ];
 
@@ -87,13 +88,13 @@ export const JOURNEY = {
   ribbon: 'INSTITUTE OF CS & IT',
   stops: [
     {
-      id: 'smart-room', title: 'Smart Room',
+      id: 'smart-room', title: 'Smart Classroom',
       text: 'A smart classroom with networked workstations, a large display and video-conferencing, for interactive and hybrid sessions.',
-      photo: img('journey-smart-room', [500]), alt: 'Students and faculty in the smart room, seated at workstations facing a large video-conference screen',
+      photo: img('journey-smart-room', [500]), alt: 'Students and faculty in the smart classroom, seated at workstations facing a large video-conference screen',
     },
     {
-      id: 'it-labs', title: 'IT Labs',
-      text: 'Three modern, air-conditioned computing labs with multimedia, on a LAN with 1 GB PERN internet, compilers, Oracle and SQL Server.',
+      id: 'it-labs', title: '5 IT Labs',
+      text: 'Five modern, air-conditioned computing labs with multimedia, on a LAN with 1 GB PERN internet, compilers, Oracle and SQL Server.',
       photo: img('journey-it-labs', [500]), alt: 'A computer lab with rows of desktop workstations and chairs',
       source: 'https://wum.edu.pk/institute-of-computer-science-and-information-technology/',
     },
@@ -143,4 +144,4 @@ export const STUDENT_AREA = [
   { id: 'books', label: 'Free Books', note: 'Free & legal to read', icon: 'book' },
 ];
 
-export const FEEDBACK_URL = 'http://121.52.158.205:8091/';
+export const FEEDBACK_URL = 'https://csit-wum-portal.vercel.app/login';
