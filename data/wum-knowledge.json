@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "purpose": "Single source of truth for the Contact page, FAQ page and the AI chat assistant.",
+    "researched": "2026-12-08",
+    "rule": "Entries with \"verify\": true could not be confirmed on an official page, or the sources disagree. Show them with softer wording and ask the department to confirm before launch.",
+    "sources": {
+      "contact": "https://wum.edu.pk/contact-us",
+      "admissions_ad": "https://wum.edu.pk/wp-content/uploads/2026/09/WUM-Admission-Advertisement-Fall-2026-Extended.pdf",
+      "institute": "https://wum.edu.pk/?p=5281",
+      "eligibility": "https://wum.edu.pk/?p=1008",
+      "hostel": "https://wum.edu.pk/about-us/resources-offices/hostel/",
+      "accreditation": "https://wum.edu.pk/accreditation/",
+      "hec": "https://www.hec.gov.pk/english/universities/Pages/Punjab/The-Women-University.aspx",
+      "home": "https://wum.edu.pk/"
+    }
+  },
+  "university": {
+    "name": "The Women University Multan",
+    "short": "WUM",
+    "motto": "Ilm \u2013 Tafakkur \u2013 Tadabbur",
+    "mottoEnglish": "Knowledge \u2013 Contemplation \u2013 Reflection",
+    "type": "Public sector, women-only, HEC-recognised, chartered by the Government of the Punjab",
+    "website": "https://wum.edu.pk",
+    "admissionsPortal": "https://admissions.wum.edu.pk"
+  },
+  "institute": {
+    "name": "Institute of Computer Science & Information Technology (CS&IT)",
+    "faculty": "Faculty of Sciences",
+    "established": 2013,
+    "programmes": ["BS Computer Science (BSCS)", "BS Information Technology (BSIT)"],
+    "students": "500+ undergraduate students",
+    "facultyAndStaff": "15+ (institute web page)",
+    "director": {"name": "Dr. Khadija Kanwal", "post": "Director / Assistant Professor", "email": "khadijakanwal.6022@wum.edu.pk"},
+    "campus": null,
+    "campusNote": "Which campus houses the Institute is not stated on the pages found. Confirm with the department.",
+    "verify": true
+  },
+  "contact": {
+    "channels": [
+      {
+        "id": "general", "label": "University front desk", "kind": "general",
+        "phone": ["061-9200811"], "fax": "061-4500950", "email": "info@wum.edu.pk",
+        "source": "contact", "verify": false
+      },
+      {
+        "id": "admissions", "label": "Admissions office", "kind": "admissions",
+        "address": "Chairperson Admission Committee, The Women University Multan, Opposite District Courts, LMQ Road, Multan",
+        "phone": ["061-9200199", "061-9066701", "061-9200191"], "email": "admissions@wum.edu.pk",
+        "portal": "https://admissions.wum.edu.pk", "source": "admissions_ad", "verify": false
+      },
+      {
+        "id": "director", "label": "Institute of CS&IT \u2013 Director", "kind": "institute",
+        "name": "Dr. Khadija Kanwal", "email": "khadijakanwal.6022@wum.edu.pk",
+        "note": "Direct line for the Institute is not published; the university number connects the front desk.",
+        "source": "institute", "verify": false
+      }
+    ],
+    "campuses": [
+      {
+        "id": "katchery", "name": "Katchery Campus (main)",
+        "address": "The Women University Multan, L.M.Q. Road (Chowk Kutchery), Multan",
+        "lat": 30.20395, "lng": 71.45573, "phone": "061-9200811", "email": "info@wum.edu.pk",
+        "mapQuery": "The Women University Multan Katchery Campus", "verify": false
+      },
+      {
+        "id": "mattital", "name": "Mattital Campus",
+        "address": "The Women University Multan, Mattital Road, Multan",
+        "lat": 30.24391, "lng": 71.56089, "phone": "061-9200811", "email": "info@wum.edu.pk",
+        "mapQuery": "The Women University Multan Mattital Campus", "verify": false
+      }
+    ],
+    "officeHours": null,
+    "officeHoursNote": "No official hours were found. Leave hidden until the department provides them.",
+    "social": {
+      "note": "The official site's footer links for Facebook, Twitter, Instagram and YouTube all point to facebook.com (placeholders). No verified handles were found. Fill these in site.config.js.",
+      "facebook": null, "instagram": null, "youtube": null, "x": null, "linkedin": null
+    }
+  },
+  "faq": {
+    "categories": [
+      {"id": "admissions", "label": "Admissions"},
+      {"id": "programmes", "label": "Programmes"},
+      {"id": "fees", "label": "Fees & Scholarships"},
+      {"id": "campus", "label": "Campus Life"},
+      {"id": "institute", "label": "The Institute"},
+      {"id": "support", "label": "Help & Contact"}
+    ],
+    "items": [
+      {"id": "who-can-apply", "category": "admissions", "q": "Who can apply to The Women University Multan?",
+       "a": "WUM admits female candidates only. Applications are made through the university's online admissions portal.",
+       "keywords": ["eligible", "female", "girls", "women", "apply", "who"], "source": "home", "verify": false},
+      {"id": "how-to-apply", "category": "admissions", "q": "How do I apply?",
+       "a": "Apply online at admissions.wum.edu.pk and follow the instructions in the current admission advertisement (fee challan, documents and deadlines are listed there and change each cycle). For help, call the Admissions Office on 061-9200199, 061-9066701 or 061-9200191, or email admissions@wum.edu.pk.",
+       "keywords": ["apply", "application", "portal", "challan", "online", "form", "how"], "source": "admissions_ad", "verify": false},
+      {"id": "bscs-eligibility", "category": "admissions", "q": "What are the eligibility requirements for BS Computer Science?",
+       "a": "Applicants need F.Sc Pre-Medical or Pre-Engineering, or Intermediate with Computer Science, General Science or Commerce, or a DAE diploma in a relevant discipline. Minimum marks and merit rules are published in each admission advertisement, so always check the current one.",
+       "keywords": ["eligibility", "criteria", "requirements", "bscs", "fsc", "ics", "dae", "intermediate", "marks"], "source": "eligibility", "verify": false},
+      {"id": "cs-it-intake", "category": "admissions", "q": "When do CS and IT admissions open?",
+       "a": "The September 2026 (Fall) advertisement stated that applications for Computer Science and Information Technology would be invited later. Dates may have been announced since, so please check admissions.wum.edu.pk or call the Admissions Office for the latest status.",
+       "keywords": ["when", "dates", "deadline", "open", "intake", "fall", "spring", "2026", "2027", "last date"], "source": "admissions_ad", "verify": true},
+      {"id": "admissions-contact", "category": "admissions", "q": "How can I contact the Admissions Office?",
+       "a": "Phone: 061-9200199, 061-9066701, 061-9200191. Email: admissions@wum.edu.pk. Address: Chairperson Admission Committee, The Women University Multan, Opposite District Courts, LMQ Road, Multan.",
+       "keywords": ["admissions", "office", "phone", "number", "email", "address", "contact"], "source": "admissions_ad", "verify": false},
+
+      {"id": "programmes-offered", "category": "programmes", "q": "Which programmes does the Institute of CS&IT offer?",
+       "a": "The Institute was established in 2013 with BS Computer Science, and BS Information Technology is also offered. The Institute has also said it plans to start MS and ADP programmes, so please confirm what is currently open for admission with the Institute or Admissions Office.",
+       "keywords": ["programs", "programmes", "degrees", "courses", "bscs", "bsit", "ms", "adp", "offered", "study"], "source": "institute", "verify": true},
+      {"id": "accreditation", "category": "programmes", "q": "Are the BSCS and BSIT programmes accredited?",
+       "a": "An NCEAC (HEC) accreditation inspection committee visited the Institute on 5 May 2023 for the BSCS and BSIT programmes. For the current accreditation status, please ask the Institute directly.",
+       "keywords": ["accredited", "accreditation", "nceac", "hec", "recognised", "recognized"], "source": "accreditation", "verify": true},
+      {"id": "adp-exit", "category": "programmes", "q": "What is an ADP and can I continue to a BS?",
+       "a": "The university's advertisements state that Associate Degree Programmes (ADP) are integrated into the BS programmes, with an exit after 2 years / 4 semesters.",
+       "keywords": ["adp", "associate", "degree", "exit", "two year", "2 year"], "source": "admissions_ad", "verify": false},
+
+      {"id": "fee-structure", "category": "fees", "q": "What is the fee for BSCS / BSIT?",
+       "a": "Fees are revised periodically, so we do not quote numbers here. The official fee structure is published at wum.edu.pk/admissions/fee-structure. You can also call 061-9200811 for confirmation.",
+       "keywords": ["fee", "fees", "cost", "tuition", "challan", "price", "structure", "charges"], "source": "home", "verify": false},
+      {"id": "scholarships", "category": "fees", "q": "Are scholarships available?",
+       "a": "Yes. The university lists scholarship information through its Student Financial Aid Office (SFAO), including the PEEF scholarship at BS level, and publishes lists of students who received scholarships. Government schemes announced on the university website have also included the CM Punjab laptop and electric bike schemes. Check the Admissions > Scholarships pages for current eligibility.",
+       "keywords": ["scholarship", "financial", "aid", "peef", "sfao", "laptop", "bike", "need"], "source": "home", "verify": false},
+
+      {"id": "hostels", "category": "campus", "q": "Does the university have hostels?",
+       "a": "Yes. Amna and Ayesha hostels are at the Katchery Campus, and Khadija and Maryam hostels are at the Mattital Campus. Each has a warden; contact the university on 061-9200811 for allocation details.",
+       "keywords": ["hostel", "accommodation", "stay", "rooms", "amna", "ayesha", "khadija", "maryam", "warden"], "source": "hostel", "verify": false},
+      {"id": "transport", "category": "campus", "q": "Is there transport for students?",
+       "a": "The university publishes a bus schedule (morning and evening) in the Downloads section of wum.edu.pk.",
+       "keywords": ["bus", "transport", "pick", "drop", "schedule", "timings", "route"], "source": "home", "verify": false},
+      {"id": "facilities", "category": "campus", "q": "What facilities are on campus?",
+       "a": "The university website lists a central library, medical center, directorate of sports, counselling and wellness services (C&WC), career and alumni office (CC&AA) and continuing professional development (CPD).",
+       "keywords": ["facilities", "library", "medical", "sports", "counselling", "campus life", "career"], "source": "home", "verify": false},
+      {"id": "campuses", "category": "campus", "q": "Where are the university campuses?",
+       "a": "Katchery Campus: L.M.Q. Road (Chowk Kutchery), Multan. Mattital Campus: Mattital Road, Multan. Both can be reached through 061-9200811.",
+       "keywords": ["where", "location", "address", "campus", "map", "directions", "katchery", "mattital", "kutchery"], "source": "contact", "verify": false},
+      {"id": "harassment", "category": "campus", "q": "How do I report harassment or make a complaint?",
+       "a": "The university runs a Harassment Complaint Portal, linked from the Quick Links on wum.edu.pk. For general feedback you can also use our contact form or write to info@wum.edu.pk.",
+       "keywords": ["harassment", "complaint", "report", "safety", "grievance", "feedback"], "source": "home", "verify": false},
+
+      {"id": "director", "category": "institute", "q": "Who leads the Institute of CS&IT?",
+       "a": "Dr. Khadija Kanwal serves as Director (Assistant Professor) of the Institute. Email: khadijakanwal.6022@wum.edu.pk. You can meet the whole team on our Faculty page.",
+       "keywords": ["director", "head", "hod", "khadija", "kanwal", "chair", "leader"], "source": "institute", "verify": false},
+      {"id": "size", "category": "institute", "q": "How large is the Institute?",
+       "a": "The Institute's web page lists 500+ undergraduate students and 15+ faculty and staff. The Institute was established in 2013 within the Faculty of Sciences.",
+       "keywords": ["how many", "students", "faculty", "size", "established", "history", "2013"], "source": "institute", "verify": false},
+      {"id": "reach-faculty", "category": "institute", "q": "How can I contact a faculty member?",
+       "a": "Open the Faculty page, select a member's folder and press the + to see their email, background, publications and CV. Faculty emails use the @wum.edu.pk domain.",
+       "keywords": ["faculty", "teacher", "lecturer", "professor", "email", "cv", "contact"], "source": "institute", "verify": false},
+      {"id": "about-wum", "category": "institute", "q": "What is The Women University Multan?",
+       "a": "WUM is a public-sector, HEC-recognised women's university chartered by the Government of the Punjab, the first university for women in Multan. It grew out of the Kutchery Campus of Government Degree College for Women and became a university under a 2010 Act of the Punjab Assembly (it began functioning around 2012). Its motto is Ilm \u2013 Tafakkur \u2013 Tadabbur (Knowledge \u2013 Contemplation \u2013 Reflection).",
+       "keywords": ["about", "university", "wum", "history", "motto", "first", "women", "recognised"], "source": "hec", "verify": false},
+
+      {"id": "degree-verification", "category": "support", "q": "How do I verify a degree?",
+       "a": "The university website links an Online Degree Verification service run by the Controller of Examinations (coe.wum.edu.pk).",
+       "keywords": ["degree", "verification", "verify", "transcript", "controller", "examination", "coe"], "source": "home", "verify": false},
+      {"id": "contact-general", "category": "support", "q": "How can I contact the university?",
+       "a": "Phone: 061-9200811. Fax: 061-4500950. Email: info@wum.edu.pk. For admissions matters use 061-9200199 / 061-9066701 / 061-9200191 or admissions@wum.edu.pk.",
+       "keywords": ["contact", "phone", "call", "email", "reach", "number", "fax"], "source": "contact", "verify": false},
+      {"id": "social", "category": "support", "q": "Where can I follow the Institute on social media?",
+       "a": "Our official social links will appear in the footer of this site. If you cannot find an answer here, use the contact form and the team will reply.",
+       "keywords": ["social", "facebook", "instagram", "youtube", "follow", "linkedin"], "source": "home", "verify": true}
+    ]
+  }
+}

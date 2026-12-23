@@ -1,0 +1,4 @@
+# Block direct access to the config and any logs
+<FilesMatch "^(config|contact\.sample-config)\.php$|\.csv$">
+  Require all denied
+</FilesMatch>
